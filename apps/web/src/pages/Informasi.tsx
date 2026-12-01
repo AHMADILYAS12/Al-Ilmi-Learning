@@ -30,7 +30,7 @@ const sections: readonly Section[] = [
 
 const facts: readonly Fact[] = [
   { label: 'Berdiri sejak', value: '2018' },
-  { label: 'Jenjang', value: 'SD, SMP, SMA, dan persiapan UTBK' },
+  { label: 'Jenjang', value: 'TK, SD, dan SMP' },
   { label: 'Jumlah siswa per kelas', value: 'Maksimal 12 siswa' },
   { label: 'Jam layanan', value: 'Senin–Sabtu, 08.00–18.00' },
 ]
@@ -45,8 +45,6 @@ const missions: readonly string[] = [
 const fees: readonly Fee[] = [
   { program: 'Bimbel SD', level: 'Kelas 1–6', meetings: '2 kali seminggu', monthly: 'Rp 250.000' },
   { program: 'Bimbel SMP', level: 'Kelas 7–9', meetings: '3 kali seminggu', monthly: 'Rp 350.000' },
-  { program: 'Bimbel SMA', level: 'Kelas 10–12', meetings: '3 kali seminggu', monthly: 'Rp 450.000' },
-  { program: 'Persiapan UTBK', level: 'Kelas 12 dan alumni', meetings: '4 kali seminggu', monthly: 'Rp 600.000' },
 ]
 
 const rules: readonly string[] = [
@@ -80,43 +78,19 @@ const headingClass = 'text-2xl font-bold tracking-tight text-slate-900'
 
 export default function Informasi() {
   return (
-    <div className="min-h-screen bg-white text-slate-800">
-      <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
-          <a href="/" className="text-lg font-bold tracking-tight text-slate-900" aria-label="Al-Ilmi Learning, beranda">
-            Al-Ilmi Learning
-          </a>
-          <nav aria-label="Navigasi utama" className="flex items-center gap-2">
-            <a href="/" className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
-              Beranda
-            </a>
-            <a
-              href="/informasi"
-              aria-current="page"
-              className="rounded-lg bg-emerald-50 px-3.5 py-2 text-sm font-medium text-emerald-700"
-            >
-              Informasi
-            </a>
-            <a href="/login" className="hidden rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 sm:block">
-              Masuk
-            </a>
-            <a href="/register" className="rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800">
-              Daftar
-            </a>
-          </nav>
-        </div>
-      </header>
-
+    <div className="sk-page sk-info min-h-screen">
       <main className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:py-16">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Informasi bimbel</h1>
+        <header className="sk-app-heading p-5 sm:p-7">
+          <h1 className="sk-tulisan text-3xl sm:text-4xl">Informasi bimbel</h1>
         <p className="mt-3 max-w-2xl text-lg leading-8 text-slate-600">
           Profil, biaya, dan aturan belajar di Al-Ilmi Learning, supaya Anda tahu apa yang akan dijalani sebelum mendaftar.
         </p>
+        </header>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[200px_1fr]">
           <nav
             aria-label="Daftar isi halaman"
-            className="flex gap-2 overflow-x-auto lg:sticky lg:top-24 lg:flex-col lg:self-start lg:overflow-visible"
+            className="sk-info-index flex gap-2 overflow-x-auto lg:sticky lg:top-24 lg:flex-col lg:self-start lg:overflow-visible"
           >
             {sections.map(({ id, label }) => (
               <a
@@ -131,7 +105,7 @@ export default function Informasi() {
 
           <div className="min-w-0 space-y-14">
             <section id="profil" className="scroll-mt-24">
-              <h2 className={headingClass}>Profil</h2>
+              <h2 className={`sk-tulisan ${headingClass}`}>Profil</h2>
               <p className="mt-4 max-w-3xl leading-7 text-slate-600">
                 Al-Ilmi Learning adalah bimbingan belajar yang menggabungkan kelas tatap muka berukuran kecil dengan sistem
                 pengelolaan online. Jadwal, absensi, nilai latihan, dan pembayaran tercatat di satu tempat, sehingga siswa,
@@ -148,7 +122,7 @@ export default function Informasi() {
             </section>
 
             <section id="visi-misi" className="scroll-mt-24">
-              <h2 className={headingClass}>Visi dan misi</h2>
+              <h2 className={`sk-tulisan ${headingClass}`}>Visi dan misi</h2>
               <p className="mt-4 rounded-2xl bg-emerald-50 p-6 text-lg font-medium leading-8 text-emerald-900">
                 Menjadi tempat belajar yang membuat setiap siswa paham, bukan sekadar hafal.
               </p>
@@ -163,7 +137,7 @@ export default function Informasi() {
             </section>
 
             <section id="biaya" className="scroll-mt-24">
-              <h2 className={headingClass}>Biaya</h2>
+              <h2 className={`sk-tulisan ${headingClass}`}>Biaya</h2>
               <p className="mt-4 text-slate-600">Biaya pendaftaran Rp 150.000, dibayar sekali saat siswa mulai bergabung.</p>
               <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
                 <table className="w-full min-w-130 text-left text-sm">
@@ -191,7 +165,7 @@ export default function Informasi() {
             </section>
 
             <section id="tata-tertib" className="scroll-mt-24">
-              <h2 className={headingClass}>Tata tertib</h2>
+              <h2 className={`sk-tulisan ${headingClass}`}>Tata tertib</h2>
               <ul className="mt-5 divide-y divide-slate-100 rounded-2xl border border-slate-200">
                 {rules.map((rule) => (
                   <li key={rule} className="px-5 py-4 leading-7 text-slate-600">
@@ -202,7 +176,7 @@ export default function Informasi() {
             </section>
 
             <section id="faq" className="scroll-mt-24">
-              <h2 className={headingClass}>Pertanyaan umum</h2>
+              <h2 className={`sk-tulisan ${headingClass}`}>Pertanyaan umum</h2>
               <div className="mt-5 divide-y divide-slate-100 rounded-2xl border border-slate-200">
                 {faqs.map(({ question, answer }) => (
                   <details key={question} className="group px-5 py-4">

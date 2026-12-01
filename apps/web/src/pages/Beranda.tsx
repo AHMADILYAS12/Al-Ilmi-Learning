@@ -75,7 +75,7 @@ const testimoni = [
   },
   {
     nama: 'Salsa',
-    peran: 'Siswa SMA',
+    peran: 'Siswa SMP',
     isi: 'Tutornya sabar. Kalau saya belum paham, dijelaskan lagi dengan contoh lain.',
   },
 ]

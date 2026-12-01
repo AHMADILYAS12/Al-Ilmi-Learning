@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import { logout } from '../lib/auth'
+import { NavLink } from 'react-router-dom'
+import { logout } from '../lib/Auth'
 
 const paths = {
   grid: (
@@ -78,6 +79,7 @@ const groups: readonly NavGroup[] = [
       { label: 'Daftar siswa', href: '/admin/siswa', icon: 'students' },
       { label: 'Tutor', href: '/admin/tutor', icon: 'tutor' },
       { label: 'Jadwal', href: '/admin/jadwal', icon: 'calendar' },
+      { label: 'Absensi', href: '/admin/absensi', icon: 'chart' },
     ],
   },
   {
@@ -118,12 +120,10 @@ function Icon({ name, className = 'size-5' }: IconProps) {
 }
 
 export default function SidebarAdmin() {
-  const currentPath = window.location.pathname.replace(/\/+$/, '') || '/'
-
   return (
     <aside
-      className="hidden w-[250px] shrink-0 border-r border-slate-200 bg-white lg:flex lg:flex-col"
-      aria-label="Sidebar"
+      className="sk-app-sidebar sticky top-0 hidden h-screen w-[250px] shrink-0 lg:flex lg:flex-col"
+      aria-label="Navigasi admin"
     >
       <div className="flex-1 px-4 py-7">
         {groups.map((group) => (
@@ -136,21 +136,20 @@ export default function SidebarAdmin() {
             </p>
             <nav aria-labelledby={`sidebar-${group.id}`} className="space-y-1">
               {group.items.map(({ label, href, icon }) => {
-                const active = href === currentPath
                 return (
-                  <a
+                  <NavLink
                     key={href}
-                    href={href}
-                    aria-current={active ? 'page' : undefined}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                      active
+                    to={href}
+                    end={href === '/admin'}
+                    className={({ isActive }) => `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
+                      isActive
                         ? 'bg-emerald-50 text-emerald-700'
                         : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
                     }`}
                   >
                     <Icon name={icon} className="size-[18px]" />
                     {label}
-                  </a>
+                  </NavLink>
                 )
               })}
             </nav>

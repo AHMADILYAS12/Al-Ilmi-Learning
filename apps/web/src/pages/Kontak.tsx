@@ -1,5 +1,5 @@
 const kontak = {
-  description: 'Bimbingan belajar untuk SD, SMP, SMA, dan persiapan UTBK.',
+  description: 'Bimbingan belajar untuk jenjang TK, SD, dan SMP.',
   addressLines: ['Jl. Contoh No. 12', 'Kota Anda'],
   hoursLines: ['Senin–Sabtu, 08.00–18.00', 'WhatsApp: 0812-0000-0000'],
 }

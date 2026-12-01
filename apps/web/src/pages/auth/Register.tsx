@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { homePaths, registerStudent } from '../../lib/auth'
+import { homePaths, registerStudent } from '../../lib/Auth'
 import { AuthShell, Field, FormError } from './AuthShell'
 
 export default function Register() {

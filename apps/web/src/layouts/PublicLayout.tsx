@@ -1,12 +1,13 @@
 import { Outlet } from "react-router-dom"
 import NavbarPublic from "../components/NavbarPublic"
+import RouteTransition from "../components/RouteTransition"
 
 const PublicLayout = () => {
   return (
     <div>
       <NavbarPublic/>
       <main>
-        <Outlet/>
+        <RouteTransition><Outlet/></RouteTransition>
       </main>
     </div>
   )

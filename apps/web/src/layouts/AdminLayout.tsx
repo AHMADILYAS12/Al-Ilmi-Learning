@@ -1,14 +1,12 @@
 import { Outlet } from 'react-router-dom'
-import SidebarAdmin from '../components/SidebarAdmin'
-import HeaderAdmin from '../components/HeaderAdmin'
+import RoleNavbar from '../components/RoleNavbar'
+import { AdminDataProvider } from '../pages/Admin/AdminDataContext'
+import RouteTransition from '../components/RouteTransition'
 const AdminLayout = () => {
   return (
-    <div>
-      <SidebarAdmin/>
-      <div>
-        <HeaderAdmin/>
-        <Outlet/>
-      </div>
+    <div className="min-h-screen">
+      <RoleNavbar role="admin" />
+      <AdminDataProvider><RouteTransition><Outlet /></RouteTransition></AdminDataProvider>
     </div>
   )
 }

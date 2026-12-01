@@ -16,6 +16,7 @@ const USERS_KEY = 'alilmi-users'
 const demoUsers: StoredUser[] = [
   { name: 'Admin Al-Ilmi', email: 'admin@alilmi.test', password: 'admin123', role: 'admin' },
   { name: 'Tutor Demo', email: 'tutor@alilmi.test', password: 'tutor123', role: 'tutor' },
+  { name: 'Nadia Putri', email: 'nadia@example.test', password: 'siswa123', role: 'siswa' },
 ]
 
 export const homePaths: Record<Role, string> = {
@@ -94,4 +95,30 @@ export function registerStudent(name: string, email: string, password: string): 
   const session: Session = { name: user.name, email: user.email, role: user.role }
   saveSession(session)
   return { ok: true, session }
+}
+
+type AccountResult = { ok: true } | { ok: false; error: string }
+
+export function getTutorAccounts(): Session[] {
+  return allUsers()
+    .filter((user) => user.role === 'tutor')
+    .map(({ name, email, role }) => ({ name, email, role }))
+}
+
+export function createTutorAccount(name: string, email: string, password: string): AccountResult {
+  if (getSession()?.role !== 'admin') {
+    return { ok: false, error: 'Hanya admin yang dapat membuat akun tutor.' }
+  }
+
+  const normalized = email.trim().toLowerCase()
+  if (allUsers().some((user) => user.email.toLowerCase() === normalized)) {
+    return { ok: false, error: 'Email ini sudah digunakan.' }
+  }
+  if (!name.trim() || !normalized || password.length < 8) {
+    return { ok: false, error: 'Lengkapi nama, email, dan kata sandi minimal 8 karakter.' }
+  }
+
+  const account: StoredUser = { name: name.trim(), email: normalized, password, role: 'tutor' }
+  localStorage.setItem(USERS_KEY, JSON.stringify([...readRegisteredUsers(), account]))
+  return { ok: true }
 }

@@ -1,14 +1,14 @@
-import { useEffect, type ReactNode } from 'react'
-import { getSession, homePaths, type Role } from '../../lib/auth'
+import { useEffect } from 'react'
+import { Outlet } from 'react-router-dom'
+import { getSession, homePaths, type Role } from '../../lib/Auth'
 
 type ProtectedRouteProps = {
   allow: readonly Role[]
-  children: ReactNode
 }
 
 // Pengganti AdminRoute: satu penjaga untuk semua peran.
 // Contoh: <ProtectedRoute allow={['admin']}>...</ProtectedRoute>
-export default function ProtectedRoute({ allow, children }: ProtectedRouteProps) {
+export default function ProtectedRoute({ allow }: ProtectedRouteProps) {
   const session = getSession()
   const permitted = session !== null && allow.includes(session.role)
 
@@ -28,5 +28,5 @@ export default function ProtectedRoute({ allow, children }: ProtectedRouteProps)
     )
   }
 
-  return <>{children}</>
+  return <Outlet />
 }

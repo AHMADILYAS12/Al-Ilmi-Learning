@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { homePaths, login } from '../../lib/auth'
+import { homePaths, login } from '../../lib/Auth'
 import { AuthShell, Field, FormError } from './AuthShell'
 
 export default function Login() {
@@ -68,6 +68,7 @@ export default function Login() {
         <p className="font-bold">Akun demo (hapus sebelum rilis)</p>
         <p>Admin: admin@alilmi.test / admin123</p>
         <p>Tutor: tutor@alilmi.test / tutor123</p>
+        <p>Murid: nadia@example.test / siswa123</p>
       </div>
     </AuthShell>
   )
