@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom'
 import { useStudentData } from './StudentDataContext'
 
-function SummaryCard({ label, value, hint }: { label: string; value: string | number; hint: string }) {
-  return <article className="sk-app-stat p-5"><p className="text-sm text-slate-600">{label}</p><p className="mt-2 text-3xl font-bold text-slate-900">{value}</p><p className="mt-2 text-xs text-slate-600">{hint}</p></article>
+function SummaryCard({ label, value, hint, to }: { label: string; value: string | number; hint: string; to: string }) {
+  return <Link to={to} className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><article className="sk-app-stat p-5"><p className="text-sm text-slate-600">{label}</p><p className="mt-2 text-3xl font-bold text-slate-900">{value}</p><p className="mt-2 text-xs text-slate-600">{hint}</p></article></Link>
 }
 
 export default function StudentDashboard() {
@@ -12,10 +12,10 @@ export default function StudentDashboard() {
   return (
     <div className="mt-6">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <SummaryCard label="Program belajar" value={learner?.level ?? 'Belum dipilih'} hint="Hubungi admin untuk mengubah jenjang" />
-        <SummaryCard label="Jadwal kelas" value={lessons.length} hint="Sesi yang sesuai program" />
-        <SummaryCard label="Kehadiran tercatat" value={attendance.length} hint="Absensi yang diisi tutor" />
-        <SummaryCard label="Tagihan menunggu" value={waiting.length} hint="Menunggu pembayaran atau verifikasi" />
+        <SummaryCard label="Program belajar" value={learner?.level ?? 'Belum dipilih'} hint="Hubungi admin untuk mengubah jenjang" to="/siswa/pengaturan" />
+        <SummaryCard label="Jadwal kelas" value={lessons.length} hint="Sesi yang sesuai program" to="/siswa/jadwal" />
+        <SummaryCard label="Kehadiran tercatat" value={attendance.length} hint="Absensi yang diisi tutor" to="/siswa/jadwal" />
+        <SummaryCard label="Tagihan menunggu" value={waiting.length} hint="Menunggu pembayaran atau verifikasi" to="/siswa/pembayaran" />
       </div>
 
       <div className="mt-6 grid items-start gap-5 lg:grid-cols-2">

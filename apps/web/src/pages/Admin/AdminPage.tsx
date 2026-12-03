@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { useLocation } from 'react-router-dom'
 import { useAdminData } from './AdminDataContext'
 import { getSession } from '../../lib/Auth'
 import NotificationIsland from '../../components/NotificationIsland'
@@ -12,14 +13,14 @@ export function AdminStat({ label, value, detail }: { label: string; value: stri
 export default function AdminPage({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   const { message, data } = useAdminData()
   const session = getSession()
+  const isAdminHome = useLocation().pathname.replace(/\/+$/, '') === '/admin'
   return (
-    <main className="sk-role-content sk-page sk-app min-h-[calc(100dvh-4rem)] px-5 py-8 sm:px-8">
-      <div className="mx-auto max-w-6xl">
-        <header className="sk-app-heading mt-2 flex flex-wrap items-end justify-between gap-3 p-5 sm:p-7">
+    <main className={`sk-role-content sk-page sk-app min-h-[calc(100dvh-4rem)] px-5 pb-2 sm:px-8 ${isAdminHome ? 'pt-2' : 'pt-4'}`}>
+      <div className={`mx-auto max-w-6xl ${isAdminHome ? '' : '[&>*:first-child]:!mt-0'}`}>
+        {isAdminHome && <header className="sk-app-heading flex flex-wrap items-end justify-between gap-3 p-5 sm:p-7">
           <div><h1>{title}</h1><p className="mt-1 text-sm">{description}</p></div>
-          <span className="rounded-full bg-amber-100 px-3 py-1.5 text-xs font-semibold text-amber-900">Mode demo · tersimpan di browser ini</span>
-        </header>
-        <NotificationIsland role="admin" data={data} email={session?.email ?? ''} />
+        </header>}
+        {isAdminHome && <NotificationIsland role="admin" data={data} email={session?.email ?? ''} />}
         {message && <p role="status" className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">{message}</p>}
         {children}
       </div>

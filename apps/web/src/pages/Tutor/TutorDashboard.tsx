@@ -3,8 +3,8 @@ import { useTutorData } from './TutorDataContext'
 import TutorNoteComposer from '../../components/TutorNoteComposer'
 import StudentAttendanceChart from '../../components/StudentAttendanceChart'
 
-function SummaryCard({ label, value, hint }: { label: string; value: string | number; hint: string }) {
-  return <article className="sk-app-stat p-5"><p className="text-sm text-slate-600">{label}</p><p className="mt-2 text-3xl font-bold text-slate-900">{value}</p><p className="mt-2 text-xs text-slate-600">{hint}</p></article>
+function SummaryCard({ label, value, hint, to }: { label: string; value: string | number; hint: string; to: string }) {
+  return <Link to={to} className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><article className="sk-app-stat p-5"><p className="text-sm text-slate-600">{label}</p><p className="mt-2 text-3xl font-bold text-slate-900">{value}</p><p className="mt-2 text-xs text-slate-600">{hint}</p></article></Link>
 }
 
 export default function TutorDashboard() {
@@ -13,10 +13,10 @@ export default function TutorDashboard() {
   return (
     <div className="mt-6">
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <SummaryCard label="Jadwal mengajar" value={lessons.length} hint="Kelas yang ditugaskan kepada Anda" />
-        <SummaryCard label="Siswa binaan" value={learners.length} hint="Sesuai jenjang kelas yang diampu" />
-        <SummaryCard label="Catatan absensi" value={attendance.length} hint="Tersimpan pada perangkat ini" />
-        <SummaryCard label="Catatan belajar" value={notes.length} hint="Dapat dilihat siswa di portalnya" />
+        <SummaryCard label="Jadwal mengajar" value={lessons.length} hint="Kelas yang ditugaskan kepada Anda" to="/tutor/jadwal" />
+        <SummaryCard label="Siswa binaan" value={learners.length} hint="Sesuai jenjang kelas yang diampu" to="/tutor/absensi" />
+        <SummaryCard label="Catatan absensi" value={attendance.length} hint="Tersimpan pada perangkat ini" to="/tutor/absensi" />
+        <SummaryCard label="Catatan belajar" value={notes.length} hint="Dapat dilihat siswa di portalnya" to="/tutor/catatan" />
       </div>
 
       <div className="mt-6">

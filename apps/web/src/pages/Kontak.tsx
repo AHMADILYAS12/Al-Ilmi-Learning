@@ -1,7 +1,7 @@
 const kontak = {
-  description: 'Bimbingan belajar untuk jenjang TK, SD, dan SMP.',
-  addressLines: ['Jl. Contoh No. 12', 'Kota Anda'],
-  hoursLines: ['Senin–Sabtu, 08.00–18.00', 'WhatsApp: 0812-0000-0000'],
+  description: ['Bimbingan belajar untuk jenjang', 'TK, SD, dan SMP.'],
+  addressLines: ['Kp.Babakan, Cipatik', 'Kec.Cihampelas,', 'Kab. Bandung barat.'],
+  hoursLines: ['Senin–Sabtu, 13.00–17.00', 'WhatsApp: 0812-0000-0000'],
 }
 
 type KontakProps = {

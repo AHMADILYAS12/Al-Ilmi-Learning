@@ -97,10 +97,10 @@ export default function AdminDashboard() {
       </div>
 
       <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <AdminStat label="Siswa terdaftar" value={data.learners.length} detail="Akun siswa dan data demo" />
-        <AdminStat label="Jadwal kelas" value={data.lessons.length} detail="Sesi yang tercatat" />
-        <AdminStat label="Tagihan menunggu" value={pending.length} detail={formatRupiah(pending.reduce((sum, item) => sum + item.amount, 0))} />
-        <AdminStat label="Saldo tercatat" value={formatRupiah(income - expenses)} detail="Pemasukan lunas dikurangi pengeluaran" />
+        <Link to="/admin/siswa" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Siswa terdaftar" value={data.learners.length} detail="Akun siswa dan data demo" /></Link>
+        <Link to="/admin/jadwal" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Jadwal kelas" value={data.lessons.length} detail="Sesi yang tercatat" /></Link>
+        <Link to="/admin/keuangan" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Tagihan menunggu" value={pending.length} detail={formatRupiah(pending.reduce((sum, item) => sum + item.amount, 0))} /></Link>
+        <Link to="/admin/keuangan" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Saldo tercatat" value={formatRupiah(income - expenses)} detail="Pemasukan lunas dikurangi pengeluaran" /></Link>
       </div>
 
       <div className="mt-7 grid items-start gap-5 xl:grid-cols-2">

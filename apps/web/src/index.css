@@ -1274,6 +1274,8 @@ html {
 }
 
 .sk-info main > header {
+  --app-paper: var(--kertas);
+  --app-line: rgba(120, 153, 184, 0.2);
   max-width: 52rem;
 }
 
