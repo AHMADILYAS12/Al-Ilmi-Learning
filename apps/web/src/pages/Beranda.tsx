@@ -185,46 +185,60 @@ const Beranda = () => {
     // reducedMotion="user": gerakan dimatikan otomatis untuk pengguna yang
     // mengaktifkan "reduce motion" di perangkatnya.
     <MotionConfig reducedMotion="user">
-      <div className="sk-page">
+      <div className="sk-page sk-beranda">
         <main>
           {/* ===== HERO ===== */}
           <section className="sk-hero">
-            <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1.45fr_0.55fr] lg:gap-10">
+            <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
               <div>
                 <div className="sk-bingkai">
                   <div className="sk-papan">
-                    {/* Judul "ditulis kapur" lewat CSS; teks dan tombol muncul
-                        setelah tulisan hampir selesai. */}
-                    <h1 className="sk-judul-kapur">
-                      <span className="sk-tulis">Bimbel yang tahu di mana</span>{' '}
-                      <span className="sk-tulis sk-tulis-2">kesulitan belajar anakmu</span>
-                    </h1>
-                    <motion.p
-                      className="sk-teks-kapur"
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 1.2, duration: 0.6, ease: 'easeOut' }}
-                    >
-                      Kelas kecil dengan tutor berpengalaman, dan orang tua bisa memantau kehadiran serta
-                      perkembangan anak langsung dari akun.
-                    </motion.p>
-                    <motion.div
-                      className="mt-8 flex flex-col gap-4 sm:flex-row"
-                      initial={{ opacity: 0, y: 12 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 1.7, duration: 0.6, ease: 'easeOut' }}
-                    >
-                      <Link to="/register" className="sk-btn sk-btn-pensil w-full sm:w-auto">
-                        Daftar kelas
-                      </Link>
-                      <a
-                        href="#program"
-                        onClick={keProgram}
-                        className="sk-btn sk-btn-kapur w-full sm:w-auto"
+                    <div className="grid items-center gap-6 lg:grid-cols-[1.35fr_0.65fr]">
+                      <div>
+                        <h1 className="sk-judul-kapur">
+                          <span className="sk-tulis">Bimbel yang tahu di mana</span>{' '}
+                          <span className="sk-tulis sk-tulis-2">kesulitan belajar anakmu</span>
+                        </h1>
+                        <motion.p
+                          className="sk-teks-kapur"
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 1.2, duration: 0.6, ease: 'easeOut' }}
+                        >
+                          Kelas kecil dengan tutor berpengalaman, dan orang tua bisa memantau kehadiran serta
+                          perkembangan anak langsung dari akun.
+                        </motion.p>
+                        <motion.div
+                          className="mt-6 flex flex-col gap-3 sm:flex-row"
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ delay: 1.7, duration: 0.6, ease: 'easeOut' }}
+                        >
+                          <Link to="/register" className="sk-btn sk-btn-pensil w-full sm:w-auto">
+                            Daftar kelas
+                          </Link>
+                          <a
+                            href="#program"
+                            onClick={keProgram}
+                            className="sk-btn sk-btn-kapur w-full sm:w-auto"
+                          >
+                            Lihat program
+                          </a>
+                        </motion.div>
+                      </div>
+
+                      <motion.figure
+                        className="sk-foto-papan mx-auto w-full max-w-[18rem] lg:max-w-none"
+                        initial={{ opacity: 0, y: 18, rotate: -2 }}
+                        animate={{ opacity: 1, y: 0, rotate: -1.5 }}
+                        transition={{ type: 'spring', stiffness: 110, damping: 14, delay: 0.5 }}
                       >
-                        Lihat program
-                      </a>
-                    </motion.div>
+                        <div className="sk-foto">
+                          <HeroSlides overlay={false} />
+                        </div>
+                        <figcaption className="sk-tulisan">Al-Ilmi Learning</figcaption>
+                      </motion.figure>
+                    </div>
                   </div>
                 </div>
 
@@ -235,36 +249,19 @@ const Beranda = () => {
                   <span className="sk-penghapus" />
                 </div>
               </div>
-
-              {/* Foto polaroid dijatuhkan ke meja. Di layar kecil dibuat lebih
-                  mungil supaya tidak mendominasi setelah teks hero. */}
-              <motion.figure
-                className="sk-polaroid max-w-[17rem] sm:max-w-[20rem] lg:max-w-none"
-                initial={{ opacity: 0, y: -70, rotate: 10 }}
-                animate={{ opacity: 1, y: 0, rotate: 2.6 }}
-                transition={{ type: 'spring', stiffness: 110, damping: 13, delay: 0.5 }}
-              >
-                <div className="sk-foto">
-                  <HeroSlides overlay={false} />
-                </div>
-                <figcaption className="sk-tulisan">Al-Ilmi Learning</figcaption>
-              </motion.figure>
             </div>
           </section>
 
           {/* ===== PROGRAM: buku tulis berspiral ===== */}
           <section id="program" className="sk-bagian">
             <div className={wadah}>
-              <Judul className="mb-12 lg:mb-14">
+              <Judul className="mb-8 lg:mb-10">
                 <h2>Program untuk setiap jenjang</h2>
                 <p>Pilih jenjang anak Anda. Materi disesuaikan dengan kurikulum di sekolahnya.</p>
               </Judul>
 
-              {/* Satu kolom di bawah lg (kertas bergaris butuh lebar), tiga kolom
-                  di lg ke atas dengan buku tengah sedikit turun seperti diletakkan
-                  tidak sejajar di meja. */}
               <motion.div
-                className="mx-auto grid max-w-xl items-start gap-10 lg:max-w-none lg:grid-cols-3 lg:gap-8"
+                className="mx-auto grid max-w-xl items-start gap-8 lg:max-w-none lg:grid-cols-3 lg:gap-6"
                 variants={susunan}
                 initial="hidden"
                 whileInView="show"
@@ -312,14 +309,12 @@ const Beranda = () => {
           {/* ===== KEUNGGULAN: sticky note ===== */}
           <section className="sk-bagian">
             <div className={wadah}>
-              <Judul sisi="kanan" className="mb-10 lg:mb-12">
+              <Judul sisi="kanan" className="mb-8 lg:mb-9">
                 <h2>Kenapa belajar di Al-Ilmi Learning</h2>
               </Judul>
 
-              {/* Kolom kanan (dan kolom genap di lg) diturunkan: tempelan di
-                  papan tidak pernah benar-benar sejajar. */}
               <motion.div
-                className="grid items-start gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7"
+                className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5"
                 variants={susunan}
                 initial="hidden"
                 whileInView="show"
@@ -358,18 +353,16 @@ const Beranda = () => {
             <JadwalSingkat />
           </section>
 
-          {/* ===== CARA DAFTAR: kartu indeks bernomor =====
-              Urutan langkah memang berurutan, jadi nomor dipakai dan di layar
-              lebar ada jejak jahitan yang menyambung dari kartu ke kartu. */}
+          {/* ===== CARA DAFTAR: kartu indeks bernomor ===== */}
           <section className="sk-bagian">
             <div className={wadah}>
-              <Judul className="mb-10">
+              <Judul className="mb-8">
                 <h2>Cara mendaftar</h2>
                 <p>Empat langkah, bisa selesai dalam beberapa menit.</p>
               </Judul>
 
               <motion.ol
-                className="relative grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8 lg:before:absolute lg:before:inset-x-8 lg:before:top-2 lg:before:border-t-2 lg:before:border-dashed lg:before:border-white/55 lg:before:content-['']"
+                className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:before:absolute lg:before:inset-x-8 lg:before:top-2 lg:before:border-t-2 lg:before:border-dashed lg:before:border-white/55 lg:before:content-['']"
                 variants={susunan}
                 initial="hidden"
                 whileInView="show"
@@ -391,12 +384,12 @@ const Beranda = () => {
           {/* ===== TESTIMONI: catatan tulisan tangan ===== */}
           <section className="sk-bagian">
             <div className={wadah}>
-              <Judul sisi="kanan" className="mb-8 lg:mb-12">
+              <Judul sisi="kanan" className="mb-8">
                 <h2>Kata orang tua dan siswa</h2>
               </Judul>
 
               <motion.div
-                className="mx-auto grid max-w-xl gap-8 lg:max-w-none lg:grid-cols-3"
+                className="mx-auto grid max-w-xl gap-6 lg:max-w-none lg:grid-cols-3"
                 variants={susunan}
                 initial="hidden"
                 whileInView="show"
@@ -428,7 +421,7 @@ const Beranda = () => {
           <section className="sk-bagian">
             <div className={wadah}>
               <motion.div
-                className="sk-kain text-center md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:text-left"
+                className="sk-kain text-center md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8 md:text-left"
                 initial={{ opacity: 0, scale: 0.94 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={viewport}
@@ -436,11 +429,11 @@ const Beranda = () => {
               >
                 <div>
                   <h2 className="sk-tulisan text-3xl sm:text-4xl">Siap mulai belajar bersama kami?</h2>
-                  <p className="mx-auto mt-3 max-w-xl leading-relaxed text-white/90 md:mx-0">
+                  <p className="mx-auto mt-2 max-w-xl leading-relaxed text-white/90 md:mx-0">
                     Daftar sekarang, atau hubungi kami kalau masih ingin bertanya soal kelas dan biaya.
                   </p>
                 </div>
-                <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:justify-center md:mt-0 md:flex-col">
+                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center md:mt-0 md:flex-col">
                   <Link to="/register" className="sk-btn sk-btn-pensil w-full sm:w-auto md:w-full">
                     Daftar kelas
                   </Link>

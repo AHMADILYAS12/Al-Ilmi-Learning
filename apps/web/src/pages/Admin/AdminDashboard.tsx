@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+﻿import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { formatRupiah } from '../../lib/PortalData'
 import AnimatedBar from '../../components/AnimatedBar'
@@ -109,7 +109,7 @@ export default function AdminDashboard() {
           <div className="mt-4 divide-y divide-slate-200">
             {pending.slice(0, 5).map((invoice) => {
               const learner = data.learners.find((item) => item.id === invoice.learnerId)
-              return <article key={invoice.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><p className="font-semibold text-slate-800">{learner?.name ?? 'Siswa'} · {invoice.period}</p><p className="text-sm text-slate-600">{formatRupiah(invoice.amount)} · {invoice.status}</p></div><button type="button" onClick={() => toggleInvoice(invoice.id)} className="rounded-lg border border-emerald-800 px-3 py-2 text-sm font-semibold text-emerald-900 hover:bg-emerald-50">Tandai lunas</button></article>
+              return <article key={invoice.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><p className="font-semibold text-slate-800">{learner?.name ?? 'Siswa'} Â· {invoice.period}</p><p className="text-sm text-slate-600">{formatRupiah(invoice.amount)} Â· {invoice.status}</p></div><button type="button" onClick={() => { void toggleInvoice(invoice.id) }} className="rounded-lg border border-emerald-800 px-3 py-2 text-sm font-semibold text-emerald-900 hover:bg-emerald-50">Tandai lunas</button></article>
             })}
             {pending.length === 0 && <p className="py-4 text-sm text-slate-600">Tidak ada tagihan yang menunggu.</p>}
           </div>
@@ -121,7 +121,7 @@ export default function AdminDashboard() {
             {recentAttendance.map((record, index) => {
               const learner = data.learners.find((item) => item.id === record.learnerId)
               const lesson = data.lessons.find((item) => item.id === record.lessonId)
-              return <article key={`${record.lessonId}-${record.learnerId}-${record.date ?? index}`} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><p className="font-semibold text-slate-800">{learner?.name ?? 'Siswa'}</p><p className="text-sm text-slate-600">{lesson?.subject ?? 'Kelas'} · {record.date || 'Tanggal tidak dicatat'}</p></div><span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">{record.status}</span></article>
+              return <article key={`${record.lessonId}-${record.learnerId}-${record.date ?? index}`} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><p className="font-semibold text-slate-800">{learner?.name ?? 'Siswa'}</p><p className="text-sm text-slate-600">{lesson?.subject ?? 'Kelas'} Â· {record.date || 'Tanggal tidak dicatat'}</p></div><span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">{record.status}</span></article>
             })}
             {recentAttendance.length === 0 && <p className="py-4 text-sm text-slate-600">Tutor belum mengisi absensi.</p>}
           </div>
@@ -130,3 +130,4 @@ export default function AdminDashboard() {
     </AdminPage>
   )
 }
+

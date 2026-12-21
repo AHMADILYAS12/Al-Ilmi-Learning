@@ -38,7 +38,7 @@ export default function TutorNotesPage() {
               <div className="divide-y divide-amber-900/10 border-t border-amber-900/15 px-4">
                 {categoryNotes.map((note) => (
                   <article key={note.id} className="py-4">
-                    <p className="text-xs font-semibold text-emerald-900">{learners.find((learner) => learner.id === note.learnerId)?.name ?? 'Siswa'} · {note.date}</p>
+                    <p className="text-xs font-semibold text-emerald-900">{learners.find((learner) => learner.id === note.learnerId)?.name ?? 'Siswa'} - {note.date}</p>
                     <p className="mt-2 leading-7 text-slate-700">{note.text}</p>
                   </article>
                 ))}

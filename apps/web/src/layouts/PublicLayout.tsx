@@ -6,7 +6,7 @@ const PublicLayout = () => {
   return (
     <div>
       <NavbarPublic/>
-      <main>
+      <main className="sk-role-content min-w-0">
         <RouteTransition><Outlet/></RouteTransition>
       </main>
     </div>

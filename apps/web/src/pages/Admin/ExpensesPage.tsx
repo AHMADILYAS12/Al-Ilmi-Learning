@@ -1,4 +1,4 @@
-import { type FormEvent } from 'react'
+﻿import { type FormEvent } from 'react'
 import { formatRupiah } from '../../lib/PortalData'
 import AdminPage, { ADMIN_FIELD } from './AdminPage'
 import { useAdminData } from './AdminDataContext'
@@ -9,11 +9,11 @@ export default function ExpensesPage() {
   const expenses = data.expenses ?? []
   const total = expenses.reduce((sum, expense) => sum + expense.amount, 0)
 
-  function submitExpense(event: FormEvent<HTMLFormElement>) {
+  async function submitExpense(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     const values = new FormData(form)
-    if (addExpense({ description: String(values.get('description') ?? ''), date: String(values.get('date') ?? ''), amount: Number(values.get('amount')) })) form.reset()
+    if (await addExpense({ description: String(values.get('description') ?? ''), date: String(values.get('date') ?? ''), amount: Number(values.get('amount')) })) form.reset()
   }
 
   return (

@@ -1,24 +1,19 @@
-import { Outlet, useLocation } from 'react-router-dom'
+﻿import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import RoleNavbar from '../../components/RoleNavbar'
-import RoleHeader from '../../components/RoleHeader'
+import RoleShell from '../../layouts/RoleShell'
 import { StudentDataProvider, useStudentData } from './StudentDataContext'
-import RouteTransition from '../../components/RouteTransition'
 
 function StudentShell() {
+  const { message, data, learner, loading } = useStudentData()
   const location = useLocation()
-  const { message, data } = useStudentData()
-  const isStudentHome = location.pathname.replace(/\/+$/, '') === '/siswa'
-  return (
-    <main className="sk-role-content sk-page sk-app min-h-screen px-4 py-2 sm:px-8 sm:py-2">
-      <div className="mx-auto max-w-6xl">
-        <RoleHeader role="siswa" description="Lihat jadwal kelas dan kabar dari tutor." data={data} showGreeting={isStudentHome} showNotifications={isStudentHome} />
-        {message && <p role="status" className="mt-4 rounded border border-emerald-800/20 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">{message}</p>}
-        <RouteTransition><Outlet /></RouteTransition>
-      </div>
-    </main>
-  )
+  const needsProfile = !loading && (!learner || learner.level === 'Belum dipilih')
+  const isSetup = location.pathname.startsWith('/siswa/lengkapi-biodata')
+  if (needsProfile && !isSetup) return <Navigate to="/siswa/lengkapi-biodata" replace />
+  if (!needsProfile && isSetup) return <Navigate to="/siswa" replace />
+  if (isSetup) return <Outlet />
+  return <><RoleNavbar role="siswa" /><RoleShell role="siswa" home="/siswa" description="Lihat jadwal kelas dan kabar dari tutor." message={message} data={data} /></>
 }
 
 export default function StudentLayout() {
-  return <StudentDataProvider><RoleNavbar role="siswa" /><StudentShell /></StudentDataProvider>
+  return <StudentDataProvider><StudentShell /></StudentDataProvider>
 }

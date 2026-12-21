@@ -9,7 +9,7 @@ export default function StudentGradesPage() {
       <div className="mt-4 divide-y divide-slate-200">
         {grades.map((grade) => {
           const lesson = data.lessons.find((item) => item.id === grade.lessonId)
-          return <article key={grade.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><p className="font-semibold text-slate-800">{grade.assessment}</p><p className="mt-1 text-sm text-slate-600">{lesson?.subject ?? 'Penilaian'} · {lesson?.level ?? 'Kelas'} · {grade.date}</p></div><span className="rounded border border-amber-900/25 bg-[#fffdf5] px-3 py-1.5 text-lg font-bold text-emerald-900">{grade.score}</span></article>
+          return <article key={grade.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><p className="font-semibold text-slate-800">{grade.assessment}</p><p className="mt-1 text-sm text-slate-600">{lesson?.subject ?? 'Penilaian'} - {lesson?.level ?? 'Kelas'} - {grade.date}</p></div><span className="rounded border border-amber-900/25 bg-[#fffdf5] px-3 py-1.5 text-lg font-bold text-emerald-900">{grade.score}</span></article>
         })}
         {!grades.length && <p className="py-5 text-sm text-slate-600">Belum ada nilai yang dibagikan. Nilai akan muncul setelah tutor mencatat penilaian Anda.</p>}
       </div>

@@ -1,35 +1,5 @@
 import { Link } from 'react-router-dom'
-
-type Sesi = {
-  time: string
-  className: string
-  subject: string
-}
-
-type Kelompok = {
-  days: string
-  sessions: readonly Sesi[]
-}
-
-// Ubah ringkasan jadwal di sini (samakan dengan Jadwal.tsx kalau jadwal berubah).
-const groups: readonly Kelompok[] = [
-  {
-    days: 'Senin – Rabu',
-    sessions: [
-      { time: '13.00–14.00', className: 'SD kelas 1, kelas 2', subject: 'Matematika' },
-      { time: '14.00–15.00', className: 'TK', subject: 'Baca' },
-      { time: '15.00–16.00', className: 'SMP', subject: 'Matematika' },
-    ],
-  },
-  {
-    days: 'Kamis – Sabtu',
-    sessions: [
-      { time: '13.00–14.00', className: 'SD kelas 3, kelas 4', subject: 'Matematika' },
-      { time: '14.00–15.00', className: 'TK', subject: 'Baca' },
-      { time: '15.00–16.00', className: 'SD kelas 5, kelas 6', subject: 'Matematika' },
-    ],
-  },
-]
+import { groupLabel, scheduleGroups } from '../lib/Schedule'
 
 export default function JadwalRingkas() {
   return (
@@ -37,10 +7,10 @@ export default function JadwalRingkas() {
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="sk-judul">
           <h2>Jadwal kelas</h2>
-          <p>Kelas berlangsung Senin–Sabtu, pukul 13.00–16.00. Jadwal per hari tersedia di halaman jadwal.</p>
+          <p>Kelas berlangsung Senin-Sabtu, pukul 13.00-16.00. Jadwal per hari tersedia di halaman jadwal.</p>
         </div>
 
-        <div className="sk-papan-klip mt-16">
+        <div className="sk-papan-klip mt-10">
           <span className="sk-penjepit" aria-hidden="true" />
           <div className="sk-kertas sk-lembar">
             <div className="overflow-x-auto">
@@ -55,11 +25,12 @@ export default function JadwalRingkas() {
                   </tr>
                 </thead>
                 <tbody>
-                  {groups.map(({ days, sessions }) =>
-                    sessions.map(({ time, className, subject }, index) => (
+                  {scheduleGroups.map((group) => {
+                    const days = groupLabel(group)
+                    return group.sessions.map(({ time, className, subject }, index) => (
                       <tr key={`${days}-${time}`}>
                         {index === 0 && (
-                          <th scope="rowgroup" rowSpan={sessions.length} className="whitespace-nowrap">
+                          <th scope="rowgroup" rowSpan={group.sessions.length} className="whitespace-nowrap">
                             {days}
                           </th>
                         )}
@@ -67,15 +38,15 @@ export default function JadwalRingkas() {
                         <td>{className}</td>
                         <td>{subject}</td>
                       </tr>
-                    )),
-                  )}
+                    ))
+                  })}
                 </tbody>
               </table>
             </div>
           </div>
         </div>
 
-        <div className="mt-8 text-center">
+        <div className="mt-6 text-center">
           <Link to="/jadwal" className="sk-btn sk-btn-kertas">
             Lihat jadwal lengkap
           </Link>

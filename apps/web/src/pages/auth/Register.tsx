@@ -1,13 +1,15 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { homePaths, registerStudent } from '../../lib/Auth'
-import { AuthShell, Field, FormError } from './AuthShell'
+import { AuthShell, Field, FormError, PasswordField } from './AuthShell'
 
 export default function Register() {
   const [error, setError] = useState<string>('')
+  const [loading, setLoading] = useState(false)
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    setLoading(true)
     const data = new FormData(event.currentTarget)
     const name = String(data.get('name') ?? '').trim()
     const email = String(data.get('email') ?? '').trim()
@@ -16,13 +18,14 @@ export default function Register() {
 
     if (password !== confirmation) {
       setError('Konfirmasi kata sandi belum cocok.')
+      setLoading(false)
       return
     }
 
-    // Pendaftaran publik otomatis menjadi siswa/orang tua.
-    const result = registerStudent(name, email, password)
+    const result = await registerStudent(name, email, password)
     if (!result.ok) {
       setError(result.error)
+      setLoading(false)
       return
     }
     window.location.assign(homePaths[result.session.role])
@@ -54,23 +57,20 @@ export default function Register() {
           name="email"
           placeholder="nama@email.com"
         />
-        {/* Dua kolom sandi berdampingan mulai lebar sm, menghemat satu baris */}
         <div className="grid gap-[clamp(0.5rem,1.5vh,1rem)] sm:grid-cols-2 sm:gap-x-3">
-          <Field
+          <PasswordField
             label="Kata sandi"
             required
             minLength={6}
             autoComplete="new-password"
-            type="password"
             name="password"
             placeholder="Minimal 6 karakter"
           />
-          <Field
+          <PasswordField
             label="Konfirmasi kata sandi"
             required
             minLength={6}
             autoComplete="new-password"
-            type="password"
             name="confirmation"
             placeholder="Ulangi kata sandi"
           />
@@ -78,8 +78,8 @@ export default function Register() {
 
         {error && <FormError message={error} />}
 
-        <button type="submit" className="sk-btn sk-btn-zamrud w-full py-[clamp(0.55rem,1.4vh,0.8rem)]!">
-          Buat akun
+        <button type="submit" disabled={loading} className="sk-btn sk-btn-zamrud w-full py-[clamp(0.55rem,1.4vh,0.8rem)]! disabled:opacity-60">
+          {loading ? 'Memproses...' : 'Buat akun'}
         </button>
       </form>
 

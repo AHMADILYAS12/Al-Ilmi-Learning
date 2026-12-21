@@ -26,7 +26,7 @@ export default function AttendancePage() {
               {records.map((record, index) => {
                 const learner = data.learners.find((item) => item.id === record.learnerId)
                 const lesson = data.lessons.find((item) => item.id === record.lessonId)
-                return <tr key={`${record.lessonId}-${record.learnerId}-${record.date ?? index}`}><td className="px-5 py-4">{record.date || 'Tanggal tidak dicatat'}</td><th className="px-5 py-4 font-semibold">{learner?.name}</th><td className="px-5 py-4">{lesson?.subject} · {lesson?.level}</td><td className="px-5 py-4">{lesson?.tutor}</td><td className="px-5 py-4"><span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold">{record.status}</span></td></tr>
+                return <tr key={`${record.lessonId}-${record.learnerId}-${record.date ?? index}`}><td className="px-5 py-4">{record.date || 'Tanggal tidak dicatat'}</td><th className="px-5 py-4 font-semibold">{learner?.name}</th><td className="px-5 py-4">{lesson?.subject} - {lesson?.level}</td><td className="px-5 py-4">{lesson?.tutor}</td><td className="px-5 py-4"><span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold">{record.status}</span></td></tr>
               })}
               {records.length === 0 && (
                 <tr><td colSpan={5} className="px-5 py-9 text-center text-slate-600">

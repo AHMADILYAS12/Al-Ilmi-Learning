@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react'
+﻿import { useMemo, useState, type FormEvent } from 'react'
 import { useTutorData } from './TutorDataContext'
 
 export default function TutorGradesPage() {
@@ -20,9 +20,9 @@ export default function TutorGradesPage() {
     return gradeClassFilter === 'Semua kelas' || gradeLesson?.level === gradeClassFilter
   })
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (addGrade(learnerId, lessonId, assessment, Number(score), date)) {
+    if (await addGrade(learnerId, lessonId, assessment, Number(score), date)) {
       setAssessment('')
       setScore('')
     }
@@ -36,7 +36,7 @@ export default function TutorGradesPage() {
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <label className="block text-sm font-medium">Kelas
             <select required value={lessonId} onChange={(event) => { setLessonId(event.currentTarget.value); setLearnerId('') }} disabled={!lessons.length} className="mt-1 w-full rounded border border-amber-900/40 bg-[#fffefb] px-3 py-2.5">
-              {lessons.map((item) => <option key={item.id} value={item.id}>{item.level} · {item.subject}</option>)}
+              {lessons.map((item) => <option key={item.id} value={item.id}>{item.level} - {item.subject}</option>)}
             </select>
           </label>
           <label className="block text-sm font-medium">Siswa
@@ -48,7 +48,7 @@ export default function TutorGradesPage() {
           <label className="block text-sm font-medium">Nama penilaian
             <input required value={assessment} onChange={(event) => setAssessment(event.currentTarget.value)} placeholder="Contoh: Latihan pecahan" className="mt-1 w-full rounded border border-amber-900/40 px-3 py-2.5" />
           </label>
-          <label className="block text-sm font-medium">Nilai (0–100)
+          <label className="block text-sm font-medium">Nilai (0-100)
             <input required type="number" min="0" max="100" step="1" value={score} onChange={(event) => setScore(event.currentTarget.value)} placeholder="Masukkan nilai" className="mt-1 w-full rounded border border-amber-900/40 px-3 py-2.5" />
           </label>
           <label className="block text-sm font-medium sm:col-span-2">Tanggal penilaian
@@ -59,12 +59,12 @@ export default function TutorGradesPage() {
       </form>
 
       <section className="p-5 sm:p-6">
-        <div className="flex flex-wrap items-end justify-between gap-3"><div><h2>Nilai yang sudah diberikan</h2><p className="mt-1 text-sm text-slate-600">Riwayat nilai untuk siswa di kelas yang Anda ampu.</p></div><div className="flex items-center gap-3"><label className="text-sm font-medium">Kelas<select value={gradeClassFilter} onChange={(event) => setGradeClassFilter(event.currentTarget.value)} className="ml-2 rounded border border-amber-900/40 bg-[#fffefb] px-3 py-2"><option>Semua kelas</option>{classOptions.map((level) => <option key={level}>{level}</option>)}</select></label><span className="rounded-full border border-amber-900/25 bg-[#fffdf5] px-3 py-1 text-sm">{visibleGrades.length} nilai</span></div></div>
+        <div className="flex flex-wrap items-end justify-between gap-3"><div><h2>Nilai yang sudah diberikan</h2><p className="mt-1 text-sm text-slate-600">Riwayat nilai untuk siswa di kelas yang Anda ampu.</p></div><div className="flex items-center gap-3"><label className="text-sm font-medium">Kelas<select value={gradeClassFilter} onChange={(event) => setGradeClassFilter(event.currentTarget.value)} className="ml-2 rounded border border-amber-900/40 bg-[#fffdfb] px-3 py-2"><option>Semua kelas</option>{classOptions.map((level) => <option key={level}>{level}</option>)}</select></label><span className="rounded-full border border-amber-900/25 bg-[#fffdf5] px-3 py-1 text-sm">{visibleGrades.length} nilai</span></div></div>
         <div className="mt-4 divide-y divide-slate-200">
           {visibleGrades.map((grade) => {
             const student = learners.find((item) => item.id === grade.learnerId)
             const gradeLesson = lessons.find((item) => item.id === grade.lessonId)
-            return <article key={grade.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><p className="font-semibold text-slate-800">{student?.name ?? 'Siswa'}</p><p className="mt-1 text-sm text-slate-600">{grade.assessment} · {gradeLesson?.level ?? 'Kelas'} · {grade.date}</p></div><span className="rounded border border-amber-900/25 bg-[#fffdf5] px-3 py-1.5 text-lg font-bold text-emerald-900">{grade.score}</span></article>
+            return <article key={grade.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><p className="font-semibold text-slate-800">{student?.name ?? 'Siswa'}</p><p className="mt-1 text-sm text-slate-600">{grade.assessment} - {gradeLesson?.level ?? 'Kelas'} - {grade.date}</p></div><span className="rounded border border-amber-900/25 bg-[#fffdf5] px-3 py-1.5 text-lg font-bold text-emerald-900">{grade.score}</span></article>
           })}
           {!grades.length && <p className="py-5 text-sm text-slate-600">Belum ada nilai. Isi formulir di atas untuk mencatat penilaian pertama.</p>}
           {grades.length > 0 && !visibleGrades.length && <p className="py-5 text-sm text-slate-600">Belum ada nilai untuk kelas ini.</p>}

@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:19
+    container_name: alilmi-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: alilmi_learning
+      POSTGRES_USER: alilmi_admin
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Buat file .env dari .env.example dan isi POSTGRES_PASSWORD}
+    ports:
+      - "5432:5432"
+    volumes:
+      - alilmi_postgres_data:/var/lib/postgresql
+      - ./apps/api/sql/schema.sql:/docker-entrypoint-initdb.d/001-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alilmi_admin -d alilmi_learning"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:9.19
+    container_name: alilmi-pgadmin
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@alilmi.test}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:?Buat file .env dari .env.example dan isi PGADMIN_PASSWORD}
+    ports:
+      - "5050:80"
+    volumes:
+      - alilmi_pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  alilmi_postgres_data:
+  alilmi_pgadmin_data:

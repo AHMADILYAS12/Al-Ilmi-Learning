@@ -21,7 +21,7 @@ export default function StudentPaymentsPage() {
           <article key={invoice.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
             <div>
               <p className="font-semibold text-slate-800">Periode {invoice.period}</p>
-              <p className="mt-1 text-sm text-slate-600">{formatRupiah(invoice.amount)} · {invoice.status}</p>
+              <p className="mt-1 text-sm text-slate-600">{formatRupiah(invoice.amount)} - {invoice.status}</p>
               {invoice.paymentMethod && <p className="mt-1 text-xs font-medium text-emerald-900">Metode: {invoice.paymentMethod}</p>}
             </div>
             {invoice.status === 'Menunggu' && (
@@ -37,7 +37,8 @@ export default function StudentPaymentsPage() {
                   >
                     <option value="">Pilih metode</option>
                     <option value="Cash">Cash</option>
-                    <option value="Transfer">Transfer</option>
+                    <option value="Transfer rekening">TF via rekening</option>
+                    <option value="E-wallet">TF via e-wallet</option>
                   </select>
                 </label>
                 <button

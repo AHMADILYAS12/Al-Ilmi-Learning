@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { getSession, type Role } from '../lib/Auth'
 import type { Announcement, PortalData } from '../lib/PortalData'
@@ -8,12 +8,12 @@ import { useAdminData } from './Admin/AdminDataContext'
 import { useTutorData } from './Tutor/TutorDataContext'
 import { useStudentData } from './Siswa/StudentDataContext'
 
-function AnnouncementForm({ onPublish }: { onPublish: (announcement: Pick<Announcement, 'title' | 'message' | 'audience'>) => boolean }) {
-  function submit(event: FormEvent<HTMLFormElement>) {
+function AnnouncementForm({ onPublish }: { onPublish: (announcement: Pick<Announcement, 'title' | 'message' | 'audience'>) => Promise<boolean> }) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     const values = new FormData(form)
-    if (onPublish({ title: String(values.get('title') ?? ''), message: String(values.get('message') ?? ''), audience: String(values.get('audience') ?? 'all') as Announcement['audience'] })) form.reset()
+    if (await onPublish({ title: String(values.get('title') ?? ''), message: String(values.get('message') ?? ''), audience: String(values.get('audience') ?? 'all') as Announcement['audience'] })) form.reset()
   }
 
   return <form onSubmit={submit} className="mt-6 p-5 sm:p-6"><h2>Buat pengumuman</h2><p className="mt-1 text-sm text-slate-600">Pengumuman masuk ke pusat notifikasi akun yang dipilih.</p><div className="mt-4 grid gap-4 sm:grid-cols-2"><label className="text-sm font-medium">Judul<input name="title" required maxLength={100} className="mt-1 w-full rounded border border-amber-900/40 px-3 py-2.5" /></label><label className="text-sm font-medium">Penerima<select name="audience" className="mt-1 w-full rounded border border-amber-900/40 bg-[#fffefb] px-3 py-2.5"><option value="all">Semua role</option><option value="siswa">Siswa</option><option value="tutor">Tutor</option><option value="admin">Admin</option></select></label><label className="text-sm font-medium sm:col-span-2">Isi pengumuman<textarea name="message" required rows={3} maxLength={600} className="mt-1 w-full rounded border border-amber-900/40 px-3 py-2.5" /></label></div><button type="submit" className="mt-4 rounded-lg px-4 py-2.5 text-sm font-semibold">Kirim pengumuman</button></form>

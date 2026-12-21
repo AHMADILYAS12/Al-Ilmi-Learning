@@ -4,6 +4,7 @@ import '@fontsource/gochi-hand/400.css'
 import type { InputHTMLAttributes, ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, MotionConfig } from 'framer-motion'
+import PasswordInput from '../../components/PasswordInput'
 
 /* Kerangka bersama halaman Login dan Register.
    - lg ke atas: papan tulis di kiri (kata-kata ditulis kapur), halaman buku di kanan.
@@ -105,6 +106,17 @@ export function Field({ label, ...input }: { label: string } & InputHTMLAttribut
       {label}
       <input {...input} className={inputClass} />
     </label>
+  )
+}
+
+export function PasswordField({ label, ...input }: { label: string } & InputHTMLAttributes<HTMLInputElement>) {
+  return (
+    <PasswordInput
+      label={label}
+      labelClassName="block text-[0.9rem] font-bold text-[#1f2d3d]"
+      inputClassName={inputClass}
+      {...input}
+    />
   )
 }
 

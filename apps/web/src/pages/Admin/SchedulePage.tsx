@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import AdminPage, { ADMIN_FIELD } from './AdminPage'
 import { useAdminData } from './AdminDataContext'
@@ -16,11 +16,11 @@ export default function SchedulePage() {
     (filter === 'Semua jenjang' || lesson.level === filter) && (!selectedTutor || lesson.tutor === selectedTutor),
   )
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     const values = new FormData(form)
-    const success = addLesson({
+    const success = await addLesson({
       day: String(values.get('day') ?? ''),
       time: String(values.get('time') ?? ''),
       level: String(values.get('level') ?? ''),
@@ -51,10 +51,10 @@ export default function SchedulePage() {
             {lessons.map((lesson) => (
               <article key={lesson.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <div>
-                  <p className="font-semibold text-slate-800">{lesson.subject} · {lesson.level}</p>
-                  <p className="mt-1 text-sm text-slate-600">{lesson.day}, {lesson.time} · Tutor {lesson.tutor}</p>
+                  <p className="font-semibold text-slate-800">{lesson.subject}  {lesson.level}</p>
+                  <p className="mt-1 text-sm text-slate-600">{lesson.day}, {lesson.time}  Tutor {lesson.tutor}</p>
                 </div>
-                <button type="button" onClick={() => deleteLesson(lesson.id)} className="rounded border border-rose-400 px-3 py-2 text-xs font-semibold text-rose-900 hover:bg-rose-50">Hapus</button>
+                <button type="button" onClick={() => { void deleteLesson(lesson.id) }} className="rounded border border-rose-400 px-3 py-2 text-xs font-semibold text-rose-900 hover:bg-rose-50">Hapus</button>
               </article>
             ))}
             {lessons.length === 0 && <p className="py-5 text-sm text-slate-600">Belum ada jadwal{selectedTutor ? ` untuk ${selectedTutor}` : ' pada jenjang ini'}.</p>}
@@ -67,7 +67,7 @@ export default function SchedulePage() {
             <select name="day" required className={ADMIN_FIELD}>{weekdays.map((day) => <option key={day}>{day}</option>)}</select>
           </label>
           <label className="mt-3 block text-sm font-medium">Waktu
-            <input name="time" required placeholder="13.00–14.00" className={ADMIN_FIELD} />
+            <input name="time" required placeholder="13.00-14.00" className={ADMIN_FIELD} />
           </label>
           <label className="mt-3 block text-sm font-medium">Jenjang
             <select name="level" required className={ADMIN_FIELD}>{levels.map((level) => <option key={level}>{level}</option>)}</select>

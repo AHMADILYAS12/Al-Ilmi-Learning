@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { formatRupiah } from '../../lib/PortalData'
 import AdminPage, { ADMIN_FIELD } from './AdminPage'
 import { useAdminData } from './AdminDataContext'
@@ -12,11 +12,11 @@ export default function FinancePage() {
   const invoices = data.invoices.filter((invoice) => range === 'Semua periode' || invoice.period === range)
   const periods = [...new Set(data.invoices.map((invoice) => invoice.period))]
 
-  function submitInvoice(event: FormEvent<HTMLFormElement>) {
+  async function submitInvoice(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     const values = new FormData(form)
-    if (addInvoice({ learnerId: String(values.get('learner') ?? ''), period: String(values.get('period') ?? ''), amount: Number(values.get('amount')) })) form.reset()
+    if (await addInvoice({ learnerId: String(values.get('learner') ?? ''), period: String(values.get('period') ?? ''), amount: Number(values.get('amount')) })) form.reset()
   }
 
   return (
@@ -47,7 +47,7 @@ export default function FinancePage() {
         <div className="divide-y divide-slate-200">
           {invoices.map((invoice) => {
             const learner = data.learners.find((item) => item.id === invoice.learnerId)
-            return <article key={invoice.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"><div><p className="font-semibold">{learner?.name ?? 'Siswa'} · {invoice.period}</p><p className="text-sm">{formatRupiah(invoice.amount)}</p><p className="mt-1 text-xs text-slate-600">Metode: {invoice.paymentMethod ?? 'Belum dipilih'}</p></div><button type="button" onClick={() => toggleInvoice(invoice.id)} className="rounded border border-emerald-800 px-3 py-2 text-xs font-semibold">{invoice.status} · ubah</button></article>
+            return <article key={invoice.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4"><div><p className="font-semibold">{learner?.name ?? 'Siswa'}  {invoice.period}</p><p className="text-sm">{formatRupiah(invoice.amount)}</p><p className="mt-1 text-xs text-slate-600">Metode: {invoice.paymentMethod ?? 'Belum dipilih'}</p></div><button type="button" onClick={() => { void toggleInvoice(invoice.id) }} className="rounded border border-emerald-800 px-3 py-2 text-xs font-semibold">{invoice.status}  ubah</button></article>
           })}
           {invoices.length === 0 && <p className="p-5 text-sm text-slate-600">Belum ada pemasukan atau tagihan pada periode ini.</p>}
         </div>

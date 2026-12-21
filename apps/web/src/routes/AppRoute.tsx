@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+﻿import { Routes, Route, Navigate } from "react-router-dom";
 import ProtectedRoute from "../pages/auth/ProtectedRoute";
 
 import Login from "../pages/auth/Login";
@@ -14,7 +14,10 @@ import FinancePage from "../pages/Admin/FinancePage";
 import ExpensesPage from "../pages/Admin/ExpensesPage";
 import ReportsPage from "../pages/Admin/ReportsPage";
 import SettingsPage from "../pages/Admin/SettingsPage";
+import BackupPage from "../pages/Admin/BackupPage";
+import RoleBackupPage from "../pages/RoleBackupPage";
 import { AdminNotificationsPage, StudentNotificationsPage, TutorNotificationsPage } from "../pages/NotificationsPage";
+import RoleChatPage from "../pages/Chat/RoleChatPage";
 import TutorLayout from "../pages/Tutor/TutorLayout";
 import TutorDashboard from "../pages/Tutor/TutorDashboard";
 import TutorSchedulePage from "../pages/Tutor/TutorSchedulePage";
@@ -58,6 +61,8 @@ const AppRoute = () => {
           </Route>
           <Route path="laporan" element={<Navigate to="/admin/keuangan/laporan" replace />} />
           <Route path="pengaturan" element={<SettingsPage />} />
+          <Route path="backup" element={<BackupPage />} />
+          <Route path="pesan" element={<RoleChatPage role="admin" />} />
           <Route path="notifikasi" element={<AdminNotificationsPage />} />
           <Route path="*" element={<AdminDashboard />} />
         </Route>
@@ -71,6 +76,8 @@ const AppRoute = () => {
           <Route path="catatan" element={<TutorNotesPage />} />
           <Route path="nilai" element={<TutorGradesPage />} />
           <Route path="pengaturan" element={<TutorSettingsPage />} />
+          <Route path="backup" element={<RoleBackupPage role="tutor" />} />
+          <Route path="pesan" element={<RoleChatPage role="tutor" />} />
           <Route path="notifikasi" element={<TutorNotificationsPage />} />
           <Route path="*" element={<TutorDashboard />} />
         </Route>
@@ -84,6 +91,8 @@ const AppRoute = () => {
           <Route path="nilai" element={<StudentGradesPage />} />
           <Route path="pembayaran" element={<StudentPaymentsPage />} />
           <Route path="pengaturan" element={<StudentSettingsPage />} />
+          <Route path="backup" element={<RoleBackupPage role="siswa" />} />
+          <Route path="pesan" element={<RoleChatPage role="siswa" />} />
           <Route path="notifikasi" element={<StudentNotificationsPage />} />
           <Route path="*" element={<StudentDashboard />} />
         </Route>
@@ -98,3 +107,4 @@ const AppRoute = () => {
 };
 
 export default AppRoute;
+

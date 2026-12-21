@@ -57,14 +57,14 @@ export default function RouteTransition({ children }: { children: ReactNode }) {
 
   return (
     <div ref={contentRef} className="route-transition-content min-w-0">
-      <AnimatePresence mode="wait">
+      <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={location.pathname}
           className="min-w-0"
-          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={reduceMotion ? undefined : { opacity: 0, y: -4 }}
-          transition={{ duration: reduceMotion ? 0 : 0.2, ease: 'easeOut' }}
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={reduceMotion ? undefined : { opacity: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.18, ease: 'easeOut' }}
         >
           {children}
         </motion.div>

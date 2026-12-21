@@ -1,0 +1,53 @@
+﻿import crypto from 'node:crypto'
+
+const TOKEN_SECRET = process.env.TOKEN_SECRET ?? 'alilmi-dev-secret'
+
+export function hashPassword(password) {
+  const salt = crypto.randomBytes(16).toString('hex')
+  const hash = crypto.scryptSync(password, salt, 64).toString('hex')
+  return `scrypt:${salt}:${hash}`
+}
+
+export function verifyPassword(password, stored) {
+  if (typeof stored !== 'string') return false
+  const [scheme, salt, hash] = stored.split(':')
+  if (scheme !== 'scrypt' || !salt || !hash) return false
+  const candidate = crypto.scryptSync(password, salt, 64).toString('hex')
+  const a = Buffer.from(hash, 'hex')
+  const b = Buffer.from(candidate, 'hex')
+  return a.length === b.length && crypto.timingSafeEqual(a, b)
+}
+
+const ID_CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+export function newId(size = 12) {
+  const bytes = crypto.randomBytes(size)
+  let out = ''
+  for (let i = 0; i < size; i += 1) out += ID_CHARS[bytes[i] % ID_CHARS.length]
+  return out
+}
+
+export function signToken(payload) {
+  const data = Buffer.from(JSON.stringify({ ...payload, exp: Date.now() + 1000 * 60 * 60 * 24 * 7 })).toString('base64url')
+  const sig = crypto.createHmac('sha256', TOKEN_SECRET).update(data).digest('base64url')
+  return `${data}.${sig}`
+}
+
+export function verifyToken(token) {
+  if (typeof token !== 'string' || !token.includes('.')) return null
+  const [data, sig] = token.split('.')
+  const expected = crypto.createHmac('sha256', TOKEN_SECRET).update(data).digest('base64url')
+  const a = Buffer.from(sig)
+  const b = Buffer.from(expected)
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null
+  try {
+    const payload = JSON.parse(Buffer.from(data, 'base64url').toString('utf8'))
+    if (!payload.exp || payload.exp < Date.now()) return null
+    return payload
+  } catch {
+    return null
+  }
+}
+
+export function publicUser(row) {
+  return { id: row.id, name: row.full_name, email: row.email, role: row.role }
+}

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { useTutorData } from '../pages/Tutor/TutorDataContext'
 
 export default function TutorNoteComposer() {
@@ -7,9 +7,9 @@ export default function TutorNoteComposer() {
   const [text, setText] = useState('')
   const learner = learners.find((item) => item.id === learnerId)
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (!addLearningNote(learnerId, text)) return
+    if (!await addLearningNote(learnerId, text)) return
     setText('')
   }
 
@@ -19,7 +19,7 @@ export default function TutorNoteComposer() {
       <p className="mt-1 text-sm text-slate-600">Catatan muncul pada menu Catatan di akun siswa yang dipilih.</p>
       <label className="mt-4 block text-sm font-medium">Pilih siswa
         <select value={learnerId} onChange={(event) => setLearnerId(event.currentTarget.value)} required disabled={!learners.length} className="mt-1 w-full rounded border border-amber-900/40 bg-[#fffefb] px-3 py-2.5 disabled:opacity-60">
-          {learners.map((item) => <option key={item.id} value={item.id}>{item.name} · {item.level}</option>)}
+          {learners.map((item) => <option key={item.id} value={item.id}>{item.name} - {item.level}</option>)}
         </select>
       </label>
       {learner ? (

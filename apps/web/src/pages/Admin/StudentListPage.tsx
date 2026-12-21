@@ -1,4 +1,4 @@
-import { Fragment, useState, type FormEvent } from 'react'
+﻿import { Fragment, useState, type FormEvent } from 'react'
 import AdminPage, { ADMIN_FIELD } from './AdminPage'
 import { useAdminData } from './AdminDataContext'
 import StudentAttendanceNav from './StudentAttendanceNav'
@@ -25,11 +25,11 @@ export default function StudentListPage() {
       && (classLevel === 'Semua kelas' || learner.level === classLevel)
   }).sort((a, b) => levels.indexOf(a.level) - levels.indexOf(b.level) || a.name.localeCompare(b.name, 'id'))
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     const values = new FormData(form)
-    if (addLearner({ name: String(values.get('name') ?? ''), email: String(values.get('email') ?? ''), level: String(values.get('level') ?? '') })) form.reset()
+    if (await addLearner({ name: String(values.get('name') ?? ''), email: String(values.get('email') ?? ''), level: String(values.get('level') ?? '') })) form.reset()
   }
 
   return (
@@ -37,7 +37,7 @@ export default function StudentListPage() {
       <StudentAttendanceNav />
       <section className="mt-7 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
         <div className="overflow-hidden">
-          <div className="border-b border-slate-200 px-5 py-4"><h2>Siswa aktif</h2><p className="mt-1 text-sm text-slate-600">Akun siswa dan data contoh tersimpan di browser ini.</p></div>
+          <div className="border-b border-slate-200 px-5 py-4"><h2>Siswa aktif</h2><p className="mt-1 text-sm text-slate-600">Data siswa tersimpan di database.</p></div>
           <div role="group" aria-label="Kategori kelas siswa" className="flex gap-2 overflow-x-auto px-4 pt-4 pb-1">
             {categories.map((item) => (
               <button key={item} type="button" aria-pressed={category === item} onClick={() => { setCategory(item); setClassLevel('Semua kelas') }} className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${category === item ? 'border-amber-950 bg-amber-200 text-amber-950 shadow-inner' : 'border-amber-900/25 bg-[#fffdf5] text-slate-700 hover:bg-amber-50'}`}>
@@ -63,8 +63,8 @@ export default function StudentListPage() {
                         <tr key={learner.id}>
                           <th className="px-5 py-4 font-semibold">{learner.name}</th>
                           <td className="px-5 py-4">{learner.email}</td>
-                          <td className="px-5 py-4"><select aria-label={`Jenjang ${learner.name}`} value={learner.level} onChange={(event) => updateLearnerLevel(learner.id, event.currentTarget.value)} className="rounded border border-amber-900/40 bg-[#fffefb] px-2.5 py-2">{levels.map((option) => <option key={option}>{option}</option>)}</select></td>
-                          <td className="px-5 py-4"><button type="button" onClick={() => deleteLearner(learner.id)} className="rounded border border-rose-400 px-3 py-2 text-xs font-semibold text-rose-900 hover:bg-rose-50">Hapus</button></td>
+                          <td className="px-5 py-4"><select aria-label={`Jenjang ${learner.name}`} value={learner.level} onChange={(event) => { void updateLearnerLevel(learner.id, event.currentTarget.value) }} className="rounded border border-amber-900/40 bg-[#fffefb] px-2.5 py-2">{levels.map((option) => <option key={option}>{option}</option>)}</select></td>
+                          <td className="px-5 py-4"><button type="button" onClick={() => { void deleteLearner(learner.id) }} className="rounded border border-rose-400 px-3 py-2 text-xs font-semibold text-rose-900 hover:bg-rose-50">Hapus</button></td>
                         </tr>
                       ))}
                     </Fragment>
@@ -73,7 +73,7 @@ export default function StudentListPage() {
                 {filtered.length === 0 && (
                   <tr><td colSpan={4} className="px-5 py-8 text-center text-slate-600">
                     {data.learners.length === 0
-                      ? <div><p>Data siswa di browser ini kosong.</p><button type="button" onClick={resetDemoData} className="mt-3 rounded-lg border border-amber-900 bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-950 hover:bg-amber-200">Pulihkan data demo</button></div>
+                      ? <div><p>Data siswa belum ada.</p><button type="button" onClick={resetDemoData} className="mt-3 rounded-lg border border-amber-900 bg-amber-100 px-4 py-2 text-sm font-semibold text-amber-950 hover:bg-amber-200">Info data</button></div>
                       : 'Tidak ada siswa yang cocok dengan pencarian atau jenjang ini.'}
                   </td></tr>
                 )}

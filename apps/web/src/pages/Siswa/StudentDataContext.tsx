@@ -1,6 +1,8 @@
-import { createContext, useContext, useState, type ReactNode } from 'react'
+﻿import { createContext, useContext, type ReactNode } from 'react'
+import { api } from '../../Services'
 import { getSession } from '../../lib/Auth'
-import { getPortalData, savePortalData, type PaymentMethod, type PortalData } from '../../lib/PortalData'
+import { usePortalData } from '../../lib/usePortalData'
+import type { PaymentMethod, PortalData } from '../../lib/PortalData'
 
 type StudentDataValue = {
   data: PortalData
@@ -11,39 +13,34 @@ type StudentDataValue = {
   grades: NonNullable<PortalData['grades']>
   invoices: PortalData['invoices']
   message: string
-  confirmPayment: (invoiceId: string, paymentMethod: PaymentMethod) => void
+  loading: boolean
+  refresh: () => Promise<void>
+  confirmPayment: (invoiceId: string, paymentMethod: PaymentMethod) => Promise<void>
 }
 
 const StudentDataContext = createContext<StudentDataValue | null>(null)
 
 export function StudentDataProvider({ children }: { children: ReactNode }) {
   const session = getSession()
-  const [data, setData] = useState<PortalData>(() => getPortalData(session))
-  const [message, setMessage] = useState('')
-  const learner = data.learners.find((item) => item.email === session?.email)
-  const lessons = learner?.level === 'Belum dipilih'
-    ? data.lessons
-    : data.lessons.filter((lesson) => lesson.level === learner?.level)
+  const { data, message, loading, refresh, submit } = usePortalData('Gagal memuat data siswa.')
+
+  const learner = data.learners.find((item) => item.email === session?.email) ?? data.learners[0]
+  const lessons = learner?.level === 'Belum dipilih' ? data.lessons : data.lessons.filter((lesson) => lesson.level === learner?.level)
   const lessonIds = new Set(lessons.map((lesson) => lesson.id))
   const attendance = data.attendance.filter((record) => record.learnerId === learner?.id && lessonIds.has(record.lessonId))
   const notes = data.notes.filter((note) => note.learnerId === learner?.id)
   const grades = (data.grades ?? []).filter((grade) => grade.learnerId === learner?.id)
   const invoices = data.invoices.filter((invoice) => invoice.learnerId === learner?.id)
 
-  function confirmPayment(invoiceId: string, paymentMethod: PaymentMethod) {
-    if (!invoices.some((invoice) => invoice.id === invoiceId && invoice.status === 'Menunggu')) return
-    const next = {
-      ...data,
-      invoices: data.invoices.map((invoice) => invoice.id === invoiceId && invoice.status === 'Menunggu'
-        ? { ...invoice, paymentMethod, status: 'Menunggu verifikasi' as const }
-        : invoice),
-    }
-    setData(next)
-    savePortalData(next)
-    setMessage('Konfirmasi pembayaran dikirim. Admin akan memperbarui statusnya setelah pemeriksaan.')
+  async function confirmPayment(invoiceId: string, paymentMethod: PaymentMethod) {
+    await submit(
+      () => api.confirmPayment(invoiceId, paymentMethod),
+      'Konfirmasi pembayaran dikirim. Admin akan memperbarui statusnya setelah pemeriksaan.',
+      'Gagal mengirim konfirmasi pembayaran.',
+    )
   }
 
-  return <StudentDataContext.Provider value={{ data, learner, lessons, attendance, notes, grades, invoices, message, confirmPayment }}>{children}</StudentDataContext.Provider>
+  return <StudentDataContext.Provider value={{ data, learner, lessons, attendance, notes, grades, invoices, message, loading, refresh, confirmPayment }}>{children}</StudentDataContext.Provider>
 }
 
 export function useStudentData() {

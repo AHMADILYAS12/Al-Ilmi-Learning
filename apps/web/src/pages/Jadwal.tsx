@@ -1,31 +1,4 @@
-type ScheduleRow = {
-  day: string
-  time: string
-  className: string
-  subject: string
-}
-
-// Ubah isi jadwal di sini.
-const schedule: readonly ScheduleRow[] = [
-  { day: 'Senin', time: '13.00–14.00', className: 'SD kelas 1, kelas 2', subject: 'Matematika' },
-  { day: ' ', time: '14.00–15.00', className: 'TK', subject: 'Baca' },
-  { day: ' ', time: '15.00–16.00', className: 'SMP', subject: 'Matematika' },
-  { day: 'Selasa', time: '13.00–14.00', className: 'SD kelas 1, kelas 2', subject: 'Matematika' },
-  { day: ' ', time: '14.00–15.00', className: 'TK', subject: 'Baca' },
-  { day: ' ', time: '15.00–16.00', className: 'SMP', subject: 'Matematika' },
-  { day: 'Rabu', time: '13.00–14.00', className: 'SD kelas 1, kelas 2', subject: 'Matematika' },
-  { day: ' ', time: '14.00–15.00', className: 'TK', subject: 'Baca' },
-  { day: ' ', time: '15.00–16.00', className: 'SMP', subject: 'Matematika' },
-  { day: 'Kamis', time: '13.00–14.00', className: 'SD kelas 3, kelas 4', subject: 'Matematika' },
-  { day: ' ', time: '14.00–15.00', className: 'TK', subject: 'Baca' },
-  { day: ' ', time: '15.00–16.00', className: 'SD kelas 5, kelas 6', subject: 'Matematika' },
-  { day: 'Jumat', time: '13.00–14.00', className: 'SD kelas 3, kelas 4', subject: 'Matematika' },
-  { day: ' ', time: '14.00–15.00', className: 'TK', subject: 'Baca' },
-  { day: ' ', time: '15.00–16.00', className: 'SD kelas 5, kelas 6', subject: 'Matematika' },
-  { day: 'Sabtu', time: '13.00–14.00', className: 'SD kelas 3, kelas 4', subject: 'Matematika' },
-  { day: ' ', time: '14.00–15.00', className: 'TK', subject: 'Baca' },
-  { day: ' ', time: '15.00–16.00', className: 'SD kelas 5, kelas 6', subject: 'Matematika' },
-]
+import { scheduleRows } from '../lib/Schedule'
 
 type JadwalProps = {
   /** true: dipakai sebagai halaman sendiri (/jadwal), isi di tengah layar.
@@ -62,7 +35,7 @@ export default function Jadwal({ tengah = false }: JadwalProps) {
                   </tr>
                 </thead>
                 <tbody>
-                  {schedule.map(({ day, time, className, subject }, index) => (
+                  {scheduleRows.map(({ day, time, className, subject }, index) => (
                     <tr key={`${day.trim()}-${time}-${index}`}>
                       <th scope="row">{day}</th>
                       <td className="whitespace-nowrap">{time}</td>

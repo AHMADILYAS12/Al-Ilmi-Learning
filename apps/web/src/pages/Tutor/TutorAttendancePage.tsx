@@ -68,7 +68,7 @@ export default function TutorAttendancePage() {
           </label>
           <label className="block text-sm font-semibold">Kelas
             <select value={lesson?.id ?? ''} onChange={(event) => setLessonId(event.currentTarget.value)} required disabled={!categoryLessons.length} className="mt-1 block w-full rounded border border-amber-900/40 bg-[#fffefb] px-3 py-2.5">
-              {categoryLessons.map((item) => <option key={item.id} value={item.id}>{item.subject} · {item.level} · {item.day} {item.time}</option>)}
+              {categoryLessons.map((item) => <option key={item.id} value={item.id}>{item.subject} - {item.level} - {item.day} {item.time}</option>)}
             </select>
           </label>
           <label className="block text-sm font-semibold">Tanggal absensi
@@ -112,7 +112,7 @@ export default function TutorAttendancePage() {
           {classHistory.map((record, index) => {
             const learner = learners.find((item) => item.id === record.learnerId)
             const recordLesson = lessons.find((item) => item.id === record.lessonId)
-            return <article key={`${record.lessonId}-${record.learnerId}-${record.date ?? index}`} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><p className="font-semibold text-slate-800">{learner?.name ?? 'Siswa'} · {recordLesson?.subject ?? 'Kelas'}</p><p className="mt-1 text-sm text-slate-600">{record.date || 'Tanggal tidak dicatat'}</p></div><span className={`rounded-full px-3 py-1 text-xs font-semibold ${record.status === 'Hadir' ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}`}>{record.status}</span></article>
+            return <article key={`${record.lessonId}-${record.learnerId}-${record.date ?? index}`} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><p className="font-semibold text-slate-800">{learner?.name ?? 'Siswa'} - {recordLesson?.subject ?? 'Kelas'}</p><p className="mt-1 text-sm text-slate-600">{record.date || 'Tanggal tidak dicatat'}</p></div><span className={`rounded-full px-3 py-1 text-xs font-semibold ${record.status === 'Hadir' ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}`}>{record.status}</span></article>
           })}
           {classHistory.length === 0 && <p className="py-5 text-sm text-slate-600">Belum ada absensi untuk kelas ini. {session?.name ?? 'Tutor'}, silakan pilih tanggal dan mulai mengisi.</p>}
         </div>
