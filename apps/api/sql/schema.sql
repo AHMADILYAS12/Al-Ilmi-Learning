@@ -10,6 +10,28 @@ CREATE TABLE IF NOT EXISTS users (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
+CREATE TABLE IF NOT EXISTS user_usernames (
+  username VARCHAR(30) PRIMARY KEY,
+  user_id TEXT NOT NULL UNIQUE REFERENCES users(id) ON DELETE CASCADE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS user_sessions (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  token_hash TEXT NOT NULL UNIQUE,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  expires_at TIMESTAMPTZ NOT NULL,
+  revoked_at TIMESTAMPTZ
+);
+
+CREATE TABLE IF NOT EXISTS login_attempts (
+  identifier TEXT PRIMARY KEY,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  locked_until TIMESTAMPTZ,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
 CREATE TABLE IF NOT EXISTS students (
   id TEXT PRIMARY KEY,
   user_id TEXT UNIQUE REFERENCES users(id) ON DELETE SET NULL,
@@ -75,12 +97,18 @@ CREATE TABLE IF NOT EXISTS grades (
 CREATE TABLE IF NOT EXISTS invoices (
   id TEXT PRIMARY KEY,
   student_id TEXT NOT NULL REFERENCES students(id) ON DELETE CASCADE,
-  period VARCHAR(80) NOT NULL,
-  amount NUMERIC(14,2) NOT NULL CHECK (amount > 0),
-  status VARCHAR(30) NOT NULL DEFAULT 'Menunggu' CHECK (status IN ('Lunas', 'Menunggu', 'Menunggu verifikasi')),
+  period VARCHAR(40) NOT NULL,
+  amount NUMERIC(12,2) NOT NULL CHECK (amount >= 0),
+  status VARCHAR(20) NOT NULL CHECK (status IN ('Lunas', 'Menunggu', 'Menunggu verifikasi')),
   payment_method VARCHAR(20) CHECK (payment_method IN ('Cash', 'Transfer rekening', 'E-wallet')),
-  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  UNIQUE (student_id, period)
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE TABLE IF NOT EXISTS invoice_billing_details (
+  invoice_id TEXT PRIMARY KEY,
+  billing_type VARCHAR(20) NOT NULL DEFAULT 'Bulanan',
+  due_date DATE,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
 CREATE TABLE IF NOT EXISTS invoice_payment_details (

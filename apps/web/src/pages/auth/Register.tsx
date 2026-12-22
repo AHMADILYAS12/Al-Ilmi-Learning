@@ -13,16 +13,22 @@ export default function Register() {
     const data = new FormData(event.currentTarget)
     const name = String(data.get('name') ?? '').trim()
     const email = String(data.get('email') ?? '').trim()
+    const username = String(data.get('username') ?? '').trim().toLowerCase()
     const password = String(data.get('password') ?? '')
     const confirmation = String(data.get('confirmation') ?? '')
 
+    if (!/^[a-z0-9][a-z0-9_.-]{2,29}$/.test(username)) {
+      setError('Username 3 sampai 30 karakter, diawali huruf atau angka, hanya huruf, angka, titik, garis bawah, dan tanda hubung.')
+      setLoading(false)
+      return
+    }
     if (password !== confirmation) {
       setError('Konfirmasi kata sandi belum cocok.')
       setLoading(false)
       return
     }
 
-    const result = await registerStudent(name, email, password)
+    const result = await registerStudent(name, email, username, password)
     if (!result.ok) {
       setError(result.error)
       setLoading(false)
@@ -57,19 +63,29 @@ export default function Register() {
           name="email"
           placeholder="nama@email.com"
         />
+        <Field
+          label="Username"
+          required
+          autoComplete="username"
+          minLength={3}
+          maxLength={30}
+          pattern="[A-Za-z0-9][A-Za-z0-9_.-]{2,29}"
+          name="username"
+          placeholder="3 sampai 30 karakter"
+        />
         <div className="grid gap-[clamp(0.5rem,1.5vh,1rem)] sm:grid-cols-2 sm:gap-x-3">
           <PasswordField
             label="Kata sandi"
             required
-            minLength={6}
+            minLength={8}
             autoComplete="new-password"
             name="password"
-            placeholder="Minimal 6 karakter"
+            placeholder="Minimal 8 karakter"
           />
           <PasswordField
             label="Konfirmasi kata sandi"
             required
-            minLength={6}
+            minLength={8}
             autoComplete="new-password"
             name="confirmation"
             placeholder="Ulangi kata sandi"

@@ -1,6 +1,9 @@
 ﻿import crypto from 'node:crypto'
 
-const TOKEN_SECRET = process.env.TOKEN_SECRET ?? 'alilmi-dev-secret'
+const TOKEN_SECRET = process.env.TOKEN_SECRET
+if (!TOKEN_SECRET || TOKEN_SECRET.length < 32) {
+  throw new Error('TOKEN_SECRET wajib diisi dan minimal 32 karakter.')
+}
 
 export function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString('hex')
@@ -26,8 +29,12 @@ export function newId(size = 12) {
   return out
 }
 
-export function signToken(payload) {
-  const data = Buffer.from(JSON.stringify({ ...payload, exp: Date.now() + 1000 * 60 * 60 * 24 * 7 })).toString('base64url')
+export function hashToken(token) {
+  return crypto.createHash('sha256').update(token).digest('hex')
+}
+
+export function signToken(payload, sid = newId(16)) {
+  const data = Buffer.from(JSON.stringify({ ...payload, sid, exp: Date.now() + 1000 * 60 * 60 * 24 * 7 })).toString('base64url')
   const sig = crypto.createHmac('sha256', TOKEN_SECRET).update(data).digest('base64url')
   return `${data}.${sig}`
 }
@@ -49,5 +56,5 @@ export function verifyToken(token) {
 }
 
 export function publicUser(row) {
-  return { id: row.id, name: row.full_name, email: row.email, role: row.role }
+  return { id: row.id, name: row.full_name, email: row.email, username: row.username, role: row.role }
 }

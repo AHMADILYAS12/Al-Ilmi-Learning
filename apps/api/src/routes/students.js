@@ -32,6 +32,17 @@ studentsRouter.post('/students', requireRole('admin'), asyncHandler(async (req, 
   }
 }))
 
+studentsRouter.patch('/students/me', requireRole('siswa'), asyncHandler(async (req, res) => {
+  const level = cleanText(req.body?.level)
+  if (!level || level === 'Belum dipilih') return res.status(400).json({ message: 'Jenjang wajib dipilih.' })
+  const { rows } = await pool.query(
+    `UPDATE students SET level = $1 WHERE user_id = $2 RETURNING id, full_name AS name, level, email`,
+    [level, req.user.id],
+  )
+  if (!rows[0]) return res.status(404).json({ message: 'Data siswa tidak ditemukan.' })
+  res.json(rows[0])
+}))
+
 studentsRouter.patch('/students/:id', requireRole('admin'), asyncHandler(async (req, res) => {
   const level = cleanText(req.body?.level)
   if (!level) return res.status(400).json({ message: 'Jenjang wajib diisi.' })

@@ -2,9 +2,11 @@
 import cors from 'cors'
 import 'dotenv/config'
 import { auth } from './middleware/auth.js'
+import { rateLimit } from './middleware/rateLimit.js'
 import { ensureDemoSeed } from './services/demoSeed.js'
 import { ensureChatSchema } from './services/chatSchema.js'
 import { ensurePaymentSchema } from './services/paymentSchema.js'
+import { ensureAuthSchema } from './services/authSchema.js'
 import { healthRouter } from './routes/health.js'
 import { authRouter } from './routes/auth.js'
 import { accountRouter } from './routes/account.js'
@@ -22,9 +24,14 @@ import { gradesRouter } from './routes/grades.js'
 import { chatRouter } from './routes/chat.js'
 
 const app = express()
+const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20 })
 app.use(cors({ origin: process.env.CLIENT_ORIGIN ?? 'http://localhost:5173' }))
 app.use(express.json())
 app.use(auth)
+app.use('/api/auth/login', authLimiter)
+app.use('/api/auth/register', authLimiter)
+app.use('/api/auth/google', authLimiter)
+app.use('/api/auth/change-password', authLimiter)
 
 app.use('/api', healthRouter)
 app.use('/api', authRouter)
@@ -44,6 +51,8 @@ app.use('/api', chatRouter)
 
 app.use((error, _request, response, _next) => {
   if (error?.code === '23505') return response.status(409).json({ message: 'Data duplikat atau sudah ada.' })
+  if (error?.code === '23514' || error?.code === '23503') return response.status(400).json({ message: 'Data tidak sesuai dengan aturan database.' })
+  if (error?.retryAfter) response.set('Retry-After', String(error.retryAfter))
   if (error?.status) return response.status(error.status).json({ message: error.message })
   console.error(error)
   response.status(500).json({ message: 'Terjadi kesalahan pada server.' })
@@ -51,6 +60,7 @@ app.use((error, _request, response, _next) => {
 
 const port = Number(process.env.PORT ?? 3000)
 Promise.resolve()
+  .then(() => ensureAuthSchema())
   .then(() => ensureChatSchema())
   .then(() => ensurePaymentSchema())
   .then(() => ensureDemoSeed())

@@ -3,6 +3,8 @@ import ProtectedRoute from "../pages/auth/ProtectedRoute";
 
 import Login from "../pages/auth/Login";
 import Register from "../pages/auth/Register";
+import Logout from "../pages/auth/Logout";
+
 
 import AdminLayout from "../layouts/AdminLayout";
 import AdminDashboard from "../pages/Admin/AdminDashboard";
@@ -14,8 +16,6 @@ import FinancePage from "../pages/Admin/FinancePage";
 import ExpensesPage from "../pages/Admin/ExpensesPage";
 import ReportsPage from "../pages/Admin/ReportsPage";
 import SettingsPage from "../pages/Admin/SettingsPage";
-import BackupPage from "../pages/Admin/BackupPage";
-import RoleBackupPage from "../pages/RoleBackupPage";
 import { AdminNotificationsPage, StudentNotificationsPage, TutorNotificationsPage } from "../pages/NotificationsPage";
 import RoleChatPage from "../pages/Chat/RoleChatPage";
 import TutorLayout from "../pages/Tutor/TutorLayout";
@@ -32,6 +32,8 @@ import StudentNotesPage from "../pages/Siswa/StudentNotesPage";
 import StudentGradesPage from "../pages/Siswa/StudentGradesPage";
 import StudentPaymentsPage from "../pages/Siswa/StudentPaymentsPage";
 import StudentSettingsPage from "../pages/Siswa/StudentSettingsPage";
+import StudentProfileSetupPage from "../pages/Siswa/StudentProfileSetupPage";
+
 
 import PublicLayout from "../layouts/PublicLayout";
 import PublicRoute from "./PublicRoute";
@@ -42,6 +44,8 @@ const AppRoute = () => {
       {/* auth */}
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/logout" element={<Logout />} />
+
 
       {/* admin */}
       <Route element={<ProtectedRoute allow={['admin']} />}>
@@ -61,7 +65,6 @@ const AppRoute = () => {
           </Route>
           <Route path="laporan" element={<Navigate to="/admin/keuangan/laporan" replace />} />
           <Route path="pengaturan" element={<SettingsPage />} />
-          <Route path="backup" element={<BackupPage />} />
           <Route path="pesan" element={<RoleChatPage role="admin" />} />
           <Route path="notifikasi" element={<AdminNotificationsPage />} />
           <Route path="*" element={<AdminDashboard />} />
@@ -76,7 +79,6 @@ const AppRoute = () => {
           <Route path="catatan" element={<TutorNotesPage />} />
           <Route path="nilai" element={<TutorGradesPage />} />
           <Route path="pengaturan" element={<TutorSettingsPage />} />
-          <Route path="backup" element={<RoleBackupPage role="tutor" />} />
           <Route path="pesan" element={<RoleChatPage role="tutor" />} />
           <Route path="notifikasi" element={<TutorNotificationsPage />} />
           <Route path="*" element={<TutorDashboard />} />
@@ -91,7 +93,7 @@ const AppRoute = () => {
           <Route path="nilai" element={<StudentGradesPage />} />
           <Route path="pembayaran" element={<StudentPaymentsPage />} />
           <Route path="pengaturan" element={<StudentSettingsPage />} />
-          <Route path="backup" element={<RoleBackupPage role="siswa" />} />
+          <Route path="lengkapi-biodata" element={<StudentProfileSetupPage />} />
           <Route path="pesan" element={<RoleChatPage role="siswa" />} />
           <Route path="notifikasi" element={<StudentNotificationsPage />} />
           <Route path="*" element={<StudentDashboard />} />

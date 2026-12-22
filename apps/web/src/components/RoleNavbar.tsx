@@ -16,7 +16,6 @@ const allRoleLinks: Record<Role, readonly NavigationItem[]> = {
     { label: 'Keuangan & laporan', mobileLabel: 'Keuangan', to: '/admin/keuangan', icon: 'wallet' },
     { label: 'Pesan', to: '/admin/pesan', icon: 'chat' },
     { label: 'Pengaturan', to: '/admin/pengaturan', icon: 'settings' },
-    { label: 'Backup data', to: '/admin/backup', icon: 'backup' },
   ],
   tutor: [
     { label: 'Home', mobileLabel: 'Home', to: '/tutor', icon: 'home' },
@@ -25,7 +24,6 @@ const allRoleLinks: Record<Role, readonly NavigationItem[]> = {
     { label: 'Nilai siswa', to: '/tutor/nilai', icon: 'book' },
     { label: 'Catatan belajar', to: '/tutor/catatan', icon: 'book' },
     { label: 'Pengaturan', to: '/tutor/pengaturan', icon: 'settings' },
-    { label: 'Backup data', to: '/tutor/backup', icon: 'backup' },
   ],
   siswa: [
     { label: 'Home', mobileLabel: 'Home', to: '/siswa', icon: 'home' },
@@ -34,7 +32,6 @@ const allRoleLinks: Record<Role, readonly NavigationItem[]> = {
     { label: 'Nilai', mobileLabel: 'Nilai', to: '/siswa/nilai', icon: 'book' },
     { label: 'Pembayaran', to: '/siswa/pembayaran', icon: 'wallet' },
     { label: 'Pengaturan', to: '/siswa/pengaturan', icon: 'settings' },
-    { label: 'Backup data', to: '/siswa/backup', icon: 'backup' },
   ],
 }
 

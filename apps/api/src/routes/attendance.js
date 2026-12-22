@@ -4,6 +4,7 @@ import { asyncHandler } from '../lib/asyncHandler.js'
 import { cleanText } from '../lib/format.js'
 import { newId } from '../lib/auth.js'
 import { requireRole } from '../middleware/auth.js'
+import { assertTutorScope } from '../services/tutorScope.js'
 
 export const attendanceRouter = Router()
 
@@ -16,12 +17,14 @@ attendanceRouter.post('/attendance', requireRole('tutor', 'admin'), asyncHandler
   const client = await pool.connect()
   try {
     await client.query('BEGIN')
+    if (req.user.role === 'tutor') await assertTutorScope(req.user.id, { lessonId }, client)
     for (const record of records) {
       const learnerId = cleanText(record?.learnerId)
       const status = cleanText(record?.status)
       if (!learnerId || !['Hadir', 'Tidak hadir', 'Izin', 'Belum diisi'].includes(status)) {
         throw Object.assign(new Error('Data absensi tidak valid.'), { status: 400 })
       }
+      if (req.user.role === 'tutor') await assertTutorScope(req.user.id, { lessonId, learnerId }, client)
       await client.query(
         `INSERT INTO attendance (id, student_id, lesson_id, attendance_date, status)
          VALUES ($1,$2,$3,$4,$5)

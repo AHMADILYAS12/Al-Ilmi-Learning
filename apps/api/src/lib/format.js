@@ -6,6 +6,15 @@ export function isEmail(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
 }
 
+export function cleanUsername(value) {
+  return cleanText(value).toLowerCase()
+}
+
+export function isUsername(value) {
+  return /^[a-z0-9][a-z0-9_.-]{2,29}$/.test(value)
+}
+
+
 export function mapMoney(value) {
   return typeof value === 'string' ? Number(value) : value
 }

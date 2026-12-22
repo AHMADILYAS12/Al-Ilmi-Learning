@@ -1,9 +1,16 @@
 import { request } from './client'
+import type { Lesson } from '../lib/PortalData'
 
-export function addLesson(lesson: { day: string; time: string; level: string; subject: string; tutor: string }) {
-  return request('/lessons', { method: 'POST', body: JSON.stringify(lesson) })
+export type LessonInput = { day: string; time: string; level: string; subject: string; tutorId: string }
+
+export function addLesson(lesson: LessonInput) {
+  return request<Lesson>('/lessons', { method: 'POST', body: JSON.stringify(lesson) })
+}
+
+export function updateLesson(id: string, lesson: LessonInput) {
+  return request<Lesson>(`/lessons/${id}`, { method: 'PUT', body: JSON.stringify(lesson) })
 }
 
 export function deleteLesson(id: string) {
-  return request(`/lessons/${id}`, { method: 'DELETE' })
+  return request<void>(`/lessons/${id}`, { method: 'DELETE' })
 }

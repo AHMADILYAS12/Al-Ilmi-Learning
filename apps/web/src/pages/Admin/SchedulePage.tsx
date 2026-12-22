@@ -7,27 +7,34 @@ const levels = ['TK', 'SD kelas 1', 'SD kelas 2', 'SD kelas 3', 'SD kelas 4', 'S
 const weekdays = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']
 
 export default function SchedulePage() {
-  const { data, tutors, addLesson, deleteLesson } = useAdminData()
+  const { data, tutors, addLesson, updateLesson, deleteLesson } = useAdminData()
   const [searchParams] = useSearchParams()
   const tutorParam = searchParams.get('tutor') ?? ''
   const selectedTutor = tutors.some((tutor) => tutor.name === tutorParam) ? tutorParam : ''
   const [filter, setFilter] = useState('Semua jenjang')
+  const [editingId, setEditingId] = useState<string | null>(null)
   const lessons = data.lessons.filter((lesson) =>
     (filter === 'Semua jenjang' || lesson.level === filter) && (!selectedTutor || lesson.tutor === selectedTutor),
   )
+  const editingLesson = data.lessons.find((lesson) => lesson.id === editingId) ?? null
+  const editingTutorId = tutors.find((tutor) => tutor.name === editingLesson?.tutor)?.id ?? ''
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const form = event.currentTarget
     const values = new FormData(form)
-    const success = await addLesson({
+    const payload = {
       day: String(values.get('day') ?? ''),
       time: String(values.get('time') ?? ''),
       level: String(values.get('level') ?? ''),
       subject: String(values.get('subject') ?? ''),
-      tutor: String(values.get('tutor') ?? ''),
-    })
-    if (success) form.reset()
+      tutorId: String(values.get('tutorId') ?? ''),
+    }
+    const success = editingLesson ? await updateLesson(editingLesson.id, payload) : await addLesson(payload)
+    if (success) {
+      form.reset()
+      setEditingId(null)
+    }
   }
 
   return (
@@ -54,33 +61,39 @@ export default function SchedulePage() {
                   <p className="font-semibold text-slate-800">{lesson.subject}  {lesson.level}</p>
                   <p className="mt-1 text-sm text-slate-600">{lesson.day}, {lesson.time}  Tutor {lesson.tutor}</p>
                 </div>
-                <button type="button" onClick={() => { void deleteLesson(lesson.id) }} className="rounded border border-rose-400 px-3 py-2 text-xs font-semibold text-rose-900 hover:bg-rose-50">Hapus</button>
+                <div className="flex gap-2">
+                  <button type="button" onClick={() => setEditingId(lesson.id)} className="rounded border border-amber-900/40 bg-[#fffdf5] px-3 py-2 text-xs font-semibold text-emerald-950 hover:bg-emerald-50">Ubah</button>
+                  <button type="button" onClick={() => { void deleteLesson(lesson.id) }} className="rounded border border-rose-400 px-3 py-2 text-xs font-semibold text-rose-900 hover:bg-rose-50">Hapus</button>
+                </div>
               </article>
             ))}
             {lessons.length === 0 && <p className="py-5 text-sm text-slate-600">Belum ada jadwal{selectedTutor ? ` untuk ${selectedTutor}` : ' pada jenjang ini'}.</p>}
           </div>
         </div>
 
-        <form onSubmit={submit} className="p-5">
-          <h2>{selectedTutor ? 'Tambah jadwal tutor' : 'Buat jadwal'}</h2>
+        <form key={editingLesson?.id ?? 'new'} onSubmit={submit} className="p-5">
+          <div className="flex items-start justify-between gap-3">
+            <h2>{editingLesson ? 'Ubah jadwal' : (selectedTutor ? 'Tambah jadwal tutor' : 'Buat jadwal')}</h2>
+            {editingLesson && <button type="button" onClick={() => setEditingId(null)} className="text-xs font-semibold text-slate-600 underline underline-offset-4">Batal</button>}
+          </div>
           <label className="mt-4 block text-sm font-medium">Hari
-            <select name="day" required className={ADMIN_FIELD}>{weekdays.map((day) => <option key={day}>{day}</option>)}</select>
+            <select name="day" required defaultValue={editingLesson?.day ?? weekdays[0]} className={ADMIN_FIELD}>{weekdays.map((day) => <option key={day}>{day}</option>)}</select>
           </label>
           <label className="mt-3 block text-sm font-medium">Waktu
-            <input name="time" required placeholder="13.00-14.00" className={ADMIN_FIELD} />
+            <input name="time" required defaultValue={editingLesson?.time ?? ''} placeholder="13.00-14.00" className={ADMIN_FIELD} />
           </label>
           <label className="mt-3 block text-sm font-medium">Jenjang
-            <select name="level" required className={ADMIN_FIELD}>{levels.map((level) => <option key={level}>{level}</option>)}</select>
+            <select name="level" required defaultValue={editingLesson?.level ?? levels[0]} className={ADMIN_FIELD}>{levels.map((level) => <option key={level}>{level}</option>)}</select>
           </label>
           <label className="mt-3 block text-sm font-medium">Mata pelajaran
-            <input name="subject" required className={ADMIN_FIELD} />
+            <input name="subject" required defaultValue={editingLesson?.subject ?? ''} className={ADMIN_FIELD} />
           </label>
           <label className="mt-3 block text-sm font-medium">Tutor
-            <select name="tutor" required defaultValue={selectedTutor} className={ADMIN_FIELD}>
-              {tutors.map((tutor) => <option key={tutor.email} value={tutor.name}>{tutor.name}</option>)}
+            <select name="tutorId" required defaultValue={editingTutorId || tutors[0]?.id || ''} className={ADMIN_FIELD}>
+              {tutors.map((tutor) => <option key={tutor.id} value={tutor.id}>{tutor.name}</option>)}
             </select>
           </label>
-          <button type="submit" disabled={!tutors.length} className="mt-5 w-full rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-50">Simpan jadwal</button>
+          <button type="submit" disabled={!tutors.length} className="mt-5 w-full rounded-lg px-4 py-2.5 text-sm font-semibold disabled:opacity-50">{editingLesson ? 'Simpan perubahan' : 'Simpan jadwal'}</button>
         </form>
       </section>
     </AdminPage>

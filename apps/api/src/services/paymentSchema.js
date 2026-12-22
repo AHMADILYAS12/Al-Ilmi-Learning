@@ -8,4 +8,12 @@ export async function ensurePaymentSchema() {
       updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
     );
   `)
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS invoice_billing_details (
+      invoice_id TEXT PRIMARY KEY,
+      billing_type VARCHAR(20) NOT NULL DEFAULT 'Bulanan',
+      due_date DATE,
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    );
+  `)
 }

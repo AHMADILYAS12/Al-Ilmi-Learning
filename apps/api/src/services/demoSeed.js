@@ -3,6 +3,7 @@ import { hashPassword, newId } from '../lib/auth.js'
 import { parseTimeRange } from '../lib/format.js'
 
 export async function ensureDemoSeed() {
+  if (process.env.DEMO_SEED !== 'true') return
   const { rows } = await pool.query('SELECT COUNT(*)::int AS count FROM users')
   if (rows[0].count > 0) return
 
@@ -11,20 +12,23 @@ export async function ensureDemoSeed() {
     await client.query('BEGIN')
     const admin = await client.query(
       `INSERT INTO users (id, full_name, email, password_hash, role) VALUES ($1,$2,$3,$4,'admin') RETURNING id`,
-      [newId(), 'Admin Al-Ilmi', 'admin@alilmi.test', hashPassword('admin123')],
+      [newId(), 'Admin Al-Ilmi', 'admin@alilmi.test', hashPassword(process.env.DEMO_ADMIN_PASSWORD ?? 'admin123')],
     )
+    await client.query('INSERT INTO user_usernames (username, user_id) VALUES ($1,$2)', ['admin', admin.rows[0].id])
     const tutorUser = await client.query(
       `INSERT INTO users (id, full_name, email, password_hash, role) VALUES ($1,$2,$3,$4,'tutor') RETURNING id`,
-      [newId(), 'Tutor Demo', 'tutor@alilmi.test', hashPassword('tutor123')],
+      [newId(), 'Tutor Demo', 'tutor@alilmi.test', hashPassword(process.env.DEMO_TUTOR_PASSWORD ?? 'tutor123')],
     )
+    await client.query('INSERT INTO user_usernames (username, user_id) VALUES ($1,$2)', ['tutor', tutorUser.rows[0].id])
     const tutor = await client.query(
       `INSERT INTO tutors (id, user_id) VALUES ($1,$2) RETURNING id`,
       [newId(), tutorUser.rows[0].id],
     )
     const nadiaUser = await client.query(
       `INSERT INTO users (id, full_name, email, password_hash, role) VALUES ($1,$2,$3,$4,'siswa') RETURNING id`,
-      [newId(), 'Nadia Putri', 'nadia@example.test', hashPassword('siswa123')],
+      [newId(), 'Nadia Putri', 'nadia@example.test', hashPassword(process.env.DEMO_SISWA_PASSWORD ?? 'siswa123')],
     )
+    await client.query('INSERT INTO user_usernames (username, user_id) VALUES ($1,$2)', ['nadia', nadiaUser.rows[0].id])
     const nadia = await client.query(
       `INSERT INTO students (id, user_id, full_name, email, level) VALUES ($1,$2,$3,$4,$5) RETURNING id`,
       [newId(), nadiaUser.rows[0].id, 'Nadia Putri', 'nadia@example.test', 'SD kelas 5'],

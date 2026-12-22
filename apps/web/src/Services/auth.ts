@@ -1,15 +1,15 @@
 import { request, type AuthResponse, type Session } from './client'
 
-export function login(email: string, password: string) {
-  return request<AuthResponse>('/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) })
+export function login(identifier: string, password: string) {
+  return request<AuthResponse>('/auth/login', { method: 'POST', body: JSON.stringify({ identifier, password }) })
 }
 
 export function loginWithGoogle(credential: string) {
   return request<AuthResponse>('/auth/google', { method: 'POST', body: JSON.stringify({ credential }) })
 }
 
-export function register(name: string, email: string, password: string) {
-  return request<AuthResponse>('/auth/register', { method: 'POST', body: JSON.stringify({ name, email, password }) })
+export function register(name: string, email: string, username: string, password: string) {
+  return request<AuthResponse>('/auth/register', { method: 'POST', body: JSON.stringify({ name, email, username, password }) })
 }
 
 export function me() {
@@ -18,4 +18,8 @@ export function me() {
 
 export function changePassword(currentPassword: string, nextPassword: string) {
   return request<{ ok: boolean }>('/auth/change-password', { method: 'POST', body: JSON.stringify({ currentPassword, nextPassword }) })
+}
+
+export function logout() {
+  return request<{ ok: boolean }>('/auth/logout', { method: 'POST' })
 }

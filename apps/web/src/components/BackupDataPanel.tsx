@@ -69,7 +69,7 @@ export default function BackupDataPanel({ role }: { role: Role }) {
 
   return (
     <section className="p-5 sm:p-6">
-      <h2>Backup data</h2>
+      <h2>Cadangkan data</h2>
       <p className="mt-2 text-sm leading-6 text-slate-600">
         Unduh salinan data yang dapat diakses oleh peran {roleLabels[role]} dalam format JSON.
       </p>

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useAdminData } from './AdminDataContext'
 import { getSession } from '../../lib/Auth'
@@ -11,9 +11,16 @@ export function AdminStat({ label, value, detail }: { label: string; value: stri
 }
 
 export default function AdminPage({ title, description, children }: { title: string; description: string; children: ReactNode }) {
-  const { message, data } = useAdminData()
+  const { message, data, setMessage } = useAdminData()
   const session = getSession()
   const isAdminHome = useLocation().pathname.replace(/\/+$/, '') === '/admin'
+
+  useEffect(() => {
+    if (!message) return
+    const id = window.setTimeout(() => setMessage(''), 1800)
+    return () => window.clearTimeout(id)
+  }, [message, setMessage])
+
   return (
     <main className={`sk-role-content sk-page sk-app min-h-[calc(100dvh-4rem)] px-5 pb-2 sm:px-8 ${isAdminHome ? 'pt-2' : 'pt-4'}`}>
       <div className={`mx-auto max-w-6xl ${isAdminHome ? '' : '[&>*:first-child]:!mt-0'}`}>
@@ -21,7 +28,7 @@ export default function AdminPage({ title, description, children }: { title: str
           <div><h1>{title}</h1><p className="mt-1 text-sm">{description}</p></div>
         </header>}
         {isAdminHome && <NotificationIsland role="admin" data={data} email={session?.email ?? ''} />}
-        {message && <p role="status" className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">{message}</p>}
+        {message && <p role="status" className="fixed bottom-5 right-5 z-50 max-w-sm rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900 shadow-lg">{message}</p>}
         {children}
       </div>
     </main>

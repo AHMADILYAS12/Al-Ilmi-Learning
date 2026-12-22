@@ -1,17 +1,17 @@
 import { createContext, useContext, useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { api } from '../../Services'
-import { type Session } from '../../lib/Auth'
 import { emptyPortalData, type Announcement, type PortalData } from '../../lib/PortalData'
 
 export type NewLearner = { name: string; email: string; level: string }
-export type NewLesson = { day: string; time: string; level: string; subject: string; tutor: string }
-export type NewInvoice = { learnerId: string; period: string; amount: number }
+export type NewLesson = { day: string; time: string; level: string; subject: string; tutorId: string }
+export type NewInvoice = { learnerId: string; period: string; amount: number; billingType: 'Harian' | 'Mingguan' | 'Bulanan'; dueDate?: string }
 export type NewExpense = { description: string; date: string; amount: number }
-export type NewTutor = { name: string; email: string; password: string }
+export type NewTutor = { name: string; email: string; username: string; password: string }
+export type TutorOption = { id: string; name: string; email: string; username: string }
 
 type AdminDataValue = {
   data: PortalData
-  tutors: Session[]
+  tutors: TutorOption[]
   message: string
   loading: boolean
   setMessage: (message: string) => void
@@ -21,6 +21,7 @@ type AdminDataValue = {
   deleteLearner: (id: string) => Promise<void>
   addTutor: (tutor: NewTutor) => Promise<boolean>
   addLesson: (lesson: NewLesson) => Promise<boolean>
+  updateLesson: (id: string, lesson: NewLesson) => Promise<boolean>
   deleteLesson: (id: string) => Promise<void>
   toggleInvoice: (id: string) => Promise<void>
   addInvoice: (invoice: NewInvoice) => Promise<boolean>
@@ -33,7 +34,7 @@ const AdminDataContext = createContext<AdminDataValue | null>(null)
 
 export function AdminDataProvider({ children }: { children: ReactNode }) {
   const [data, setData] = useState<PortalData>(emptyPortalData)
-  const [tutors, setTutors] = useState<Session[]>([])
+  const [tutors, setTutors] = useState<TutorOption[]>([])
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(true)
 
@@ -42,7 +43,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     try {
       const [portal, tutorList] = await Promise.all([api.portal(), api.tutors()])
       setData({ ...emptyPortalData, ...portal })
-      setTutors(tutorList.map((tutor) => ({ name: tutor.name, email: tutor.email, role: 'tutor' })))
+      setTutors(tutorList.map((tutor) => ({ id: tutor.id, name: tutor.name, email: tutor.email, username: tutor.username })))
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Gagal memuat data admin.')
     } finally {
@@ -94,6 +95,14 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     return run(() => api.addLesson(lesson).then(() => undefined), 'Jadwal kelas berhasil ditambahkan.')
   }
 
+  async function updateLesson(id: string, lesson: NewLesson) {
+    if (Object.values(lesson).some((value) => !String(value).trim())) {
+      setMessage('Lengkapi semua data jadwal.')
+      return false
+    }
+    return run(() => api.updateLesson(id, lesson).then(() => undefined), 'Jadwal kelas diperbarui.')
+  }
+
   async function deleteLesson(id: string) {
     const lesson = data.lessons.find((item) => item.id === id)
     if (!lesson || !window.confirm(`Hapus jadwal ${lesson.subject} (${lesson.level})?`)) return
@@ -105,11 +114,11 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
   }
 
   async function addInvoice(invoice: NewInvoice) {
-    if (!invoice.learnerId || !invoice.period.trim() || !Number.isFinite(invoice.amount) || invoice.amount <= 0) {
-      setMessage('Periksa siswa, periode, dan nominal tagihan.')
+    if (!invoice.learnerId || !invoice.period.trim() || !Number.isFinite(invoice.amount) || invoice.amount <= 0 || !invoice.billingType) {
+      setMessage('Periksa siswa, periode, jenis tagihan, dan nominal.')
       return false
     }
-    return run(() => api.addInvoice({ ...invoice, period: invoice.period.trim() }).then(() => undefined), 'Tagihan baru berhasil dibuat.')
+    return run(() => api.addInvoice({ ...invoice, period: invoice.period.trim(), dueDate: invoice.dueDate?.trim() || undefined }).then(() => undefined), 'Tagihan baru berhasil dibuat.')
   }
 
   async function addExpense(expense: NewExpense) {
@@ -135,7 +144,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
 
   const value: AdminDataValue = {
     data, tutors, message, loading, setMessage, refresh, addLearner, updateLearnerLevel, deleteLearner,
-    addTutor, addLesson, deleteLesson, toggleInvoice, addInvoice, addExpense, addAnnouncement, resetDemoData,
+    addTutor, addLesson, updateLesson, deleteLesson, toggleInvoice, addInvoice, addExpense, addAnnouncement, resetDemoData,
   }
 
   return <AdminDataContext.Provider value={value}>{children}</AdminDataContext.Provider>

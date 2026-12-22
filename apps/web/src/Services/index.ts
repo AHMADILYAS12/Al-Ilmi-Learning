@@ -42,5 +42,5 @@ export const api = {
   ...adminModule,
   ...chatModule,
   portal: () => request<import('../lib/PortalData').PortalData>('/portal'),
-  tutors: () => request<{ id: string; name: string; email: string; role: 'tutor' }[]>('/tutors'),
+  tutors: () => request<{ id: string; name: string; email: string; username: string; role: 'tutor' }[]>('/tutors'),
 }

@@ -77,16 +77,16 @@ export default function Login() {
     setLoading(true)
     setError('')
     const data = new FormData(event.currentTarget)
-    const email = String(data.get('email') ?? '').trim()
+    const identifier = String(data.get('identifier') ?? '').trim()
     const password = String(data.get('password') ?? '')
 
-    const session = await login(email, password)
-    if (!session) {
-      setError('Email atau kata sandi salah.')
+    const result = await login(identifier, password)
+    if (!result.ok) {
+      setError(result.error)
       setLoading(false)
       return
     }
-    window.location.assign(homePaths[session.role])
+    window.location.assign(homePaths[result.session.role])
   }
 
   return (
@@ -101,12 +101,11 @@ export default function Login() {
         className="mt-[clamp(0.75rem,2vh,1.75rem)] space-y-[clamp(0.5rem,1.5vh,1rem)]"
       >
         <Field
-          label="Email"
+          label="Email atau username"
           required
-          autoComplete="email"
-          type="email"
-          name="email"
-          placeholder="nama@email.com"
+          autoComplete="username"
+          name="identifier"
+          placeholder="nama@email.com atau username"
         />
         <PasswordField
           label="Kata sandi"

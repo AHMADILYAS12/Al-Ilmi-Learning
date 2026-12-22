@@ -26,7 +26,7 @@ export default function ExpensesPage() {
         <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           <label className="block text-sm font-medium">Keperluan<input name="description" required placeholder="Keperluan operasional" className={ADMIN_FIELD} /></label>
           <label className="block text-sm font-medium">Tanggal<input name="date" type="date" required className={ADMIN_FIELD} /></label>
-          <label className="block text-sm font-medium">Nominal (rupiah)<input name="amount" type="number" min="1" step="1000" required className={ADMIN_FIELD} /></label>
+          <label className="block text-sm font-medium">Nominal (rupiah)<input name="amount" type="number" min="1000" step="1000" required className={ADMIN_FIELD} /></label>
           <button type="submit" className="mt-auto rounded-lg px-4 py-2.5 text-sm font-semibold">Simpan pengeluaran</button>
         </div>
       </form>

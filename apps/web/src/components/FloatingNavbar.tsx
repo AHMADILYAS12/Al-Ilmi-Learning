@@ -8,7 +8,7 @@ export type NavigationItem = {
   label: string
   mobileLabel?: string
   to: string
-  icon: 'home' | 'grid' | 'users' | 'tutor' | 'calendar' | 'attendance' | 'wallet' | 'report' | 'settings' | 'book' | 'info' | 'contact' | 'menu' | 'bell' | 'chat' | 'backup'
+  icon: 'home' | 'grid' | 'users' | 'tutor' | 'calendar' | 'attendance' | 'wallet' | 'report' | 'settings' | 'book' | 'info' | 'contact' | 'menu' | 'bell' | 'chat'
 }
 
 type Props = {
@@ -40,7 +40,6 @@ const iconPaths: Record<NavigationItem['icon'], ReactNode> = {
   menu: <><circle cx="5" cy="12" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /></>,
   bell: <><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" /><path d="M10 21h4" /></>,
   chat: <><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></>,
-  backup: <><path d="M12 3v12" /><path d="m7 11 5 5 5-5" /><path d="M4 19h16" /></>,
 }
 
 function ItemIcon({ name, className = 'size-5' }: { name: NavigationItem['icon']; className?: string }) {

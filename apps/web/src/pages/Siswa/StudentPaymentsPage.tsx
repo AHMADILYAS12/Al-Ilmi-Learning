@@ -22,6 +22,7 @@ export default function StudentPaymentsPage() {
             <div>
               <p className="font-semibold text-slate-800">Periode {invoice.period}</p>
               <p className="mt-1 text-sm text-slate-600">{formatRupiah(invoice.amount)} - {invoice.status}</p>
+              <p className="mt-1 text-xs text-slate-600">Jenis: {invoice.billingType ?? 'Bulanan'}{invoice.dueDate ? ` - Jatuh tempo: ${invoice.dueDate}` : ''}</p>
               {invoice.paymentMethod && <p className="mt-1 text-xs font-medium text-emerald-900">Metode: {invoice.paymentMethod}</p>}
             </div>
             {invoice.status === 'Menunggu' && (

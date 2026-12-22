@@ -1,6 +1,6 @@
 import { request } from './client'
 
-export function addInvoice(invoice: { learnerId: string; period: string; amount: number }) {
+export function addInvoice(invoice: { learnerId: string; period: string; amount: number; billingType: import('../lib/PortalData').BillingType; dueDate?: string }) {
   return request('/invoices', { method: 'POST', body: JSON.stringify(invoice) })
 }
 

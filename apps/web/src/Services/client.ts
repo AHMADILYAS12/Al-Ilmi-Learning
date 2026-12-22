@@ -1,6 +1,6 @@
 const API_URL = import.meta.env.VITE_API_URL ?? '/api'
 
-export type Session = { name: string; email: string; role: 'admin' | 'tutor' | 'siswa' }
+export type Session = { name: string; email: string; username: string; role: 'admin' | 'tutor' | 'siswa' }
 export type AuthResponse = { token: string; user: Session & { id?: string } }
 
 const TOKEN_KEY = 'alilmi-token'

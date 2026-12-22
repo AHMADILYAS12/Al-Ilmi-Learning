@@ -27,6 +27,9 @@ adminRouter.post('/admin/reset-demo', requireRole('admin'), asyncHandler(async (
         lessons,
         students,
         tutors,
+        user_usernames,
+        user_sessions,
+        login_attempts,
         users
       RESTART IDENTITY CASCADE
     `)
