@@ -1,4 +1,4 @@
-﻿import { authApi, clearAuth, getToken, setAuth } from '../Services'
+﻿import { authApi, clearAuth, getToken, setAuth, setCsrfToken } from '../Services'
 
 export type Role = 'admin' | 'tutor' | 'siswa'
 
@@ -47,9 +47,9 @@ export function hasAuthToken() {
   return Boolean(getToken())
 }
 
-function saveSession(result: { token: string; user: Session }) {
+function saveSession(result: { token: string; csrfToken: string; user: Session }) {
   const session: Session = { id: result.user.id, name: result.user.name, email: result.user.email, username: result.user.username, role: result.user.role }
-  setAuth({ token: result.token, user: session })
+  setAuth({ token: result.token, csrfToken: result.csrfToken, user: session })
   return session
 }
 
@@ -77,7 +77,7 @@ export async function registerStudent(name: string, email: string, username: str
   try {
     const result = await authApi.register(name, email, username, password)
     const session: Session = { id: result.user.id, name: result.user.name, email: result.user.email, username: result.user.username, role: result.user.role }
-    setAuth({ token: result.token, user: session })
+    setAuth({ token: result.token, csrfToken: result.csrfToken, user: session })
     return { ok: true, session }
   } catch (error) {
     return { ok: false, error: error instanceof Error ? error.message : 'Pendaftaran gagal.' }
@@ -99,6 +99,8 @@ export async function refreshSession(): Promise<Session | null> {
     const me = await authApi.me()
     const session: Session = { id: (me as Session & { id?: string }).id, name: me.name, email: me.email, username: me.username, role: me.role }
     localStorage.setItem(SESSION_KEY, JSON.stringify(session))
+    const { csrfToken } = await authApi.csrf()
+    setCsrfToken(csrfToken)
     return session
   } catch {
     clearAuth()

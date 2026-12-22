@@ -5,7 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "backup": "node scripts/backup.js create",
+    "backup:list": "node scripts/backup.js list",
+    "backup:restore": "node scripts/backup.js restore",
+    "backup:simulate": "node scripts/backup.js simulate"
   },
   "dependencies": {
     "cors": "^2.8.5",

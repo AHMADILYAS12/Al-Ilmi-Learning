@@ -1,7 +1,7 @@
 ﻿import { Router } from 'express'
 import { pool } from '../db.js'
 import { asyncHandler } from '../lib/asyncHandler.js'
-import { cleanText } from '../lib/format.js'
+import { cleanDate, cleanText } from '../lib/format.js'
 import { newId } from '../lib/auth.js'
 import { requireRole } from '../middleware/auth.js'
 import { assertTutorScope } from '../services/tutorScope.js'
@@ -10,9 +10,9 @@ export const attendanceRouter = Router()
 
 attendanceRouter.post('/attendance', requireRole('tutor', 'admin'), asyncHandler(async (req, res) => {
   const lessonId = cleanText(req.body?.lessonId)
-  const date = cleanText(req.body?.date)
+  const date = cleanDate(req.body?.date, 'Tanggal absensi')
   const records = Array.isArray(req.body?.records) ? req.body.records : []
-  if (!lessonId || !date || records.length === 0) return res.status(400).json({ message: 'Data absensi tidak lengkap.' })
+  if (!lessonId || records.length === 0) return res.status(400).json({ message: 'Data absensi tidak lengkap.' })
 
   const client = await pool.connect()
   try {

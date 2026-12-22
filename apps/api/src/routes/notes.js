@@ -1,7 +1,7 @@
 ﻿import { Router } from 'express'
 import { pool } from '../db.js'
 import { asyncHandler } from '../lib/asyncHandler.js'
-import { cleanText } from '../lib/format.js'
+import { cleanField, cleanText } from '../lib/format.js'
 import { newId } from '../lib/auth.js'
 import { requireRole } from '../middleware/auth.js'
 import { assertTutorScope } from '../services/tutorScope.js'
@@ -10,8 +10,8 @@ export const notesRouter = Router()
 
 notesRouter.post('/notes', requireRole('tutor', 'admin'), asyncHandler(async (req, res) => {
   const learnerId = cleanText(req.body?.learnerId)
-  const text = cleanText(req.body?.text)
-  if (!learnerId || !text) return res.status(400).json({ message: 'Siswa dan catatan wajib diisi.' })
+  const text = cleanField(req.body?.text, 3000, 'Catatan belajar')
+  if (!learnerId) return res.status(400).json({ message: 'Siswa dan catatan wajib diisi.' })
 
   const tutorId = req.user.role === 'tutor' ? await assertTutorScope(req.user.id, { learnerId }) : null
   const { rows } = await pool.query(

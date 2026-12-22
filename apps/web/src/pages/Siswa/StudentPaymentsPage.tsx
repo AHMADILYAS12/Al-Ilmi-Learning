@@ -14,14 +14,14 @@ export default function StudentPaymentsPage() {
           <h2>Tagihan</h2>
           <p className="mt-1 text-sm text-slate-600">Pilih metode pembayaran saat mengirim konfirmasi.</p>
         </div>
-        <p className="text-sm font-semibold text-amber-950">Belum lunas: {formatRupiah(unpaid)}</p>
+        <p className="shrink-0 rounded-full border border-amber-900/25 bg-[#fffdf5] px-3 py-1.5 text-sm font-semibold text-amber-950">Belum lunas: {formatRupiah(unpaid)}</p>
       </div>
       <div className="mt-4 divide-y divide-slate-200">
         {invoices.map((invoice) => (
           <article key={invoice.id} className="flex flex-wrap items-center justify-between gap-4 py-4">
-            <div>
+            <div className="min-w-0 flex-1">
               <p className="font-semibold text-slate-800">Periode {invoice.period}</p>
-              <p className="mt-1 text-sm text-slate-600">{formatRupiah(invoice.amount)} - {invoice.status}</p>
+              <p className="mt-1 text-sm text-slate-600">{formatRupiah(invoice.amount)} · {invoice.status}</p>
               <p className="mt-1 text-xs text-slate-600">Jenis: {invoice.billingType ?? 'Bulanan'}{invoice.dueDate ? ` - Jatuh tempo: ${invoice.dueDate}` : ''}</p>
               {invoice.paymentMethod && <p className="mt-1 text-xs font-medium text-emerald-900">Metode: {invoice.paymentMethod}</p>}
             </div>

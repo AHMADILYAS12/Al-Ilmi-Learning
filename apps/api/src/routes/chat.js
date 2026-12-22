@@ -1,7 +1,7 @@
 ﻿import { Router } from 'express'
 import { pool } from '../db.js'
 import { asyncHandler } from '../lib/asyncHandler.js'
-import { cleanText } from '../lib/format.js'
+import { cleanField, cleanText } from '../lib/format.js'
 import { newId } from '../lib/auth.js'
 import { requireAuth } from '../middleware/auth.js'
 
@@ -67,8 +67,8 @@ chatRouter.get('/chat/conversations/:id/messages', requireAuth, asyncHandler(asy
 
 chatRouter.post('/chat/conversations', requireAuth, asyncHandler(async (req, res) => {
   const recipientId = cleanText(req.body?.recipientId)
-  const body = cleanText(req.body?.message)
-  if (!recipientId || !body) return res.status(400).json({ message: 'Penerima dan pesan wajib diisi.' })
+  const body = cleanField(req.body?.message, 2000, 'Pesan')
+  if (!recipientId) return res.status(400).json({ message: 'Penerima dan pesan wajib diisi.' })
   if (recipientId === req.user.id) return res.status(400).json({ message: 'Penerima tidak valid.' })
 
   const recipient = await pool.query('SELECT id, role FROM users WHERE id = $1', [recipientId])
@@ -120,8 +120,7 @@ chatRouter.post('/chat/conversations', requireAuth, asyncHandler(async (req, res
 
 chatRouter.post('/chat/conversations/:id/messages', requireAuth, asyncHandler(async (req, res) => {
   const conversationId = cleanText(req.params.id)
-  const body = cleanText(req.body?.message)
-  if (!body) return res.status(400).json({ message: 'Pesan wajib diisi.' })
+  const body = cleanField(req.body?.message, 2000, 'Pesan')
   const allowed = await ensureParticipant(conversationId, req.user.id)
   if (!allowed) return res.status(404).json({ message: 'Percakapan tidak ditemukan.' })
 

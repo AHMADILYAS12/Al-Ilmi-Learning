@@ -2,10 +2,11 @@
 import { Router } from 'express'
 import { pool } from '../db.js'
 import { asyncHandler } from '../lib/asyncHandler.js'
-import { cleanText, cleanUsername, isEmail, isUsername } from '../lib/format.js'
-import { hashPassword, newId, publicUser, verifyPassword } from '../lib/auth.js'
+import { cleanField, cleanText, cleanUsername, isEmail, isUsername } from '../lib/format.js'
+import { deriveCsrfToken, hashPassword, newId, publicUser, verifyPassword } from '../lib/auth.js'
 import { requireAuth } from '../middleware/auth.js'
 import { createSession } from '../services/sessionService.js'
+import { actorFromUser } from '../services/auditLog.js'
 import { assertLoginAllowed, clearLoginAttempts, normalizeIdentifier, recordFailedLogin } from '../services/loginGuard.js'
 
 export const authRouter = Router()
@@ -52,11 +53,11 @@ async function uniqueUsername(client, source) {
 }
 
 authRouter.post('/auth/register', asyncHandler(async (req, res) => {
-  const name = cleanText(req.body?.name)
+  const name = cleanField(req.body?.name, 150, 'Nama lengkap')
   const email = cleanText(req.body?.email).toLowerCase()
   const username = cleanUsername(req.body?.username)
   const password = typeof req.body?.password === 'string' ? req.body.password : ''
-  if (!name || !isEmail(email) || !isUsername(username) || password.length < 8) {
+  if (!isEmail(email) || !isUsername(username) || password.length < 8) {
     return res.status(400).json({ message: 'Nama, email, username, dan kata sandi minimal 8 karakter wajib diisi.' })
   }
   const existing = await pool.query(
@@ -81,9 +82,10 @@ authRouter.post('/auth/register', asyncHandler(async (req, res) => {
       [newId(), user.rows[0].id, name, email],
     )
     const session = publicUser({ ...user.rows[0], username })
-    const token = await createSession(user.rows[0].id, session, client)
+    res.locals.auditActor = actorFromUser(session)
+    const credentials = await createSession(user.rows[0].id, session, client)
     await client.query('COMMIT')
-    res.status(201).json({ token, user: session })
+    res.status(201).json({ ...credentials, user: session })
   } catch (error) {
     await client.query('ROLLBACK')
     throw error
@@ -114,8 +116,9 @@ authRouter.post('/auth/login', asyncHandler(async (req, res) => {
   }
   await clearLoginAttempts(identifier)
   const session = publicUser(user)
-  const token = await createSession(user.id, session)
-  res.json({ token, user: session })
+  res.locals.auditActor = actorFromUser(session)
+  const credentials = await createSession(user.id, session)
+  res.json({ ...credentials, user: session })
 }))
 
 authRouter.post('/auth/google', asyncHandler(async (req, res) => {
@@ -131,8 +134,9 @@ authRouter.post('/auth/google', asyncHandler(async (req, res) => {
   )
   if (existing.rows[0]) {
     const session = publicUser(existing.rows[0])
-    const token = await createSession(existing.rows[0].id, session)
-    return res.json({ token, user: session })
+    res.locals.auditActor = actorFromUser(session)
+    const credentials = await createSession(existing.rows[0].id, session)
+    return res.json({ ...credentials, user: session })
   }
 
   const client = await pool.connect()
@@ -151,15 +155,20 @@ authRouter.post('/auth/google', asyncHandler(async (req, res) => {
       [newId(), user.rows[0].id, google.name, google.email],
     )
     const session = publicUser({ ...user.rows[0], username })
-    const token = await createSession(user.rows[0].id, session, client)
+    res.locals.auditActor = actorFromUser(session)
+    const credentials = await createSession(user.rows[0].id, session, client)
     await client.query('COMMIT')
-    res.status(201).json({ token, user: session })
+    res.status(201).json({ ...credentials, user: session })
   } catch (error) {
     await client.query('ROLLBACK')
     throw error
   } finally {
     client.release()
   }
+}))
+
+authRouter.get('/auth/csrf', requireAuth, asyncHandler(async (req, res) => {
+  res.json({ csrfToken: deriveCsrfToken(req.user.sid) })
 }))
 
 authRouter.get('/auth/me', requireAuth, asyncHandler(async (req, res) => {

@@ -53,7 +53,7 @@ export default function TutorAttendancePage() {
   }
 
   return (
-    <div className="mt-6 space-y-5">
+    <div className="mt-6 space-y-6">
       <form onSubmit={submit} className="p-5 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div><h2>Input absensi kelas</h2><p className="mt-1 text-sm text-slate-600">Pilih jenjang dan kelas, lalu ceklis siswa yang hadir.</p></div>
@@ -112,7 +112,7 @@ export default function TutorAttendancePage() {
           {classHistory.map((record, index) => {
             const learner = learners.find((item) => item.id === record.learnerId)
             const recordLesson = lessons.find((item) => item.id === record.lessonId)
-            return <article key={`${record.lessonId}-${record.learnerId}-${record.date ?? index}`} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><p className="font-semibold text-slate-800">{learner?.name ?? 'Siswa'} - {recordLesson?.subject ?? 'Kelas'}</p><p className="mt-1 text-sm text-slate-600">{record.date || 'Tanggal tidak dicatat'}</p></div><span className={`rounded-full px-3 py-1 text-xs font-semibold ${record.status === 'Hadir' ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}`}>{record.status}</span></article>
+            return <article key={`${record.lessonId}-${record.learnerId}-${record.date ?? index}`} className="flex flex-wrap items-center justify-between gap-3 py-3"><div className="min-w-0 flex-1"><p className="font-semibold text-slate-800">{learner?.name ?? 'Siswa'} · {recordLesson?.subject ?? 'Kelas'}</p><p className="mt-1 text-sm text-slate-600">{record.date || 'Tanggal tidak dicatat'}</p></div><span className={`shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${record.status === 'Hadir' ? 'bg-emerald-100 text-emerald-900' : 'bg-rose-100 text-rose-900'}`}>{record.status}</span></article>
           })}
           {classHistory.length === 0 && <p className="py-5 text-sm text-slate-600">Belum ada absensi untuk kelas ini. {session?.name ?? 'Tutor'}, silakan pilih tanggal dan mulai mengisi.</p>}
         </div>

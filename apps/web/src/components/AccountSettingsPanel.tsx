@@ -82,7 +82,7 @@ export default function AccountSettingsPanel({ role }: { role: Role }) {
           {photoMessage && <p role="status" className="mt-2 text-sm text-slate-700">{photoMessage}</p>}
         </div>
       </div>
-      <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="mt-5 grid gap-3 sm:grid-cols-2">
         <div className="rounded border border-amber-900/20 bg-[#fffdf5] p-3">
           <dt className="text-sm text-slate-600">Nama</dt>
           <dd className="mt-1 font-semibold text-slate-900">{session?.name ?? 'Belum tersedia'}</dd>
@@ -103,7 +103,7 @@ export default function AccountSettingsPanel({ role }: { role: Role }) {
       <form onSubmit={handlePasswordChange} className="mt-6 border-t border-amber-900/15 pt-5">
         <h3 className="text-base font-semibold text-slate-900">Ganti kata sandi</h3>
         <p className="mt-2 text-sm leading-6 text-slate-600">Perbarui kata sandi bawaan setelah pertama kali masuk.</p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="mt-4 grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">
           <PasswordInput label="Kata sandi saat ini" labelClassName="block text-sm font-medium" inputClassName="w-full rounded-lg border border-amber-900/30 bg-[#fffdf5] px-3 py-2.5 text-sm text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800" name="currentPassword" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required autoComplete="current-password" />
           <PasswordInput label="Kata sandi baru" labelClassName="block text-sm font-medium" inputClassName="w-full rounded-lg border border-amber-900/30 bg-[#fffdf5] px-3 py-2.5 text-sm text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800" name="nextPassword" value={nextPassword} onChange={(event) => setNextPassword(event.target.value)} required minLength={8} autoComplete="new-password" />
           <PasswordInput label="Konfirmasi kata sandi" labelClassName="block text-sm font-medium" inputClassName="w-full rounded-lg border border-amber-900/30 bg-[#fffdf5] px-3 py-2.5 text-sm text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800" name="confirmPassword" value={confirmPassword} onChange={(event) => setConfirmPassword(event.target.value)} required minLength={8} autoComplete="new-password" />

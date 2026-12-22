@@ -4,7 +4,7 @@ const linkStyle = ({ isActive }: { isActive: boolean }) => `rounded-full border 
 
 export default function StudentAttendanceNav() {
   return (
-    <nav aria-label="Navigasi siswa dan absensi" className="print-hidden mt-6 flex w-fit max-w-full flex-wrap gap-2 rounded-full border border-amber-900/25 bg-amber-950/5 p-1.5">
+    <nav aria-label="Navigasi siswa dan absensi" className="print-hidden flex w-fit max-w-full flex-wrap gap-2 rounded-full border border-amber-900/25 bg-amber-950/5 p-1.5">
       <NavLink to="/admin/siswa" end className={linkStyle}>Daftar siswa</NavLink>
       <NavLink to="/admin/siswa/absensi" end className={linkStyle}>Absensi</NavLink>
     </nav>

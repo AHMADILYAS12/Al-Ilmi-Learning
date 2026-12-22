@@ -11,7 +11,7 @@ function StudentShell() {
   if (needsProfile && !isSetup) return <Navigate to="/siswa/lengkapi-biodata" replace />
   if (!needsProfile && isSetup) return <Navigate to="/siswa" replace />
   if (isSetup) return <Outlet />
-  return <><RoleNavbar role="siswa" /><RoleShell role="siswa" home="/siswa" description="Lihat jadwal kelas dan kabar dari tutor." message={message} data={data} /></>
+  return <><RoleNavbar role="siswa" /><RoleShell role="siswa" home="/siswa" message={message} data={data} /></>
 }
 
 export default function StudentLayout() {

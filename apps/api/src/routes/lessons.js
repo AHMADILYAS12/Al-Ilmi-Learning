@@ -1,7 +1,7 @@
 ﻿import { Router } from 'express'
 import { pool } from '../db.js'
 import { asyncHandler } from '../lib/asyncHandler.js'
-import { cleanText, mapLesson, parseTimeRange } from '../lib/format.js'
+import { cleanField, cleanText, mapLesson, parseTimeRange } from '../lib/format.js'
 import { newId } from '../lib/auth.js'
 import { requireRole } from '../middleware/auth.js'
 
@@ -32,12 +32,12 @@ async function loadLesson(id) {
 }
 
 function lessonPayload(body) {
-  const day = cleanText(body?.day)
+  const day = cleanField(body?.day, 20, 'Hari')
   const time = cleanText(body?.time)
-  const level = cleanText(body?.level)
-  const subject = cleanText(body?.subject)
+  const level = cleanField(body?.level, 80, 'Jenjang')
+  const subject = cleanField(body?.subject, 120, 'Mata pelajaran')
   const range = parseTimeRange(time)
-  if (!day || !range || !level || !subject) return null
+  if (!range) return null
   return { day, level, subject, start: range.start, end: range.end }
 }
 

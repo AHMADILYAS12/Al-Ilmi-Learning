@@ -1,17 +1,17 @@
 ﻿import { Router } from 'express'
 import { pool } from '../db.js'
 import { asyncHandler } from '../lib/asyncHandler.js'
-import { cleanText, isEmail } from '../lib/format.js'
+import { cleanField, cleanText, isEmail } from '../lib/format.js'
 import { newId } from '../lib/auth.js'
 import { requireRole } from '../middleware/auth.js'
 
 export const studentsRouter = Router()
 
 studentsRouter.post('/students', requireRole('admin'), asyncHandler(async (req, res) => {
-  const name = cleanText(req.body?.name)
-  const level = cleanText(req.body?.level)
+  const name = cleanField(req.body?.name, 150, 'Nama siswa')
+  const level = cleanField(req.body?.level, 80, 'Jenjang')
   const email = cleanText(req.body?.email).toLowerCase()
-  if (!name || !level || !isEmail(email)) return res.status(400).json({ message: 'Nama, jenjang, dan email siswa yang valid wajib diisi.' })
+  if (!isEmail(email)) return res.status(400).json({ message: 'Nama, jenjang, dan email siswa yang valid wajib diisi.' })
 
   const client = await pool.connect()
   try {
@@ -33,8 +33,8 @@ studentsRouter.post('/students', requireRole('admin'), asyncHandler(async (req, 
 }))
 
 studentsRouter.patch('/students/me', requireRole('siswa'), asyncHandler(async (req, res) => {
-  const level = cleanText(req.body?.level)
-  if (!level || level === 'Belum dipilih') return res.status(400).json({ message: 'Jenjang wajib dipilih.' })
+  const level = cleanField(req.body?.level, 80, 'Jenjang')
+  if (level === 'Belum dipilih') return res.status(400).json({ message: 'Jenjang wajib dipilih.' })
   const { rows } = await pool.query(
     `UPDATE students SET level = $1 WHERE user_id = $2 RETURNING id, full_name AS name, level, email`,
     [level, req.user.id],
@@ -44,8 +44,7 @@ studentsRouter.patch('/students/me', requireRole('siswa'), asyncHandler(async (r
 }))
 
 studentsRouter.patch('/students/:id', requireRole('admin'), asyncHandler(async (req, res) => {
-  const level = cleanText(req.body?.level)
-  if (!level) return res.status(400).json({ message: 'Jenjang wajib diisi.' })
+  const level = cleanField(req.body?.level, 80, 'Jenjang')
   const { rows } = await pool.query(
     `UPDATE students SET level = $2 WHERE id = $1 RETURNING id, full_name AS name, level, email`,
     [req.params.id, level],

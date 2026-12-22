@@ -103,71 +103,85 @@ export default function ReportsPage() {
 
   return (
     <AdminPage title="Laporan" description="Ringkasan dihitung dari data portal yang tersimpan di browser ini.">
-      <FinanceReportsNav />
-      <div className="print-hidden mt-5 flex flex-wrap items-center justify-between gap-3">
-        <label className="flex flex-wrap items-center gap-3 rounded-lg border border-amber-900/25 bg-[#fffdf5] px-3 py-2 shadow-sm">
-          <span className="text-sm font-bold text-slate-900">Tampilan grafik</span>
-          <select value={mode} onChange={(event) => setMode(event.currentTarget.value as Mode)} className="rounded-md border border-amber-900/40 bg-white px-3 py-2 text-sm font-medium text-slate-900">
-            <option value="Harian">Harian</option>
-            <option value="Mingguan">Mingguan</option>
-            <option value="Bulanan">Bulanan</option>
-          </select>
-        </label>
-        <button type="button" onClick={() => window.print()} className="rounded-lg border border-amber-950 bg-gradient-to-b from-amber-800 to-amber-950 px-4 py-2.5 text-sm font-semibold text-white shadow hover:from-amber-700 hover:to-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-900">
-          Cetak laporan
-        </button>
-      </div>
-      <p className="print-only">Dicetak pada {printedOn}</p>
-      <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="space-y-6">
+        <FinanceReportsNav />
+        <div className="print-hidden flex flex-wrap items-center justify-between gap-3">
+          <label className="flex flex-wrap items-center gap-3 rounded-lg border border-amber-900/25 bg-[#fffdf5] px-3 py-2 shadow-sm">
+            <span className="text-sm font-bold text-slate-900">Tampilan grafik</span>
+            <select value={mode} onChange={(event) => setMode(event.currentTarget.value as Mode)} className="rounded-md border border-amber-900/40 bg-white px-3 py-2 text-sm font-medium text-slate-900">
+              <option value="Harian">Harian</option>
+              <option value="Mingguan">Mingguan</option>
+              <option value="Bulanan">Bulanan</option>
+            </select>
+          </label>
+          <button type="button" onClick={() => window.print()} className="rounded-lg border border-amber-950 bg-gradient-to-b from-amber-800 to-amber-950 px-4 py-2.5 text-sm font-semibold text-white shadow hover:from-amber-700 hover:to-amber-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-900">
+            Cetak laporan
+          </button>
+        </div>
+        <p className="print-only">Dicetak pada {printedOn}</p>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <AdminStat label="Siswa" value={data.learners.length} detail="Terdaftar di portal" />
         <AdminStat label="Kelas" value={data.lessons.length} detail="Jadwal yang dibuat" />
         <AdminStat label="Tagihan belum lunas" value={waiting.length} detail={formatRupiah(waiting.reduce((sum, item) => sum + item.amount, 0))} />
         <AdminStat label="Saldo tercatat" value={formatRupiah(income - expenses)} detail="Pembayaran lunas dikurangi biaya" />
       </div>
 
-      <section className="mt-6 p-5 sm:p-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div><h2>Arus kas ({mode.toLowerCase()})</h2><p className="mt-1 text-sm text-slate-600">Pembayaran lunas dibandingkan pengeluaran pada periode {mode.toLowerCase()}.</p></div>
-          <div className="flex gap-4 text-xs font-semibold text-slate-600"><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-emerald-700" />Pemasukan</span><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-amber-500" />Pengeluaran</span></div>
-        </div>
-        <div role="img" aria-label={`Grafik arus kas ${mode.toLowerCase()}`} className="mt-5">
-          <div aria-hidden="true" className="grid h-56 items-end gap-3 border-b border-amber-900/30 bg-[linear-gradient(to_top,rgba(140,110,70,0.12)_1px,transparent_1px)] bg-size-[100%_25%] px-2 sm:gap-6 sm:px-6" style={{ gridTemplateColumns: `repeat(${buckets.length}, minmax(0, 1fr))` }}>
-            {buckets.map((bucket, index) => (
-              <div key={bucket.key} className="flex h-full flex-col items-center justify-end gap-2">
-                <div className="flex h-[82%] w-full items-end justify-center gap-1.5 sm:gap-3">
-                  <AnimatedBar value={bucket.income} maximum={maxMoney} delay={index * 0.08} title={`Pemasukan ${formatRupiah(bucket.income)}`} className="w-5 rounded-t-sm border border-emerald-900/30 bg-gradient-to-t from-emerald-800 to-emerald-500 shadow-sm sm:w-8" />
-                  <AnimatedBar value={bucket.expenses} maximum={maxMoney} delay={index * 0.08 + 0.04} title={`Pengeluaran ${formatRupiah(bucket.expenses)}`} className="w-5 rounded-t-sm border border-amber-900/30 bg-gradient-to-t from-amber-600 to-amber-300 shadow-sm sm:w-8" />
-                </div>
-                <span className="pb-2 text-xs font-semibold text-slate-600">{bucket.label}</span>
-              </div>
-            ))}
+        <section className="p-5 sm:p-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div><h2>Arus kas ({mode.toLowerCase()})</h2><p className="mt-1 text-sm text-slate-600">Pembayaran lunas dibandingkan pengeluaran pada periode {mode.toLowerCase()}.</p></div>
+            <div className="flex gap-4 text-xs font-semibold text-slate-600"><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-emerald-700" />Pemasukan</span><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-amber-500" />Pengeluaran</span></div>
           </div>
-          <div className="sr-only">{buckets.map((bucket) => `${bucket.label}: pemasukan ${formatRupiah(bucket.income)}, pengeluaran ${formatRupiah(bucket.expenses)}.`).join(' ')}</div>
-        </div>
-      </section>
-
-      <section className="mt-6 p-5 sm:p-6">
-        <div><h2>Kehadiran ({mode.toLowerCase()})</h2><p className="mt-1 text-sm text-slate-600">Jumlah absensi hadir, izin, dan tidak hadir menurut tanggal kelas.</p></div>
-        <div className="mt-5 flex flex-wrap gap-4 text-xs font-semibold text-slate-600"><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-sky-700" />Hadir</span><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-amber-500" />Izin</span><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-rose-500" />Tidak hadir</span></div>
-        <div role="img" aria-label={`Grafik absensi ${mode.toLowerCase()}`} className="mt-3">
-          <div aria-hidden="true" className="grid h-52 items-end gap-1 border-b border-amber-900/30 bg-[linear-gradient(to_top,rgba(140,110,70,0.12)_1px,transparent_1px)] bg-size-[100%_25%] px-1 sm:gap-6 sm:px-6" style={{ gridTemplateColumns: `repeat(${buckets.length}, minmax(0, 1fr))` }}>
-            {buckets.map((bucket, index) => (
-              <div key={bucket.key} className="flex h-full flex-col items-center justify-end gap-2">
-                <div className="flex h-[82%] w-full items-end justify-center gap-1.5 sm:gap-3">
-                  <AnimatedBar value={bucket.present} maximum={maxAttendance} delay={index * 0.08} title={`${bucket.present} hadir`} className="w-5 rounded-t-sm border border-sky-900/30 bg-gradient-to-t from-sky-800 to-sky-500 shadow-sm sm:w-8" />
-                  <AnimatedBar value={bucket.excused} maximum={maxAttendance} delay={index * 0.08 + 0.04} title={`${bucket.excused} izin`} className="w-4 rounded-t-sm border border-amber-900/30 bg-gradient-to-t from-amber-600 to-amber-300 shadow-sm sm:w-7" />
-                  <AnimatedBar value={bucket.absent} maximum={maxAttendance} delay={index * 0.08 + 0.08} title={`${bucket.absent} tidak hadir`} className="w-4 rounded-t-sm border border-rose-900/20 bg-gradient-to-t from-rose-600 to-rose-300 shadow-sm sm:w-7" />
+          <div role="img" aria-label={`Grafik arus kas ${mode.toLowerCase()}`} className="mt-5">
+            <div aria-hidden="true" className="grid h-56 items-end gap-3 border-b border-amber-900/30 bg-[linear-gradient(to_top,rgba(140,110,70,0.12)_1px,transparent_1px)] bg-size-[100%_25%] px-2 sm:gap-6 sm:px-6" style={{ gridTemplateColumns: `repeat(${buckets.length}, minmax(0, 1fr))` }}>
+              {buckets.map((bucket, index) => (
+                <div key={bucket.key} className="flex h-full flex-col items-center justify-end gap-2">
+                  <div className="flex h-[82%] w-full items-end justify-center gap-1.5 sm:gap-3">
+                    <AnimatedBar value={bucket.income} maximum={maxMoney} delay={index * 0.08} title={`Pemasukan ${formatRupiah(bucket.income)}`} className="w-5 rounded-t-sm border border-emerald-900/30 bg-gradient-to-t from-emerald-800 to-emerald-500 shadow-sm sm:w-8" />
+                    <AnimatedBar value={bucket.expenses} maximum={maxMoney} delay={index * 0.08 + 0.04} title={`Pengeluaran ${formatRupiah(bucket.expenses)}`} className="w-5 rounded-t-sm border border-amber-900/30 bg-gradient-to-t from-amber-600 to-amber-300 shadow-sm sm:w-8" />
+                  </div>
+                  <span className="pb-2 text-xs font-semibold text-slate-600">{bucket.label}</span>
                 </div>
-                <span className="pb-2 text-xs font-semibold text-slate-600">{bucket.label}</span>
-              </div>
-            ))}
+              ))}
+            </div>
+            <div className="sr-only">{buckets.map((bucket) => `${bucket.label}: pemasukan ${formatRupiah(bucket.income)}, pengeluaran ${formatRupiah(bucket.expenses)}.`).join(' ')}</div>
           </div>
-          <div className="sr-only">{buckets.map((bucket) => `${bucket.label}: ${bucket.present} hadir, ${bucket.excused} izin, ${bucket.absent} tidak hadir.`).join(' ')}</div>
-        </div>
-      </section>
+        </section>
 
-      <section className="mt-6 p-5 sm:p-6"><h2>Rekap pembayaran</h2><div className="mt-4 grid gap-4 sm:grid-cols-3"><article className="sk-app-stat p-4"><p className="text-sm">Pembayaran lunas</p><p className="mt-2 text-xl font-bold">{formatRupiah(income)}</p><p className="mt-1 text-xs">{paid.length} tagihan</p></article><article className="sk-app-stat p-4"><p className="text-sm">Menunggu pembayaran</p><p className="mt-2 text-xl font-bold">{formatRupiah(waiting.reduce((sum, item) => sum + item.amount, 0))}</p><p className="mt-1 text-xs">{waiting.length} tagihan</p></article><article className="sk-app-stat p-4"><p className="text-sm">Pengeluaran</p><p className="mt-2 text-xl font-bold">{formatRupiah(expenses)}</p><p className="mt-1 text-xs">{data.expenses?.length ?? 0} catatan</p></article></div></section>
-      <section className="mt-6 p-5 sm:p-6"><h2>Rekap absensi</h2><div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"><AdminStat label="Hadir" value={attendance.Hadir ?? 0} detail="Catatan tutor"/><AdminStat label="Izin" value={attendance.Izin ?? 0} detail="Catatan tutor"/><AdminStat label="Tidak hadir" value={attendance['Tidak hadir'] ?? 0} detail="Catatan tutor"/><AdminStat label="Semua absensi" value={data.attendance.length} detail="Seluruh tanggal dan kelas"/></div></section>
+        <section className="p-5 sm:p-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div><h2>Kehadiran ({mode.toLowerCase()})</h2><p className="mt-1 text-sm text-slate-600">Jumlah absensi hadir, izin, dan tidak hadir menurut tanggal kelas.</p></div>
+            <div className="flex flex-wrap gap-4 text-xs font-semibold text-slate-600"><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-sky-700" />Hadir</span><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-amber-500" />Izin</span><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-rose-500" />Tidak hadir</span></div>
+          </div>
+          <div role="img" aria-label={`Grafik absensi ${mode.toLowerCase()}`} className="mt-3">
+            <div aria-hidden="true" className="grid h-52 items-end gap-1 border-b border-amber-900/30 bg-[linear-gradient(to_top,rgba(140,110,70,0.12)_1px,transparent_1px)] bg-size-[100%_25%] px-1 sm:gap-6 sm:px-6" style={{ gridTemplateColumns: `repeat(${buckets.length}, minmax(0, 1fr))` }}>
+              {buckets.map((bucket, index) => (
+                <div key={bucket.key} className="flex h-full flex-col items-center justify-end gap-2">
+                  <div className="flex h-[82%] w-full items-end justify-center gap-1.5 sm:gap-3">
+                    <AnimatedBar value={bucket.present} maximum={maxAttendance} delay={index * 0.08} title={`${bucket.present} hadir`} className="w-5 rounded-t-sm border border-sky-900/30 bg-gradient-to-t from-sky-800 to-sky-500 shadow-sm sm:w-8" />
+                    <AnimatedBar value={bucket.excused} maximum={maxAttendance} delay={index * 0.08 + 0.04} title={`${bucket.excused} izin`} className="w-4 rounded-t-sm border border-amber-900/30 bg-gradient-to-t from-amber-600 to-amber-300 shadow-sm sm:w-7" />
+                    <AnimatedBar value={bucket.absent} maximum={maxAttendance} delay={index * 0.08 + 0.08} title={`${bucket.absent} tidak hadir`} className="w-4 rounded-t-sm border border-rose-900/20 bg-gradient-to-t from-rose-600 to-rose-300 shadow-sm sm:w-7" />
+                  </div>
+                  <span className="pb-2 text-xs font-semibold text-slate-600">{bucket.label}</span>
+                </div>
+              ))}
+            </div>
+            <div className="sr-only">{buckets.map((bucket) => `${bucket.label}: ${bucket.present} hadir, ${bucket.excused} izin, ${bucket.absent} tidak hadir.`).join(' ')}</div>
+          </div>
+        </section>
+
+        <section className="p-5 sm:p-6">
+          <h2>Rekap pembayaran</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <article className="sk-app-stat p-4"><p className="text-sm text-slate-600">Pembayaran lunas</p><p className="mt-2 text-xl font-bold">{formatRupiah(income)}</p><p className="mt-1 text-xs text-slate-600">{paid.length} tagihan</p></article>
+            <article className="sk-app-stat p-4"><p className="text-sm text-slate-600">Menunggu pembayaran</p><p className="mt-2 text-xl font-bold">{formatRupiah(waiting.reduce((sum, item) => sum + item.amount, 0))}</p><p className="mt-1 text-xs text-slate-600">{waiting.length} tagihan</p></article>
+            <article className="sk-app-stat p-4"><p className="text-sm text-slate-600">Pengeluaran</p><p className="mt-2 text-xl font-bold">{formatRupiah(expenses)}</p><p className="mt-1 text-xs text-slate-600">{data.expenses?.length ?? 0} catatan</p></article>
+          </div>
+        </section>
+        <section className="p-5 sm:p-6">
+          <h2>Rekap absensi</h2>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4"><AdminStat label="Hadir" value={attendance.Hadir ?? 0} detail="Catatan tutor"/><AdminStat label="Izin" value={attendance.Izin ?? 0} detail="Catatan tutor"/><AdminStat label="Tidak hadir" value={attendance['Tidak hadir'] ?? 0} detail="Catatan tutor"/><AdminStat label="Semua absensi" value={data.attendance.length} detail="Seluruh tanggal dan kelas"/></div>
+        </section>
+      </div>
     </AdminPage>
   )
 }

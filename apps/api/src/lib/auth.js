@@ -55,6 +55,21 @@ export function verifyToken(token) {
   }
 }
 
+/** Token CSRF diturunkan dari sid sesi aktif memakai kunci server, sehingga
+ *  tidak dapat ditebak lintas sesi dan tidak memerlukan kolom database baru. */
+export function deriveCsrfToken(sid) {
+  if (typeof sid !== 'string' || !sid) throw new Error('Sesi tidak valid.')
+  return crypto.createHmac('sha256', TOKEN_SECRET).update(`csrf:${sid}`).digest('base64url')
+}
+
+export function verifyCsrfToken(sid, candidate) {
+  if (typeof sid !== 'string' || !sid || typeof candidate !== 'string' || !candidate) return false
+  const expected = deriveCsrfToken(sid)
+  const a = Buffer.from(candidate)
+  const b = Buffer.from(expected)
+  return a.length === b.length && crypto.timingSafeEqual(a, b)
+}
+
 export function publicUser(row) {
   return { id: row.id, name: row.full_name, email: row.email, username: row.username, role: row.role }
 }

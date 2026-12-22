@@ -16,13 +16,13 @@ export default function TutorNotesPage() {
   const categories = Object.entries(groupedNotes).sort(([a], [b]) => a.localeCompare(b, 'id'))
 
   return (
-    <div className="mt-6 space-y-5">
+    <div className="mt-6 space-y-6">
       <TutorNoteComposer />
       <section className="p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-end justify-between gap-4">
           <div><h2>Catatan perkembangan</h2><p className="mt-1 text-sm text-slate-600">Riwayat catatan yang dibagikan kepada siswa.</p></div>
-          <label className="text-sm font-medium">Tampilkan catatan
-            <select value={learnerFilter} onChange={(event) => setLearnerFilter(event.currentTarget.value)} className="ml-2 rounded border border-amber-900/40 bg-[#fffefb] px-3 py-2">
+          <label className="flex flex-wrap items-center gap-2 text-sm font-medium">Tampilkan catatan
+            <select value={learnerFilter} onChange={(event) => setLearnerFilter(event.currentTarget.value)} className="rounded border border-amber-900/40 bg-[#fffefb] px-3 py-2">
               <option value="Semua siswa">Semua siswa</option>
               {learners.map((learner) => <option key={learner.id} value={learner.id}>{learner.name}</option>)}
             </select>

@@ -1,5 +1,5 @@
 import { pool } from '../db.js'
-import { hashToken, newId, signToken } from '../lib/auth.js'
+import { deriveCsrfToken, hashToken, newId, signToken } from '../lib/auth.js'
 
 export async function createSession(userId, session, client = pool) {
   const sid = newId(16)
@@ -9,5 +9,5 @@ export async function createSession(userId, session, client = pool) {
      VALUES ($1, $2, $3, now() + interval '7 days')`,
     [sid, userId, hashToken(token)],
   )
-  return token
+  return { token, csrfToken: deriveCsrfToken(sid) }
 }

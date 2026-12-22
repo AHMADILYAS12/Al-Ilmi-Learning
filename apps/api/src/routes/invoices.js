@@ -1,7 +1,7 @@
 ﻿import { Router } from 'express'
 import { pool } from '../db.js'
 import { asyncHandler } from '../lib/asyncHandler.js'
-import { cleanText, mapMoney } from '../lib/format.js'
+import { cleanDate, cleanField, cleanText, mapMoney } from '../lib/format.js'
 import { newId } from '../lib/auth.js'
 import { requireRole } from '../middleware/auth.js'
 
@@ -16,8 +16,7 @@ function cleanBillingType(value) {
 
 function cleanDueDate(value) {
   const dueDate = cleanText(value)
-  if (!dueDate) return null
-  return /^\d{4}-\d{2}-\d{2}$/.test(dueDate) ? dueDate : ''
+  return dueDate ? cleanDate(dueDate, 'Tanggal jatuh tempo') : null
 }
 
 function mapInvoice(row) {
@@ -32,11 +31,11 @@ function mapInvoice(row) {
 
 invoicesRouter.post('/invoices', requireRole('admin'), asyncHandler(async (req, res) => {
   const learnerId = cleanText(req.body?.learnerId)
-  const period = cleanText(req.body?.period)
+  const period = cleanField(req.body?.period, 40, 'Periode tagihan')
   const billingType = cleanBillingType(req.body?.billingType) || 'Bulanan'
   const dueDate = cleanDueDate(req.body?.dueDate)
   const amount = Number(req.body?.amount)
-  if (!learnerId || !period || !billingType || dueDate === '' || !Number.isFinite(amount) || amount < 0) {
+  if (!learnerId || !billingType || !Number.isFinite(amount) || amount < 0) {
     return res.status(400).json({ message: 'Data tagihan tidak lengkap.' })
   }
   const client = await pool.connect()

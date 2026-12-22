@@ -15,6 +15,7 @@ const allRoleLinks: Record<Role, readonly NavigationItem[]> = {
     { label: 'Jadwal', mobileLabel: 'Jadwal', to: '/admin/jadwal', icon: 'calendar' },
     { label: 'Keuangan & laporan', mobileLabel: 'Keuangan', to: '/admin/keuangan', icon: 'wallet' },
     { label: 'Pesan', to: '/admin/pesan', icon: 'chat' },
+    { label: 'Log aktivitas', to: '/admin/log-aktivitas', icon: 'settings' },
     { label: 'Pengaturan', to: '/admin/pengaturan', icon: 'settings' },
   ],
   tutor: [

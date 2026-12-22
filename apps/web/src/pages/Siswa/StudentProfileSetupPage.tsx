@@ -30,10 +30,7 @@ export default function StudentProfileSetupPage() {
     <main className="sk-role-content sk-page sk-app min-h-screen px-4 py-8 sm:px-8">
       <div className="mx-auto max-w-xl">
         <section className="p-6 sm:p-8">
-          <p className="text-sm font-semibold text-emerald-800">Al-Ilmi Learning</p>
-          <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Lengkapi biodata siswa</h1>
-          <p className="mt-2 text-sm leading-6 text-slate-600">Pilih jenjang/kelas agar jadwal, absensi, nilai, dan fitur lainnya sesuai untuk akun ini.</p>
-          <form onSubmit={submit} className="mt-6 space-y-4">
+          <form onSubmit={submit} className="space-y-4">
             <label className="block">
               <span className="mb-1.5 block text-[13px] font-bold text-[#2a3542]">Jenjang / kelas</span>
               <select value={level} onChange={(e) => setLevel(e.target.value)} required className="sk-input">

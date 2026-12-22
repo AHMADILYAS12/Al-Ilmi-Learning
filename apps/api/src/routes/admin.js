@@ -13,6 +13,7 @@ adminRouter.post('/admin/reset-demo', requireRole('admin'), asyncHandler(async (
     await client.query('BEGIN')
     await client.query(`
       TRUNCATE TABLE
+        audit_logs,
         messages,
         conversation_participants,
         conversations,

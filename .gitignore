@@ -6,3 +6,8 @@
 # Dependencies and build output
 node_modules/
 dist/
+
+# Enkripsi dan berkas backup database (berisi data sensitif)
+apps/api/backups/
+*.dump.enc
+*.dump.enc.meta.json

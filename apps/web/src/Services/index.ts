@@ -10,8 +10,10 @@ export * as notesApi from './notes'
 export * as gradesApi from './grades'
 export * as adminApi from './admin'
 export * as chatApi from './chat'
-export { getToken, setAuth, clearAuth } from './client'
+export * as auditApi from './audit'
+export { getToken, getCsrfToken, setAuth, setCsrfToken, clearAuth } from './client'
 export type { Session, AuthResponse } from './client'
+export type { AuditLog, AuditSummary } from './audit'
 
 import { request } from './client'
 import * as authModule from './auth'
@@ -26,6 +28,7 @@ import * as notesModule from './notes'
 import * as gradesModule from './grades'
 import * as adminModule from './admin'
 import * as chatModule from './chat'
+import * as auditModule from './audit'
 
 // Objek gabungan agar kode lama yang memakai api.namaFungsi() tetap jalan.
 export const api = {
@@ -41,6 +44,7 @@ export const api = {
   ...gradesModule,
   ...adminModule,
   ...chatModule,
+  ...auditModule,
   portal: () => request<import('../lib/PortalData').PortalData>('/portal'),
   tutors: () => request<{ id: string; name: string; email: string; username: string; role: 'tutor' }[]>('/tutors'),
 }

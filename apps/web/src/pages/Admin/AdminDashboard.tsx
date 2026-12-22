@@ -45,89 +45,88 @@ export default function AdminDashboard() {
 
   return (
     <AdminPage title="Ringkasan" description="Halo, admin. Ini ringkasan operasional Al-Ilmi.">
-      <div className="mt-7 grid items-start gap-5 lg:grid-cols-2">
-        <section className="p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div><h2>Daftar siswa per jenjang</h2><p className="mt-1 text-sm text-slate-600">Proporsi dari seluruh siswa terdaftar.</p></div>
-            <Link to="/admin/siswa" className="text-sm font-semibold text-emerald-800 underline underline-offset-4">Daftar siswa</Link>
-          </div>
-          <div className="mt-5 flex flex-wrap items-center justify-center gap-6 sm:justify-start sm:gap-8">
-            <motion.div role="img" aria-label={`Diagram siswa per jenjang: ${learnersByLevel.map(([level, count]) => `${level}, ${count} siswa`).join('; ') || 'belum ada siswa'}`} className="relative size-40 shrink-0 rounded-full border border-amber-950/20 shadow-[inset_0_2px_4px_rgba(30,20,8,0.2),0_5px_10px_rgba(38,23,7,0.18)] sm:size-48" style={{ backgroundImage: studentDonut }} initial={reduceMotion ? false : { opacity: 0, scale: 0.82, rotate: -24 }} whileInView={{ opacity: 1, scale: 1, rotate: 0 }} viewport={{ once: true, amount: 0.4 }} transition={reduceMotion ? { duration: 0 } : { duration: 0.7, ease: 'easeOut' }}>
-              <div aria-hidden="true" className="absolute inset-[25%] grid place-content-center rounded-full border border-amber-900/20 bg-[#fdfcf6] text-center shadow-inner">
-                <span className="text-2xl font-bold leading-none text-slate-900">{data.learners.length}</span>
-                <span className="mt-1 text-[10px] font-semibold text-slate-600">siswa</span>
-              </div>
-            </motion.div>
-            <ul className="min-w-40 space-y-2.5">
-              {learnerSegments.map((segment) => (
-                <li key={segment.level} className="flex items-center justify-between gap-4 text-sm">
-                  <span className="inline-flex items-center gap-2 text-slate-700"><i aria-hidden="true" className="size-3 rounded-full border border-black/10" style={{ backgroundColor: segment.color }} />{segment.level}</span>
-                  <span className="font-semibold tabular-nums text-slate-800">{segment.count}</span>
-                </li>
-              ))}
-              {learnerSegments.length === 0 && <li className="text-sm text-slate-600">Belum ada data siswa.</li>}
-            </ul>
-          </div>
-        </section>
+      <div className="space-y-6">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <Link to="/admin/siswa" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Siswa terdaftar" value={data.learners.length} detail="Akun siswa dan data demo" /></Link>
+          <Link to="/admin/jadwal" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Jadwal kelas" value={data.lessons.length} detail="Sesi yang tercatat" /></Link>
+          <Link to="/admin/keuangan" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Tagihan menunggu" value={pending.length} detail={formatRupiah(pending.reduce((sum, item) => sum + item.amount, 0))} /></Link>
+          <Link to="/admin/keuangan" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Saldo tercatat" value={formatRupiah(income - expenses)} detail="Pemasukan lunas dikurangi pengeluaran" /></Link>
+        </div>
 
-        <section className="p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div><h2>Grafik keuangan</h2><p className="mt-1 text-sm text-slate-600">Pemasukan lunas dan pengeluaran per bulan.</p></div>
-            <Link to="/admin/keuangan" className="text-sm font-semibold text-emerald-800 underline underline-offset-4">Buka keuangan</Link>
-          </div>
-          <div className="mt-4 flex gap-4 text-xs font-semibold text-slate-600"><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-emerald-700" />Pemasukan</span><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-amber-500" />Pengeluaran</span></div>
-          <div role="img" aria-label={`Grafik keuangan: ${financeMonths.map((month) => `${month.period}, pemasukan ${formatRupiah(month.income)}, pengeluaran ${formatRupiah(month.expenses)}`).join('; ')}`} className="mt-3">
-            <div aria-hidden="true" className="grid h-48 grid-cols-5 items-end gap-1 border-b border-amber-900/30 bg-[linear-gradient(to_top,rgba(140,110,70,0.12)_1px,transparent_1px)] bg-size-[100%_25%] px-1 sm:gap-3 sm:px-3">
-              {financeMonths.map((month, index) => (
-                <div key={month.key} className="flex h-full flex-col items-center justify-end gap-2">
-                  <div className="flex h-[82%] w-full items-end justify-center gap-1">
-                    <AnimatedBar value={month.income} maximum={maxFinanceValue} delay={index * 0.08} title={`Pemasukan ${formatRupiah(month.income)}`} className="w-4 rounded-t-sm border border-emerald-900/30 bg-gradient-to-t from-emerald-800 to-emerald-500 shadow-sm sm:w-7" />
-                    <AnimatedBar value={month.expenses} maximum={maxFinanceValue} delay={index * 0.08 + 0.04} title={`Pengeluaran ${formatRupiah(month.expenses)}`} className="w-4 rounded-t-sm border border-amber-900/30 bg-gradient-to-t from-amber-600 to-amber-300 shadow-sm sm:w-7" />
-                  </div>
-                  <span className="pb-2 text-[11px] font-semibold text-slate-600">{month.label}</span>
-                </div>
-              ))}
+        <div className="grid items-start gap-6 lg:grid-cols-2">
+          <section className="p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div><h2>Daftar siswa per jenjang</h2><p className="mt-1 text-sm text-slate-600">Proporsi dari seluruh siswa terdaftar.</p></div>
+              <Link to="/admin/siswa" className="text-sm font-semibold text-emerald-800 underline underline-offset-4">Daftar siswa</Link>
             </div>
-          </div>
-        </section>
-      </div>
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-6 sm:justify-start sm:gap-8">
+              <motion.div role="img" aria-label={`Diagram siswa per jenjang: ${learnersByLevel.map(([level, count]) => `${level}, ${count} siswa`).join('; ') || 'belum ada siswa'}`} className="relative size-40 shrink-0 rounded-full border border-amber-950/20 shadow-[inset_0_2px_4px_rgba(30,20,8,0.2),0_5px_10px_rgba(38,23,7,0.18)] sm:size-48" style={{ backgroundImage: studentDonut }} initial={reduceMotion ? false : { opacity: 0, scale: 0.82, rotate: -24 }} whileInView={{ opacity: 1, scale: 1, rotate: 0 }} viewport={{ once: true, amount: 0.4 }} transition={reduceMotion ? { duration: 0 } : { duration: 0.7, ease: 'easeOut' }}>
+                <div aria-hidden="true" className="absolute inset-[25%] grid place-content-center rounded-full border border-amber-900/20 bg-[#fdfcf6] text-center shadow-inner">
+                  <span className="text-2xl font-bold leading-none text-slate-900">{data.learners.length}</span>
+                  <span className="mt-1 text-[10px] font-semibold text-slate-600">siswa</span>
+                </div>
+              </motion.div>
+              <ul className="min-w-40 flex-1 space-y-2.5">
+                {learnerSegments.map((segment) => (
+                  <li key={segment.level} className="flex items-center justify-between gap-4 text-sm">
+                    <span className="inline-flex items-center gap-2 text-slate-700"><i aria-hidden="true" className="size-3 rounded-full border border-black/10" style={{ backgroundColor: segment.color }} />{segment.level}</span>
+                    <span className="font-semibold tabular-nums text-slate-800">{segment.count}</span>
+                  </li>
+                ))}
+                {learnerSegments.length === 0 && <li className="text-sm text-slate-600">Belum ada data siswa.</li>}
+              </ul>
+            </div>
+          </section>
 
-      <div className="mt-6">
+          <section className="p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div><h2>Grafik keuangan</h2><p className="mt-1 text-sm text-slate-600">Pemasukan lunas dan pengeluaran per bulan.</p></div>
+              <Link to="/admin/keuangan" className="text-sm font-semibold text-emerald-800 underline underline-offset-4">Buka keuangan</Link>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold text-slate-600"><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-emerald-700" />Pemasukan</span><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-amber-500" />Pengeluaran</span></div>
+            <div role="img" aria-label={`Grafik keuangan: ${financeMonths.map((month) => `${month.period}, pemasukan ${formatRupiah(month.income)}, pengeluaran ${formatRupiah(month.expenses)}`).join('; ')}`} className="mt-3">
+              <div aria-hidden="true" className="grid h-48 grid-cols-5 items-end gap-1 border-b border-amber-900/30 bg-[linear-gradient(to_top,rgba(140,110,70,0.12)_1px,transparent_1px)] bg-size-[100%_25%] px-1 sm:gap-3 sm:px-3">
+                {financeMonths.map((month, index) => (
+                  <div key={month.key} className="flex h-full flex-col items-center justify-end gap-2">
+                    <div className="flex h-[82%] w-full items-end justify-center gap-1">
+                      <AnimatedBar value={month.income} maximum={maxFinanceValue} delay={index * 0.08} title={`Pemasukan ${formatRupiah(month.income)}`} className="w-3 rounded-t-sm border border-emerald-900/30 bg-gradient-to-t from-emerald-800 to-emerald-500 shadow-sm sm:w-7" />
+                      <AnimatedBar value={month.expenses} maximum={maxFinanceValue} delay={index * 0.08 + 0.04} title={`Pengeluaran ${formatRupiah(month.expenses)}`} className="w-3 rounded-t-sm border border-amber-900/30 bg-gradient-to-t from-amber-600 to-amber-300 shadow-sm sm:w-7" />
+                    </div>
+                    <span className="pb-2 text-[11px] font-semibold text-slate-600">{month.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        </div>
+
         <StudentAttendanceChart attendance={data.attendance} />
-      </div>
 
-      <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <Link to="/admin/siswa" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Siswa terdaftar" value={data.learners.length} detail="Akun siswa dan data demo" /></Link>
-        <Link to="/admin/jadwal" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Jadwal kelas" value={data.lessons.length} detail="Sesi yang tercatat" /></Link>
-        <Link to="/admin/keuangan" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Tagihan menunggu" value={pending.length} detail={formatRupiah(pending.reduce((sum, item) => sum + item.amount, 0))} /></Link>
-        <Link to="/admin/keuangan" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Saldo tercatat" value={formatRupiah(income - expenses)} detail="Pemasukan lunas dikurangi pengeluaran" /></Link>
-      </div>
+        <div className="grid items-start gap-6 xl:grid-cols-2">
+          <section className="p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3"><h2>Tagihan untuk ditinjau</h2><Link to="/admin/keuangan" className="text-sm font-semibold text-emerald-800 underline underline-offset-4">Buka keuangan</Link></div>
+            <div className="mt-4 divide-y divide-slate-200">
+              {pending.slice(0, 5).map((invoice) => {
+                const learner = data.learners.find((item) => item.id === invoice.learnerId)
+                return <article key={invoice.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><div className="min-w-0 flex-1"><p className="font-semibold text-slate-800">{learner?.name ?? 'Siswa'} · {invoice.period}</p><p className="text-sm text-slate-600">{formatRupiah(invoice.amount)} · {invoice.status}</p></div><button type="button" onClick={() => { void toggleInvoice(invoice.id) }} className="shrink-0 rounded-lg border border-emerald-800 px-3 py-2 text-sm font-semibold text-emerald-900 hover:bg-emerald-50">Tandai lunas</button></article>
+              })}
+              {pending.length === 0 && <p className="py-4 text-sm text-slate-600">Tidak ada tagihan yang menunggu.</p>}
+            </div>
+          </section>
 
-      <div className="mt-7 grid items-start gap-5 xl:grid-cols-2">
-        <section className="p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3"><h2>Tagihan untuk ditinjau</h2><Link to="/admin/keuangan" className="text-sm font-semibold text-emerald-800 underline underline-offset-4">Buka keuangan</Link></div>
-          <div className="mt-4 divide-y divide-slate-200">
-            {pending.slice(0, 5).map((invoice) => {
-              const learner = data.learners.find((item) => item.id === invoice.learnerId)
-              return <article key={invoice.id} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><p className="font-semibold text-slate-800">{learner?.name ?? 'Siswa'} Â· {invoice.period}</p><p className="text-sm text-slate-600">{formatRupiah(invoice.amount)} Â· {invoice.status}</p></div><button type="button" onClick={() => { void toggleInvoice(invoice.id) }} className="rounded-lg border border-emerald-800 px-3 py-2 text-sm font-semibold text-emerald-900 hover:bg-emerald-50">Tandai lunas</button></article>
-            })}
-            {pending.length === 0 && <p className="py-4 text-sm text-slate-600">Tidak ada tagihan yang menunggu.</p>}
-          </div>
-        </section>
-
-        <section className="p-5 sm:p-6">
-          <div className="flex flex-wrap items-center justify-between gap-3"><h2>Absensi terbaru</h2><Link to="/admin/absensi" className="text-sm font-semibold text-emerald-800 underline underline-offset-4">Lihat semua</Link></div>
-          <div className="mt-4 divide-y divide-slate-200">
-            {recentAttendance.map((record, index) => {
-              const learner = data.learners.find((item) => item.id === record.learnerId)
-              const lesson = data.lessons.find((item) => item.id === record.lessonId)
-              return <article key={`${record.lessonId}-${record.learnerId}-${record.date ?? index}`} className="flex flex-wrap items-center justify-between gap-3 py-3"><div><p className="font-semibold text-slate-800">{learner?.name ?? 'Siswa'}</p><p className="text-sm text-slate-600">{lesson?.subject ?? 'Kelas'} Â· {record.date || 'Tanggal tidak dicatat'}</p></div><span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">{record.status}</span></article>
-            })}
-            {recentAttendance.length === 0 && <p className="py-4 text-sm text-slate-600">Tutor belum mengisi absensi.</p>}
-          </div>
-        </section>
+          <section className="p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3"><h2>Absensi terbaru</h2><Link to="/admin/absensi" className="text-sm font-semibold text-emerald-800 underline underline-offset-4">Lihat semua</Link></div>
+            <div className="mt-4 divide-y divide-slate-200">
+              {recentAttendance.map((record, index) => {
+                const learner = data.learners.find((item) => item.id === record.learnerId)
+                const lesson = data.lessons.find((item) => item.id === record.lessonId)
+                return <article key={`${record.lessonId}-${record.learnerId}-${record.date ?? index}`} className="flex flex-wrap items-center justify-between gap-3 py-3"><div className="min-w-0 flex-1"><p className="font-semibold text-slate-800">{learner?.name ?? 'Siswa'}</p><p className="text-sm text-slate-600">{lesson?.subject ?? 'Kelas'} · {record.date || 'Tanggal tidak dicatat'}</p></div><span className="shrink-0 rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">{record.status}</span></article>
+              })}
+              {recentAttendance.length === 0 && <p className="py-4 text-sm text-slate-600">Tutor belum mengisi absensi.</p>}
+            </div>
+          </section>
+        </div>
       </div>
     </AdminPage>
   )
 }
-

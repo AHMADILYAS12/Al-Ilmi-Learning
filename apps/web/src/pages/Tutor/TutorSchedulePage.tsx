@@ -41,8 +41,8 @@ export default function TutorSchedulePage() {
   }
 
   return (
-    <div className="mt-6 grid items-start gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)]">
-      <section className="p-4 sm:p-6">
+    <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+      <section className="p-5 sm:p-6">
         <div className="flex items-center justify-between gap-3">
           <div><h2>Kalender mengajar</h2><p className="mt-1 text-sm capitalize text-slate-600">{monthLabel}</p></div>
           <div className="flex gap-2">

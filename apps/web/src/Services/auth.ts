@@ -16,6 +16,10 @@ export function me() {
   return request<Session>('/auth/me')
 }
 
+export function csrf() {
+  return request<{ csrfToken: string }>('/auth/csrf')
+}
+
 export function changePassword(currentPassword: string, nextPassword: string) {
   return request<{ ok: boolean }>('/auth/change-password', { method: 'POST', body: JSON.stringify({ currentPassword, nextPassword }) })
 }

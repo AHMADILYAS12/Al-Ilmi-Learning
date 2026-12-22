@@ -29,7 +29,7 @@ export default function TutorGradesPage() {
   }
 
   return (
-    <div className="mt-6 space-y-5">
+    <div className="mt-6 space-y-6">
       <form onSubmit={submit} className="p-5 sm:p-6">
         <h2>Input nilai siswa</h2>
         <p className="mt-1 text-sm text-slate-600">Nilai yang disimpan dapat dilihat siswa pada menu Nilai.</p>
@@ -59,12 +59,12 @@ export default function TutorGradesPage() {
       </form>
 
       <section className="p-5 sm:p-6">
-        <div className="flex flex-wrap items-end justify-between gap-3"><div><h2>Nilai yang sudah diberikan</h2><p className="mt-1 text-sm text-slate-600">Riwayat nilai untuk siswa di kelas yang Anda ampu.</p></div><div className="flex items-center gap-3"><label className="text-sm font-medium">Kelas<select value={gradeClassFilter} onChange={(event) => setGradeClassFilter(event.currentTarget.value)} className="ml-2 rounded border border-amber-900/40 bg-[#fffdfb] px-3 py-2"><option>Semua kelas</option>{classOptions.map((level) => <option key={level}>{level}</option>)}</select></label><span className="rounded-full border border-amber-900/25 bg-[#fffdf5] px-3 py-1 text-sm">{visibleGrades.length} nilai</span></div></div>
+        <div className="flex flex-wrap items-end justify-between gap-4"><div><h2>Nilai yang sudah diberikan</h2><p className="mt-1 text-sm text-slate-600">Riwayat nilai untuk siswa di kelas yang Anda ampu.</p></div><div className="flex flex-wrap items-center gap-3"><label className="flex flex-wrap items-center gap-2 text-sm font-medium">Kelas<select value={gradeClassFilter} onChange={(event) => setGradeClassFilter(event.currentTarget.value)} className="rounded border border-amber-900/40 bg-[#fffdfb] px-3 py-2"><option>Semua kelas</option>{classOptions.map((level) => <option key={level}>{level}</option>)}</select></label><span className="rounded-full border border-amber-900/25 bg-[#fffdf5] px-3 py-1 text-sm">{visibleGrades.length} nilai</span></div></div>
         <div className="mt-4 divide-y divide-slate-200">
           {visibleGrades.map((grade) => {
             const student = learners.find((item) => item.id === grade.learnerId)
             const gradeLesson = lessons.find((item) => item.id === grade.lessonId)
-            return <article key={grade.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div><p className="font-semibold text-slate-800">{student?.name ?? 'Siswa'}</p><p className="mt-1 text-sm text-slate-600">{grade.assessment} - {gradeLesson?.level ?? 'Kelas'} - {grade.date}</p></div><span className="rounded border border-amber-900/25 bg-[#fffdf5] px-3 py-1.5 text-lg font-bold text-emerald-900">{grade.score}</span></article>
+            return <article key={grade.id} className="flex flex-wrap items-center justify-between gap-3 py-4"><div className="min-w-0 flex-1"><p className="font-semibold text-slate-800">{student?.name ?? 'Siswa'}</p><p className="mt-1 text-sm text-slate-600">{grade.assessment} · {gradeLesson?.level ?? 'Kelas'} · {grade.date}</p></div><span className="shrink-0 rounded border border-amber-900/25 bg-[#fffdf5] px-3 py-1.5 text-lg font-bold text-emerald-900">{grade.score}</span></article>
           })}
           {!grades.length && <p className="py-5 text-sm text-slate-600">Belum ada nilai. Isi formulir di atas untuk mencatat penilaian pertama.</p>}
           {grades.length > 0 && !visibleGrades.length && <p className="py-5 text-sm text-slate-600">Belum ada nilai untuk kelas ini.</p>}

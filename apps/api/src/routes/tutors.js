@@ -1,7 +1,7 @@
 ﻿import { Router } from 'express'
 import { pool } from '../db.js'
 import { asyncHandler } from '../lib/asyncHandler.js'
-import { cleanText, cleanUsername, isEmail, isUsername } from '../lib/format.js'
+import { cleanField, cleanText, cleanUsername, isEmail, isUsername } from '../lib/format.js'
 import { hashPassword, newId } from '../lib/auth.js'
 import { requireAuth, requireRole } from '../middleware/auth.js'
 
@@ -19,11 +19,11 @@ tutorsRouter.get('/tutors', requireAuth, asyncHandler(async (_req, res) => {
 }))
 
 tutorsRouter.post('/tutors', requireRole('admin'), asyncHandler(async (req, res) => {
-  const name = cleanText(req.body?.name)
+  const name = cleanField(req.body?.name, 150, 'Nama lengkap')
   const email = cleanText(req.body?.email).toLowerCase()
   const username = cleanUsername(req.body?.username)
   const password = typeof req.body?.password === 'string' ? req.body.password : ''
-  if (!name || !isEmail(email) || !isUsername(username) || password.length < 8) return res.status(400).json({ message: 'Nama, email, username, dan kata sandi minimal 8 karakter wajib diisi.' })
+  if (!isEmail(email) || !isUsername(username) || password.length < 8) return res.status(400).json({ message: 'Nama, email, username, dan kata sandi minimal 8 karakter wajib diisi.' })
 
   const existing = await pool.query(
     `SELECT u.id FROM users u LEFT JOIN user_usernames un ON un.user_id = u.id

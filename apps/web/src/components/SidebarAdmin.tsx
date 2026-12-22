@@ -48,6 +48,12 @@ const paths = {
       <path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8" />
     </>
   ),
+  shield: (
+    <>
+      <path d="M12 3 4.5 6v5.5c0 4.4 3 8 7.5 9.5 4.5-1.5 7.5-5.1 7.5-9.5V6L12 3Z" />
+      <path d="m9 12 2 2 4-4" />
+    </>
+  ),
   logout: (
     <>
       <path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10" />
@@ -89,6 +95,11 @@ const groups: readonly NavGroup[] = [
       { label: 'Pemasukan & pengeluaran', href: '/admin/keuangan', icon: 'arrows' },
       { label: 'Laporan', href: '/admin/laporan', icon: 'chart' },
     ],
+  },
+  {
+    id: 'keamanan',
+    title: 'Keamanan',
+    items: [{ label: 'Log aktivitas', href: '/admin/log-aktivitas', icon: 'shield' }],
   },
   {
     id: 'preferensi',

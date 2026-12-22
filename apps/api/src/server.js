@@ -3,6 +3,10 @@ import cors from 'cors'
 import 'dotenv/config'
 import { auth } from './middleware/auth.js'
 import { rateLimit } from './middleware/rateLimit.js'
+import { securityHeaders } from './middleware/security.js'
+import { requireCsrfToken } from './middleware/csrf.js'
+import { auditMiddleware, authAuditMiddleware } from './middleware/audit.js'
+import { ensureAuditSchema } from './services/auditSchema.js'
 import { ensureDemoSeed } from './services/demoSeed.js'
 import { ensureChatSchema } from './services/chatSchema.js'
 import { ensurePaymentSchema } from './services/paymentSchema.js'
@@ -22,12 +26,17 @@ import { attendanceRouter } from './routes/attendance.js'
 import { notesRouter } from './routes/notes.js'
 import { gradesRouter } from './routes/grades.js'
 import { chatRouter } from './routes/chat.js'
+import { auditRouter } from './routes/audit.js'
 
 const app = express()
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20 })
 app.use(cors({ origin: process.env.CLIENT_ORIGIN ?? 'http://localhost:5173' }))
-app.use(express.json())
+app.use(securityHeaders)
+app.use(express.json({ limit: '256kb' }))
 app.use(auth)
+app.use(requireCsrfToken)
+app.use(auditMiddleware)
+app.use(authAuditMiddleware)
 app.use('/api/auth/login', authLimiter)
 app.use('/api/auth/register', authLimiter)
 app.use('/api/auth/google', authLimiter)
@@ -48,6 +57,7 @@ app.use('/api', attendanceRouter)
 app.use('/api', notesRouter)
 app.use('/api', gradesRouter)
 app.use('/api', chatRouter)
+app.use('/api', auditRouter)
 
 app.use((error, _request, response, _next) => {
   if (error?.code === '23505') return response.status(409).json({ message: 'Data duplikat atau sudah ada.' })
@@ -63,6 +73,7 @@ Promise.resolve()
   .then(() => ensureAuthSchema())
   .then(() => ensureChatSchema())
   .then(() => ensurePaymentSchema())
+  .then(() => ensureAuditSchema())
   .then(() => ensureDemoSeed())
   .catch((error) => console.error('Gagal menyiapkan data awal:', error.message))
   .finally(() => {

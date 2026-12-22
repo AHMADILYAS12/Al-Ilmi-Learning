@@ -1,17 +1,17 @@
 ﻿import { Router } from 'express'
 import { pool } from '../db.js'
 import { asyncHandler } from '../lib/asyncHandler.js'
-import { cleanText } from '../lib/format.js'
+import { cleanField, cleanText } from '../lib/format.js'
 import { newId } from '../lib/auth.js'
 import { requireRole } from '../middleware/auth.js'
 
 export const announcementsRouter = Router()
 
 announcementsRouter.post('/announcements', requireRole('admin'), asyncHandler(async (req, res) => {
-  const title = cleanText(req.body?.title)
-  const message = cleanText(req.body?.message)
+  const title = cleanField(req.body?.title, 180, 'Judul pengumuman')
+  const message = cleanField(req.body?.message, 5000, 'Isi pengumuman')
   const audience = cleanText(req.body?.audience)
-  if (!title || !message || !['all', 'admin', 'tutor', 'siswa'].includes(audience)) {
+  if (!['all', 'admin', 'tutor', 'siswa'].includes(audience)) {
     return res.status(400).json({ message: 'Data pengumuman tidak lengkap.' })
   }
   const { rows } = await pool.query(
