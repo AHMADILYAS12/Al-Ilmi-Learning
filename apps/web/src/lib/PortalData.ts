@@ -6,7 +6,7 @@ export type StudentGrade = { id: string; learnerId: string; lessonId: string; as
 export type Announcement = { id: string; title: string; message: string; date: string; audience: 'all' | 'admin' | 'tutor' | 'siswa' }
 export type PaymentMethod = 'Cash' | 'Transfer rekening' | 'E-wallet'
 export type BillingType = 'Harian' | 'Mingguan' | 'Bulanan'
-export type Invoice = { id: string; learnerId: string; period: string; amount: number; status: 'Lunas' | 'Menunggu' | 'Menunggu verifikasi'; paymentMethod?: PaymentMethod; billingType?: BillingType; dueDate?: string }
+export type Invoice = { id: string; learnerId: string; period: string; amount: number; status: 'Lunas' | 'Menunggu' | 'Menunggu verifikasi'; paymentMethod?: PaymentMethod; billingType?: BillingType; dueDate?: string; paymentProof?: string }
 export type Expense = { id: string; description: string; date: string; amount: number }
 
 export type PortalData = {

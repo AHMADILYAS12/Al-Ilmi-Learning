@@ -17,7 +17,7 @@ async function loadPortalData() {
     pool.query(`SELECT lesson_id AS "lessonId", student_id AS "learnerId", to_char(attendance_date, 'YYYY-MM-DD') AS date, status FROM attendance`),
     pool.query(`SELECT id, student_id AS "learnerId", to_char(note_date, 'YYYY-MM-DD') AS date, body AS text FROM learning_notes ORDER BY note_date DESC, created_at DESC`),
     pool.query(`SELECT id, student_id AS "learnerId", lesson_id AS "lessonId", assessment, score, to_char(assessed_on, 'YYYY-MM-DD') AS date FROM grades ORDER BY assessed_on DESC, created_at DESC`),
-    pool.query(`SELECT i.id, i.student_id AS "learnerId", i.period, i.amount, i.status, COALESCE(pd.method, i.payment_method) AS "paymentMethod", COALESCE(bd.billing_type, 'Bulanan') AS "billingType", to_char(bd.due_date, 'YYYY-MM-DD') AS "dueDate" FROM invoices i LEFT JOIN invoice_payment_details pd ON pd.invoice_id = i.id LEFT JOIN invoice_billing_details bd ON bd.invoice_id = i.id ORDER BY i.created_at DESC`),
+    pool.query(`SELECT i.id, i.student_id AS "learnerId", i.period, i.amount, i.status, COALESCE(pd.method, i.payment_method) AS "paymentMethod", pd.proof_data AS "paymentProof", COALESCE(bd.billing_type, 'Bulanan') AS "billingType", to_char(bd.due_date, 'YYYY-MM-DD') AS "dueDate" FROM invoices i LEFT JOIN invoice_payment_details pd ON pd.invoice_id = i.id LEFT JOIN invoice_billing_details bd ON bd.invoice_id = i.id ORDER BY i.created_at DESC`),
     pool.query(`SELECT id, description, to_char(expense_date, 'YYYY-MM-DD') AS date, amount FROM expenses ORDER BY expense_date DESC, created_at DESC`),
     pool.query(`SELECT id, title, message, to_char(published_at, 'YYYY-MM-DD') AS date, audience FROM announcements ORDER BY published_at DESC`),
   ])
@@ -28,7 +28,7 @@ async function loadPortalData() {
     attendance: attendance.rows,
     notes: notes.rows,
     grades: grades.rows.map((g) => ({ ...g, score: mapMoney(g.score) })),
-    invoices: invoices.rows.map((i) => ({ ...i, amount: mapMoney(i.amount), paymentMethod: i.paymentMethod ?? undefined })),
+    invoices: invoices.rows.map((i) => ({ ...i, amount: mapMoney(i.amount), paymentMethod: i.paymentMethod ?? undefined, paymentProof: i.paymentProof ?? undefined })),
     expenses: expenses.rows.map((e) => ({ ...e, amount: mapMoney(e.amount) })),
     announcements: announcements.rows,
   }

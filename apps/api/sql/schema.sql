@@ -1,4 +1,4 @@
--- Jalankan pada database alilmi_learning melalui pgAdmin 4 Query Tool.
+﻿-- Jalankan pada database alilmi_learning melalui pgAdmin 4 Query Tool.
 
 CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,
@@ -36,8 +36,8 @@ CREATE TABLE IF NOT EXISTS students (
   id TEXT PRIMARY KEY,
   user_id TEXT UNIQUE REFERENCES users(id) ON DELETE SET NULL,
   full_name VARCHAR(150) NOT NULL,
-  email VARCHAR(255) NOT NULL UNIQUE,
-  level VARCHAR(80) NOT NULL DEFAULT 'Belum dipilih',
+  email VARCHAR(255) NOT NULL,
+  level VARCHAR(40) NOT NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS lessons (
   day VARCHAR(20) NOT NULL,
   start_time TIME NOT NULL,
   end_time TIME NOT NULL,
-  level VARCHAR(80) NOT NULL,
+  level VARCHAR(40) NOT NULL,
   subject VARCHAR(120) NOT NULL,
   tutor_id TEXT REFERENCES tutors(id) ON DELETE SET NULL,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -114,6 +114,7 @@ CREATE TABLE IF NOT EXISTS invoice_billing_details (
 CREATE TABLE IF NOT EXISTS invoice_payment_details (
   invoice_id TEXT PRIMARY KEY,
   method VARCHAR(20) NOT NULL,
+  proof_data TEXT,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
@@ -137,6 +138,7 @@ CREATE INDEX IF NOT EXISTS idx_attendance_student_date ON attendance(student_id,
 CREATE INDEX IF NOT EXISTS idx_notes_student_date ON learning_notes(student_id, note_date DESC);
 CREATE INDEX IF NOT EXISTS idx_grades_student_date ON grades(student_id, assessed_on DESC);
 CREATE INDEX IF NOT EXISTS idx_invoices_student ON invoices(student_id);
+
 CREATE TABLE IF NOT EXISTS conversations (
   id TEXT PRIMARY KEY,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -159,18 +161,16 @@ CREATE TABLE IF NOT EXISTS messages (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
-CREATE INDEX IF NOT EXISTS idx_announcements_audience_date ON announcements(audience, published_at DESC);
-CREATE INDEX IF NOT EXISTS idx_messages_conversation_created ON messages(conversation_id, created_at ASC);
+CREATE INDEX IF NOT EXISTS idx_messages_conversation ON messages(conversation_id, created_at ASC);
 CREATE INDEX IF NOT EXISTS idx_conversation_participants_user ON conversation_participants(user_id);
 
--- Jejak aktivitas keamanan: sengaja tidak menyimpan password, token, atau isi formulir.
 CREATE TABLE IF NOT EXISTS audit_logs (
   id TEXT PRIMARY KEY,
   actor_id TEXT REFERENCES users(id) ON DELETE SET NULL,
-  actor_name VARCHAR(150),
+  actor_name VARCHAR(150) NOT NULL,
   actor_email VARCHAR(255),
-  actor_role VARCHAR(20),
-  action VARCHAR(80) NOT NULL,
+  actor_role VARCHAR(20) NOT NULL,
+  action VARCHAR(120) NOT NULL,
   target_type VARCHAR(60),
   target_id TEXT,
   status VARCHAR(20) NOT NULL CHECK (status IN ('Berhasil', 'Gagal')),
@@ -179,5 +179,5 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 );
 
 CREATE INDEX IF NOT EXISTS idx_audit_logs_occurred_at ON audit_logs(occurred_at DESC);
-CREATE INDEX IF NOT EXISTS idx_audit_logs_actor ON audit_logs(actor_id, occurred_at DESC);
-CREATE INDEX IF NOT EXISTS idx_audit_logs_role_status ON audit_logs(actor_role, status, occurred_at DESC);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_actor_role ON audit_logs(actor_role);
+CREATE INDEX IF NOT EXISTS idx_audit_logs_status ON audit_logs(status);

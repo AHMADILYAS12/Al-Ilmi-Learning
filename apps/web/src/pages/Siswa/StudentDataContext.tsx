@@ -15,7 +15,7 @@ type StudentDataValue = {
   message: string
   loading: boolean
   refresh: () => Promise<void>
-  confirmPayment: (invoiceId: string, paymentMethod: PaymentMethod) => Promise<void>
+  confirmPayment: (invoiceId: string, paymentMethod: PaymentMethod, paymentProof?: string) => Promise<void>
 }
 
 const StudentDataContext = createContext<StudentDataValue | null>(null)
@@ -32,9 +32,9 @@ export function StudentDataProvider({ children }: { children: ReactNode }) {
   const grades = (data.grades ?? []).filter((grade) => grade.learnerId === learner?.id)
   const invoices = data.invoices.filter((invoice) => invoice.learnerId === learner?.id)
 
-  async function confirmPayment(invoiceId: string, paymentMethod: PaymentMethod) {
+  async function confirmPayment(invoiceId: string, paymentMethod: PaymentMethod, paymentProof?: string) {
     await submit(
-      () => api.confirmPayment(invoiceId, paymentMethod),
+      () => api.confirmPayment(invoiceId, paymentMethod, paymentProof),
       'Konfirmasi pembayaran dikirim. Admin akan memperbarui statusnya setelah pemeriksaan.',
       'Gagal mengirim konfirmasi pembayaran.',
     )

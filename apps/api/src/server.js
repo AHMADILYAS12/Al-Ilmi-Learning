@@ -11,6 +11,7 @@ import { ensureDemoSeed } from './services/demoSeed.js'
 import { ensureChatSchema } from './services/chatSchema.js'
 import { ensurePaymentSchema } from './services/paymentSchema.js'
 import { ensureAuthSchema } from './services/authSchema.js'
+import { startRecurringInvoiceScheduler } from './services/recurringInvoices.js'
 import { healthRouter } from './routes/health.js'
 import { authRouter } from './routes/auth.js'
 import { accountRouter } from './routes/account.js'
@@ -32,7 +33,7 @@ const app = express()
 const authLimiter = rateLimit({ windowMs: 15 * 60 * 1000, max: 20 })
 app.use(cors({ origin: process.env.CLIENT_ORIGIN ?? 'http://localhost:5173' }))
 app.use(securityHeaders)
-app.use(express.json({ limit: '256kb' }))
+app.use(express.json({ limit: '4mb' }))
 app.use(auth)
 app.use(requireCsrfToken)
 app.use(auditMiddleware)
@@ -75,6 +76,7 @@ Promise.resolve()
   .then(() => ensurePaymentSchema())
   .then(() => ensureAuditSchema())
   .then(() => ensureDemoSeed())
+  .then(() => startRecurringInvoiceScheduler())
   .catch((error) => console.error('Gagal menyiapkan data awal:', error.message))
   .finally(() => {
     app.listen(port, () => console.log(`API Al-Ilmi berjalan di http://localhost:${port}`))

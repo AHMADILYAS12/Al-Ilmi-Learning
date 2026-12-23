@@ -1,4 +1,4 @@
-import { actorFromIdentifier, actorFromUser, recordAudit } from '../services/auditLog.js'
+﻿import { actorFromIdentifier, actorFromUser, recordAudit } from '../services/auditLog.js'
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS'])
 const AUTH_EVENT_PATHS = new Set(['/api/auth/login', '/api/auth/register', '/api/auth/google'])
@@ -18,9 +18,17 @@ const ACTION_LABELS = {
   'POST /api/notes': 'Tulis catatan belajar',
   'POST /api/grades': 'Catat nilai latihan',
   'POST /api/invoices': 'Buat tagihan',
+  'POST /api/invoices/bulk': 'Buat tagihan massal',
+  'GET /api/invoices/recurring': 'Lihat tagihan otomatis',
+  'POST /api/invoices/recurring/run': 'Jalankan tagihan otomatis',
+  'PATCH /api/invoices/recurring/:id': 'Ubah status tagihan otomatis',
+  'PUT /api/invoices/:id': 'Ubah tagihan',
+  'DELETE /api/invoices/:id': 'Hapus tagihan',
   'PATCH /api/invoices/:id/toggle': 'Verifikasi tagihan',
   'POST /api/invoices/:id/confirm-payment': 'Konfirmasi pembayaran',
   'POST /api/expenses': 'Catat pengeluaran',
+  'PUT /api/expenses/:id': 'Ubah pengeluaran',
+  'DELETE /api/expenses/:id': 'Hapus pengeluaran',
   'POST /api/announcements': 'Terbitkan pengumuman',
   'POST /api/chat/conversations': 'Mulai percakapan / kirim pesan',
   'POST /api/chat/conversations/:id/messages': 'Kirim pesan',
@@ -48,7 +56,7 @@ export function describeRequest(req, statusCode) {
     targetType: parts[0] === 'api' && parts[1] ? parts[1].slice(0, 60) : null,
     targetId,
     status: statusCode < 400 ? 'Berhasil' : 'Gagal',
-    detail: `HTTP ${statusCode} • ${req.method} ${req.path}`,
+    detail: `HTTP ${statusCode} · ${req.method} ${req.path}`,
   }
 }
 
@@ -82,7 +90,7 @@ export function createAuthAuditMiddleware(record = recordAudit) {
         action,
         targetType: 'auth',
         status: res.statusCode < 400 ? 'Berhasil' : 'Gagal',
-        detail: res.locals.auditDetail ?? `HTTP ${res.statusCode} • ${action}`,
+        detail: res.locals.auditDetail ?? `HTTP ${res.statusCode} · ${action}`,
       })
     })
     next()

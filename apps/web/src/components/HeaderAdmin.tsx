@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { getSession, logout } from '../lib/Auth'
 
@@ -15,7 +15,6 @@ const navigation: readonly NavItem[] = [
   { label: 'Absensi', href: '/admin/absensi' },
   { label: 'Keuangan', href: '/admin/keuangan' },
   { label: 'Laporan', href: '/admin/laporan' },
-  { label: 'Log aktivitas', href: '/admin/log-aktivitas' },
   { label: 'Pengaturan', href: '/admin/pengaturan' },
 ]
 

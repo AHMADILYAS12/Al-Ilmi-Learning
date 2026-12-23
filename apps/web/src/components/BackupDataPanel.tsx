@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { api } from '../Services'
 import { roleLabels, type Role } from '../lib/Auth'
 import { emptyPortalData, type PortalData } from '../lib/PortalData'
@@ -69,10 +69,21 @@ export default function BackupDataPanel({ role }: { role: Role }) {
 
   return (
     <section className="p-5 sm:p-6">
-      <h2>Cadangkan data</h2>
-      <p className="mt-2 text-sm leading-6 text-slate-600">
-        Unduh salinan data yang dapat diakses oleh peran {roleLabels[role]} dalam format JSON.
-      </p>
+      <div className="flex flex-wrap items-start justify-between gap-4 border-b border-amber-900/10 pb-4">
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-emerald-800">Cadangan</p>
+          <h2 className="mt-2 text-lg font-semibold text-slate-900">Cadangkan data</h2>
+          <p className="mt-1 text-sm leading-6 text-slate-600">Unduh salinan data yang dapat diakses oleh peran {roleLabels[role]} dalam format JSON.</p>
+        </div>
+        <button
+          type="button"
+          onClick={download}
+          disabled={loading || Boolean(error) || !hasData}
+          className="cursor-pointer rounded-lg border border-emerald-900/30 bg-emerald-900 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          Unduh cadangan
+        </button>
+      </div>
 
       {loading && <p role="status" className="mt-5 text-sm text-slate-600">Menyiapkan data cadangan...</p>}
 
@@ -92,26 +103,17 @@ export default function BackupDataPanel({ role }: { role: Role }) {
       )}
 
       {!loading && !error && hasData && (
-        <dl className="mt-5 grid gap-3 sm:grid-cols-2">
+        <dl className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {sections.map((section) => (
-            <div key={section.label} className="rounded border border-amber-900/20 bg-[#fffdf5] p-3">
-              <dt className="text-sm text-slate-600">{section.label}</dt>
-              <dd className="mt-1 font-semibold text-slate-900">{section.value}</dd>
+            <div key={section.label} className="rounded-xl border border-amber-900/15 bg-[#fffdf8] p-2.5 sm:p-4">
+              <dt className="text-[11px] leading-tight text-slate-600 sm:text-sm">{section.label}</dt>
+              <dd className="mt-1 text-lg font-semibold tracking-tight text-slate-900 sm:mt-2 sm:text-2xl">{section.value}</dd>
             </div>
           ))}
         </dl>
       )}
 
-      <button
-        type="button"
-        onClick={download}
-        disabled={loading || Boolean(error) || !hasData}
-        className="mt-5 cursor-pointer rounded-lg border border-emerald-900/30 bg-[#fffdf5] px-4 py-2.5 text-sm font-semibold text-emerald-950 shadow-sm transition hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
-      >
-        Unduh cadangan
-      </button>
-
-      {message && <p role="status" className="mt-3 text-sm text-emerald-900">{message}</p>}
+      {message && <p role="status" className="mt-4 text-sm text-emerald-900">{message}</p>}
     </section>
   )
 }

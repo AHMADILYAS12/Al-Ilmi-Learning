@@ -16,7 +16,6 @@ import FinancePage from "../pages/Admin/FinancePage";
 import ExpensesPage from "../pages/Admin/ExpensesPage";
 import ReportsPage from "../pages/Admin/ReportsPage";
 import SettingsPage from "../pages/Admin/SettingsPage";
-import AuditLogPage from "../pages/Admin/AuditLogPage";
 import { AdminNotificationsPage, StudentNotificationsPage, TutorNotificationsPage } from "../pages/NotificationsPage";
 import RoleChatPage from "../pages/Chat/RoleChatPage";
 import TutorLayout from "../pages/Tutor/TutorLayout";
@@ -66,7 +65,7 @@ const AppRoute = () => {
           </Route>
           <Route path="laporan" element={<Navigate to="/admin/keuangan/laporan" replace />} />
           <Route path="pengaturan" element={<SettingsPage />} />
-          <Route path="log-aktivitas" element={<AuditLogPage />} />
+          <Route path="log-aktivitas" element={<Navigate to="/admin/pengaturan" replace />} />
           <Route path="pesan" element={<RoleChatPage role="admin" />} />
           <Route path="notifikasi" element={<AdminNotificationsPage />} />
           <Route path="*" element={<AdminDashboard />} />
@@ -111,4 +110,3 @@ const AppRoute = () => {
 };
 
 export default AppRoute;
-

@@ -43,7 +43,7 @@ export default function PasswordInput({
           disabled={disabled}
           aria-controls={inputId}
           aria-label={visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
-          className="absolute inset-y-0 right-0 flex h-11 w-11 cursor-pointer items-center justify-center rounded-r-lg text-[#44556a] transition-colors hover:text-[#0a7c58] active:text-[#066146] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a7c58] disabled:cursor-not-allowed disabled:opacity-50"
+          className="sk-password-toggle absolute inset-y-0 right-0 flex h-11 w-11 cursor-pointer items-center justify-center rounded-r-lg text-[#44556a] transition-colors hover:text-[#0a7c58] active:text-[#066146] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0a7c58] disabled:cursor-not-allowed disabled:opacity-50"
         >
           <svg
             width="18"

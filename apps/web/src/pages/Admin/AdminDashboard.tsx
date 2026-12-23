@@ -46,14 +46,28 @@ export default function AdminDashboard() {
   return (
     <AdminPage title="Ringkasan" description="Halo, admin. Ini ringkasan operasional Al-Ilmi.">
       <div className="space-y-6">
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          <Link to="/admin/siswa" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Siswa terdaftar" value={data.learners.length} detail="Akun siswa dan data demo" /></Link>
-          <Link to="/admin/jadwal" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Jadwal kelas" value={data.lessons.length} detail="Sesi yang tercatat" /></Link>
-          <Link to="/admin/keuangan" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Tagihan menunggu" value={pending.length} detail={formatRupiah(pending.reduce((sum, item) => sum + item.amount, 0))} /></Link>
-          <Link to="/admin/keuangan" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Saldo tercatat" value={formatRupiah(income - expenses)} detail="Pemasukan lunas dikurangi pengeluaran" /></Link>
-        </div>
-
         <div className="grid items-start gap-6 lg:grid-cols-2">
+          <section className="p-5 sm:p-6">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div><h2>Grafik keuangan</h2><p className="mt-1 text-sm text-slate-600">Pemasukan lunas dan pengeluaran per bulan.</p></div>
+              <Link to="/admin/keuangan" className="text-sm font-semibold text-emerald-800 underline underline-offset-4">Buka keuangan</Link>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold text-slate-600"><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-emerald-700" />Pemasukan</span><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-amber-500" />Pengeluaran</span></div>
+            <div role="img" aria-label={`Grafik keuangan: ${financeMonths.map((month) => `${month.period}, pemasukan ${formatRupiah(month.income)}, pengeluaran ${formatRupiah(month.expenses)}`).join('; ')}`} className="mt-3">
+              <div aria-hidden="true" className="grid h-48 grid-cols-5 items-end gap-1 border-b border-amber-900/30 bg-[linear-gradient(to_top,rgba(140,110,70,0.12)_1px,transparent_1px)] bg-size-[100%_25%] px-1 sm:gap-3 sm:px-3">
+                {financeMonths.map((month, index) => (
+                  <div key={month.key} className="flex h-full flex-col items-center justify-end gap-2">
+                    <div className="flex h-[82%] w-full items-end justify-center gap-1">
+                      <AnimatedBar value={month.income} maximum={maxFinanceValue} delay={index * 0.08} title={`Pemasukan ${formatRupiah(month.income)}`} className="w-3 rounded-t-sm border border-emerald-900/30 bg-gradient-to-t from-emerald-800 to-emerald-500 shadow-sm sm:w-7" />
+                      <AnimatedBar value={month.expenses} maximum={maxFinanceValue} delay={index * 0.08 + 0.04} title={`Pengeluaran ${formatRupiah(month.expenses)}`} className="w-3 rounded-t-sm border border-amber-900/30 bg-gradient-to-t from-amber-600 to-amber-300 shadow-sm sm:w-7" />
+                    </div>
+                    <span className="pb-2 text-[11px] font-semibold text-slate-600">{month.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
           <section className="p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div><h2>Daftar siswa per jenjang</h2><p className="mt-1 text-sm text-slate-600">Proporsi dari seluruh siswa terdaftar.</p></div>
@@ -77,32 +91,18 @@ export default function AdminDashboard() {
               </ul>
             </div>
           </section>
+        </div>
 
-          <section className="p-5 sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div><h2>Grafik keuangan</h2><p className="mt-1 text-sm text-slate-600">Pemasukan lunas dan pengeluaran per bulan.</p></div>
-              <Link to="/admin/keuangan" className="text-sm font-semibold text-emerald-800 underline underline-offset-4">Buka keuangan</Link>
-            </div>
-            <div className="mt-4 flex flex-wrap gap-4 text-xs font-semibold text-slate-600"><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-emerald-700" />Pemasukan</span><span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-amber-500" />Pengeluaran</span></div>
-            <div role="img" aria-label={`Grafik keuangan: ${financeMonths.map((month) => `${month.period}, pemasukan ${formatRupiah(month.income)}, pengeluaran ${formatRupiah(month.expenses)}`).join('; ')}`} className="mt-3">
-              <div aria-hidden="true" className="grid h-48 grid-cols-5 items-end gap-1 border-b border-amber-900/30 bg-[linear-gradient(to_top,rgba(140,110,70,0.12)_1px,transparent_1px)] bg-size-[100%_25%] px-1 sm:gap-3 sm:px-3">
-                {financeMonths.map((month, index) => (
-                  <div key={month.key} className="flex h-full flex-col items-center justify-end gap-2">
-                    <div className="flex h-[82%] w-full items-end justify-center gap-1">
-                      <AnimatedBar value={month.income} maximum={maxFinanceValue} delay={index * 0.08} title={`Pemasukan ${formatRupiah(month.income)}`} className="w-3 rounded-t-sm border border-emerald-900/30 bg-gradient-to-t from-emerald-800 to-emerald-500 shadow-sm sm:w-7" />
-                      <AnimatedBar value={month.expenses} maximum={maxFinanceValue} delay={index * 0.08 + 0.04} title={`Pengeluaran ${formatRupiah(month.expenses)}`} className="w-3 rounded-t-sm border border-amber-900/30 bg-gradient-to-t from-amber-600 to-amber-300 shadow-sm sm:w-7" />
-                    </div>
-                    <span className="pb-2 text-[11px] font-semibold text-slate-600">{month.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <Link to="/admin/siswa" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Siswa terdaftar" value={data.learners.length} detail="Akun siswa dan data demo" /></Link>
+          <Link to="/admin/jadwal" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Jadwal kelas" value={data.lessons.length} detail="Sesi yang tercatat" /></Link>
+          <Link to="/admin/keuangan" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Tagihan menunggu" value={pending.length} detail={formatRupiah(pending.reduce((sum, item) => sum + item.amount, 0))} /></Link>
+          <Link to="/admin/keuangan" className="block rounded-sm transition-transform hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-800"><AdminStat label="Saldo tercatat" value={formatRupiah(income - expenses)} detail="Pemasukan lunas dikurangi pengeluaran" /></Link>
         </div>
 
         <StudentAttendanceChart attendance={data.attendance} />
 
-        <div className="grid items-start gap-6 xl:grid-cols-2">
+        <div className="grid items-start gap-6 lg:grid-cols-2">
           <section className="p-5 sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3"><h2>Tagihan untuk ditinjau</h2><Link to="/admin/keuangan" className="text-sm font-semibold text-emerald-800 underline underline-offset-4">Buka keuangan</Link></div>
             <div className="mt-4 divide-y divide-slate-200">

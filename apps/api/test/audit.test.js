@@ -1,4 +1,4 @@
-import assert from 'node:assert/strict'
+﻿import assert from 'node:assert/strict'
 import test from 'node:test'
 import express from 'express'
 import { actorFromIdentifier, actorFromUser, recordAudit, sanitizeDetail } from '../src/services/auditLog.js'
@@ -38,7 +38,7 @@ test('describeRequest mencatat aksi, identitas, status, dan waktu tanpa isi form
   assert.equal(entry.status, 'Berhasil')
   assert.equal(entry.actor.role, 'admin')
   assert.equal(entry.actor.email, 'admin@alilmi.test')
-  assert.equal(entry.detail, 'HTTP 201 • POST /api/notes')
+  assert.equal(entry.detail, 'HTTP 201 · POST /api/notes')
   assert.equal(describeRequest(req, 403).status, 'Gagal')
   assert.equal(
     describeRequest({ method: 'POST', path: '/api/auth/change-password', user: req.user }, 400).action,
@@ -169,7 +169,7 @@ test('audit memakai snapshot path sebelum router mengubah req.path saat handler 
     assert.equal(response.status, 201)
     assert.equal(entries.length, 1)
     assert.equal(entries[0].action, 'Tulis catatan belajar')
-    assert.equal(entries[0].detail, 'HTTP 201 • POST /api/notes')
+    assert.equal(entries[0].detail, 'HTTP 201 · POST /api/notes')
   } finally {
     await new Promise((resolve) => server.close(resolve))
   }

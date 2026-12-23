@@ -1,4 +1,4 @@
-import FloatingNavbar, { type NavigationItem } from './FloatingNavbar'
+﻿import FloatingNavbar, { type NavigationItem } from './FloatingNavbar'
 import { getSession, homePaths, roleLabels, type Role } from '../lib/Auth'
 
 const mobileIndices: Record<Role, readonly number[]> = {
@@ -15,7 +15,6 @@ const allRoleLinks: Record<Role, readonly NavigationItem[]> = {
     { label: 'Jadwal', mobileLabel: 'Jadwal', to: '/admin/jadwal', icon: 'calendar' },
     { label: 'Keuangan & laporan', mobileLabel: 'Keuangan', to: '/admin/keuangan', icon: 'wallet' },
     { label: 'Pesan', to: '/admin/pesan', icon: 'chat' },
-    { label: 'Log aktivitas', to: '/admin/log-aktivitas', icon: 'settings' },
     { label: 'Pengaturan', to: '/admin/pengaturan', icon: 'settings' },
   ],
   tutor: [

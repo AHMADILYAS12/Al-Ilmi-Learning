@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+﻿import type { ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 import { logout } from '../lib/Auth'
 
@@ -95,11 +95,6 @@ const groups: readonly NavGroup[] = [
       { label: 'Pemasukan & pengeluaran', href: '/admin/keuangan', icon: 'arrows' },
       { label: 'Laporan', href: '/admin/laporan', icon: 'chart' },
     ],
-  },
-  {
-    id: 'keamanan',
-    title: 'Keamanan',
-    items: [{ label: 'Log aktivitas', href: '/admin/log-aktivitas', icon: 'shield' }],
   },
   {
     id: 'preferensi',
