@@ -32,4 +32,24 @@ export async function ensurePaymentSchema() {
     );
   `)
   await pool.query(`CREATE INDEX IF NOT EXISTS idx_invoice_recurring_active ON invoice_recurring_templates(active, next_due_date)`)
+
+  // Migrasi aman untuk DB lama: samakan constraint metode pembayaran/nominal dengan skema aplikasi.
+  // Best-effort: pada DB lokal yang owner tabelnya berbeda, route sudah punya fallback kompatibilitas.
+  try {
+    await pool.query(`UPDATE invoices SET payment_method = 'Transfer rekening' WHERE payment_method = 'Transfer'`)
+    await pool.query(`ALTER TABLE invoices DROP CONSTRAINT IF EXISTS invoices_payment_method_check`)
+    await pool.query(`
+      ALTER TABLE invoices
+      ADD CONSTRAINT invoices_payment_method_check
+      CHECK (payment_method IN ('Cash', 'Transfer rekening', 'E-wallet'))
+    `)
+    await pool.query(`ALTER TABLE invoices DROP CONSTRAINT IF EXISTS invoices_amount_check`)
+    await pool.query(`
+      ALTER TABLE invoices
+      ADD CONSTRAINT invoices_amount_check
+      CHECK (amount >= 0)
+    `)
+  } catch (error) {
+    console.warn('Lewati migrasi constraint invoices (butuh owner DB):', error.message)
+  }
 }

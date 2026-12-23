@@ -3,6 +3,7 @@ import { Router } from 'express'
 import { pool } from '../db.js'
 import { asyncHandler } from '../lib/asyncHandler.js'
 import { cleanField, cleanText, cleanUsername, isEmail, isUsername } from '../lib/format.js'
+import { uniqueUsername } from '../services/usernameService.js'
 import { deriveCsrfToken, hashPassword, newId, publicUser, verifyPassword } from '../lib/auth.js'
 import { requireAuth } from '../middleware/auth.js'
 import { createSession } from '../services/sessionService.js'
@@ -36,20 +37,6 @@ async function verifyGoogleCredential(credential) {
     throw error
   }
   return { email, name: cleanText(payload.name) || email.split('@')[0] }
-}
-
-async function uniqueUsername(client, source) {
-  const cleaned = cleanUsername(source).replace(/[^a-z0-9_.-]/g, '') || 'siswa'
-  const base = cleaned.length < 3 ? `siswa${cleaned}` : cleaned
-  for (let n = 1; n < 1000; n += 1) {
-    const suffix = n === 1 ? '' : `_${n}`
-    const candidate = `${base.slice(0, 30 - suffix.length)}${suffix}`
-    const { rowCount } = await client.query('SELECT 1 FROM user_usernames WHERE lower(username) = $1', [candidate])
-    if (!rowCount) return candidate
-  }
-  const error = new Error('Username tidak tersedia.')
-  error.status = 409
-  throw error
 }
 
 authRouter.post('/auth/register', asyncHandler(async (req, res) => {

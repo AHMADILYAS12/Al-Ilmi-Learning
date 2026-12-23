@@ -1415,36 +1415,78 @@ html {
   margin: 0;
   padding: 1rem 0.75rem;
   border-radius: 1rem;
+  transition:
+    width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    height 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    padding 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 360ms ease;
 }
 
 .sk-nav-floating.is-role-sidebar.is-compact {
   inset: 1rem auto auto 1rem;
   width: 4rem;
+  height: 4rem;
   min-width: 4rem;
   min-height: 4rem;
   aspect-ratio: 1;
-  align-items: flex-start;
-  justify-content: flex-start;
+  align-items: stretch;
+  justify-content: stretch;
   gap: 0 !important;
-  padding: 0.5rem !important;
+  padding: 0 !important;
   border-radius: 1rem;
 }
 
 .sk-nav-floating.is-role-sidebar.is-compact .sk-nav-brand {
-  width: 2.7rem;
-  min-width: 2.7rem;
-  height: 2.7rem;
-  min-height: 0;
-  flex: 0 0 2.7rem;
-  justify-content: flex-start;
-  align-items: flex-start;
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 4rem;
+  flex: 1 1 auto;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
   margin: 0;
-  padding: 0;
+  padding: 0.5rem;
+  transition: gap 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sk-nav-floating.is-role-sidebar .sk-nav-brand {
+  transition: gap 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sk-nav-floating.is-role-sidebar .sk-nav-brand-label,
+.sk-nav-floating.is-role-sidebar .sk-nav-desktop-links,
+.sk-nav-floating.is-role-sidebar .sk-nav-desktop-actions {
+  transition:
+    max-width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 240ms ease 110ms,
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 60ms,
+    visibility 0s;
+}
+
+.sk-nav-floating.is-role-sidebar.is-compact .sk-nav-brand-label {
+  max-width: 0;
+  margin: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    max-width 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 150ms ease,
+    visibility 0s 150ms;
 }
 
 .sk-nav-floating.is-role-sidebar.is-compact .sk-nav-desktop-links,
 .sk-nav-floating.is-role-sidebar.is-compact .sk-nav-desktop-actions {
-  display: none;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.98);
+  visibility: hidden;
+  transition:
+    opacity 160ms ease,
+    transform 220ms ease,
+    visibility 0s 220ms;
 }
 
 .sk-nav-floating.is-role-sidebar.is-compact .sk-lencana-logo {
@@ -1669,7 +1711,7 @@ html {
   body:has(.sk-nav-floating.is-role-sidebar) .sk-role-content {
     margin-left: 18rem;
     margin-right: 1.5rem;
-    transition: margin-left 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    transition: margin-left 360ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body:has(.sk-nav-floating.is-role-sidebar.is-compact) .sk-role-content {
@@ -1792,6 +1834,12 @@ html {
   .sk-nav-floating.is-compact .sk-nav-desktop-actions,
   .sk-nav-pill-link {
     transition: none;
+  }
+
+  .sk-nav-floating.is-role-sidebar,
+  .sk-nav-floating.is-role-sidebar *,
+  body:has(.sk-nav-floating.is-role-sidebar) .sk-role-content {
+    transition: none !important;
   }
 }
 ﻿/* ---------- Form modal: papan tulis ---------- */

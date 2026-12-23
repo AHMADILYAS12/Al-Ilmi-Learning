@@ -54,3 +54,19 @@ tutorsRouter.post('/tutors', requireRole('admin'), asyncHandler(async (req, res)
     client.release()
   }
 }))
+
+tutorsRouter.delete('/tutors/:id', requireRole('admin'), asyncHandler(async (req, res) => {
+  const { rows } = await pool.query(
+    `SELECT t.id, t.user_id AS "userId", u.full_name AS name
+     FROM tutors t
+     JOIN users u ON u.id = t.user_id
+     WHERE t.id = $1`,
+    [req.params.id],
+  )
+  const tutor = rows[0]
+  if (!tutor) return res.status(404).json({ message: 'Tutor tidak ditemukan.' })
+
+  // Hapus akun user tutor; FK tutors.user_id ON DELETE CASCADE membersihkan baris tutor.
+  await pool.query("DELETE FROM users WHERE id = $1 AND role = 'tutor'", [tutor.userId])
+  res.status(204).end()
+}))

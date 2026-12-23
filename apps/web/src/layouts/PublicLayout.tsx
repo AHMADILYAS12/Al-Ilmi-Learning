@@ -4,9 +4,9 @@ import RouteTransition from "../components/RouteTransition"
 
 const PublicLayout = () => {
   return (
-    <div>
+    <div className="flex min-h-screen flex-col">
       <NavbarPublic/>
-      <main className="sk-role-content min-w-0">
+      <main className="sk-role-content flex min-w-0 flex-1 flex-col">
         <RouteTransition><Outlet/></RouteTransition>
       </main>
     </div>

@@ -11,6 +11,7 @@ const ACTION_LABELS = {
   'PATCH /api/students/:id': 'Ubah jenjang siswa',
   'DELETE /api/students/:id': 'Hapus siswa',
   'POST /api/tutors': 'Buat akun tutor',
+  'DELETE /api/tutors/:id': 'Hapus akun tutor',
   'POST /api/lessons': 'Tambah jadwal kelas',
   'PUT /api/lessons/:id': 'Ubah jadwal kelas',
   'DELETE /api/lessons/:id': 'Hapus jadwal kelas',

@@ -69,7 +69,7 @@ export default function Register() {
           autoComplete="username"
           minLength={3}
           maxLength={30}
-          pattern="[A-Za-z0-9][A-Za-z0-9_.-]{2,29}"
+          pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,29}"
           name="username"
           placeholder="3 sampai 30 karakter"
         />

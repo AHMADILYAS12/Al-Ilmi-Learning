@@ -23,7 +23,7 @@ export default function AdminPage({ children }: { title: string; description: st
 
   useEffect(() => {
     if (!message) return
-    const id = window.setTimeout(() => setMessage(''), 1800)
+    const id = window.setTimeout(() => setMessage(''), message.includes('kata sandi awal') ? 10000 : 1800)
     return () => window.clearTimeout(id)
   }, [message, setMessage])
 

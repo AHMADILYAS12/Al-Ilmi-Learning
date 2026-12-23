@@ -83,7 +83,7 @@ export default function StudentListPage() {
                           <th className="px-5 py-4 font-semibold text-slate-900">{learner.name}</th>
                           <td className="px-5 py-4 text-slate-700">{learner.email}</td>
                           <td className="px-5 py-4"><select aria-label={`Jenjang ${learner.name}`} value={learner.level} onChange={(event) => { void updateLearnerLevel(learner.id, event.currentTarget.value) }} className="rounded-lg border border-amber-900/30 bg-[#fffefb] px-2.5 py-2 text-sm">{levels.map((option) => <option key={option}>{option}</option>)}</select></td>
-                          <td className="px-5 py-4"><button type="button" onClick={() => { void deleteLearner(learner.id) }} className="rounded-lg border border-rose-300 bg-white px-3 py-2 text-xs font-semibold text-rose-800 transition hover:bg-rose-50">Hapus</button></td>
+                          <td className="px-5 py-4"><button type="button" onClick={() => { void deleteLearner(learner.id, learner.name) }} className="rounded-lg border border-rose-300 bg-white px-3 py-2 text-xs font-semibold text-rose-800 transition hover:bg-rose-50">Hapus</button></td>
                         </tr>
                       ))}
                     </Fragment>
@@ -109,7 +109,7 @@ export default function StudentListPage() {
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-emerald-800">Siswa</p>
                   <h2 className="mt-1 text-lg font-semibold text-slate-900">Tambah siswa</h2>
-                  <p className="mt-0.5 text-sm text-slate-600">Masukkan data siswa baru.</p>
+                  <p className="mt-0.5 text-sm text-slate-600">Masukkan data siswa baru. Akun login dibuat otomatis dengan kata sandi awal <strong>siswa123</strong>.</p>
                 </div>
                 <button type="button" onClick={() => setIsFormOpen(false)} aria-label="Tutup" className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg border border-amber-900/15 bg-white text-slate-600 transition hover:bg-amber-50 hover:text-slate-900"><CloseIcon /></button>
               </div>

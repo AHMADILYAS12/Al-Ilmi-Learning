@@ -19,9 +19,11 @@ type AdminDataValue = {
   refresh: () => Promise<void>
   addLearner: (learner: NewLearner) => Promise<boolean>
   updateLearnerLevel: (id: string, level: string) => Promise<void>
-  removeLearner: (id: string) => Promise<void>
-  deleteLearner: (id: string) => Promise<void>
+  removeLearner: (id: string, name?: string) => Promise<void>
+  deleteLearner: (id: string, name?: string) => Promise<void>
   addTutor: (tutor: NewTutor) => Promise<boolean>
+  removeTutor: (id: string, name?: string) => Promise<void>
+  deleteTutor: (id: string, name?: string) => Promise<void>
   addLesson: (lesson: NewLesson) => Promise<boolean>
   updateLesson: (id: string, lesson: NewLesson) => Promise<boolean>
   removeLesson: (id: string) => Promise<void>
@@ -61,12 +63,12 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => { void refresh() }, [])
 
-  async function run(action: () => Promise<void>, success: string) {
+  async function run(action: () => Promise<void>, success: string | (() => string)) {
     setMessage('')
     try {
       await action()
       await refresh()
-      setMessage(success)
+      setMessage(typeof success === 'function' ? success() : success)
       return true
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Terjadi kesalahan.')
@@ -79,16 +81,23 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
       setMessage('Nama, email, dan jenjang siswa wajib diisi.')
       return false
     }
-    return run(() => api.addStudent({ ...learner, name: learner.name.trim(), email: learner.email.trim() }).then(() => undefined), 'Siswa berhasil ditambahkan.')
+    let credential = ''
+    return run(async () => {
+      const created = await api.addStudent({ ...learner, name: learner.name.trim(), email: learner.email.trim() })
+      credential = created.accountCreated && created.initialPassword
+        ? ` Akun login otomatis: ${created.username ?? learner.email.trim()} / ${created.initialPassword} (kata sandi awal, bisa diganti setelah login).`
+        : ' Akun login yang sudah ada tetap digunakan.'
+    }, () => `Siswa "${learner.name.trim()}" berhasil ditambahkan.${credential}`)
   }
 
   async function updateLearnerLevel(id: string, level: string) {
     await run(() => api.updateStudentLevel(id, level).then(() => undefined), 'Jenjang siswa berhasil diperbarui.')
   }
 
-  async function removeLearner(id: string) {
-    if (!window.confirm('Hapus siswa ini?')) return
-    await run(() => api.deleteStudent(id).then(() => undefined), 'Siswa berhasil dihapus.')
+  async function removeLearner(id: string, name?: string) {
+    const label = name?.trim() ? `Hapus akun siswa "${name.trim()}"?` : 'Hapus siswa ini?'
+    if (!window.confirm(label)) return
+    await run(() => api.deleteStudent(id).then(() => undefined), name?.trim() ? `Siswa "${name.trim()}" berhasil dihapus.` : 'Siswa berhasil dihapus.')
   }
 
   async function addTutor(tutor: NewTutor) {
@@ -97,6 +106,12 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
       return false
     }
     return run(() => api.addTutor({ name: tutor.name.trim(), email: tutor.email.trim(), username: tutor.username.trim(), password: tutor.password }).then(() => undefined), 'Akun tutor berhasil dibuat.')
+  }
+
+  async function removeTutor(id: string, name?: string) {
+    const label = name?.trim() ? `Hapus akun tutor "${name.trim()}"?` : 'Hapus tutor ini?'
+    if (!window.confirm(label)) return
+    await run(() => api.deleteTutor(id).then(() => undefined), name?.trim() ? `Tutor "${name.trim()}" berhasil dihapus.` : 'Tutor berhasil dihapus.')
   }
 
   async function addLesson(lesson: NewLesson) {
@@ -204,7 +219,7 @@ export function AdminDataProvider({ children }: { children: ReactNode }) {
     <AdminDataContext.Provider value={{
       data, tutors, message, loading, setMessage, refresh,
       addLearner, updateLearnerLevel, removeLearner, deleteLearner: removeLearner,
-      addTutor, addLesson, updateLesson, removeLesson, deleteLesson: removeLesson,
+      addTutor, removeTutor, deleteTutor: removeTutor, addLesson, updateLesson, removeLesson, deleteLesson: removeLesson,
       toggleInvoice, addInvoice, addInvoicesBulk, updateInvoice, removeInvoice,
       addExpense, updateExpense, removeExpense, addAnnouncement, resetDemoData,
     }}>

@@ -13,7 +13,7 @@ function CloseIcon() {
 }
 
 export default function TutorListPage() {
-  const { data, tutors, addTutor } = useAdminData()
+  const { data, tutors, addTutor, deleteTutor } = useAdminData()
   const [isFormOpen, setIsFormOpen] = useState(false)
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -56,9 +56,14 @@ export default function TutorListPage() {
                       <span className="inline-flex rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-900">{lessonCount} jadwal</span>
                     </div>
                   </div>
-                  <Link to={`/admin/jadwal?tutor=${encodeURIComponent(tutor.name)}`} className="shrink-0 rounded-lg border border-emerald-900/30 bg-[#fffdf5] px-3 py-2 text-sm font-semibold text-emerald-950 shadow-sm transition hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
-                    Atur jadwal
-                  </Link>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <Link to={`/admin/jadwal?tutor=${encodeURIComponent(tutor.name)}`} className="rounded-lg border border-emerald-900/30 bg-[#fffdf5] px-3 py-2 text-sm font-semibold text-emerald-950 shadow-sm transition hover:bg-emerald-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
+                      Atur jadwal
+                    </Link>
+                    <button type="button" onClick={() => { void deleteTutor(tutor.id, tutor.name) }} className="rounded-lg border border-rose-300 bg-white px-3 py-2 text-sm font-semibold text-rose-800 transition hover:bg-rose-50">
+                      Hapus
+                    </button>
+                  </div>
                 </article>
               )
             })}
@@ -85,7 +90,7 @@ export default function TutorListPage() {
               </div>
               <div className="mt-4 grid gap-4 sm:grid-cols-2">
                 <label className="block text-sm font-medium text-slate-800">Nama lengkap<input name="name" required autoComplete="name" className={ADMIN_FIELD} placeholder="Nama tutor" /></label>
-                <label className="block text-sm font-medium text-slate-800">Username<input name="username" required autoComplete="username" minLength={3} maxLength={30} pattern="[A-Za-z0-9][A-Za-z0-9_.-]{2,29}" className={ADMIN_FIELD} placeholder="tutor.ilyas" /></label>
+                <label className="block text-sm font-medium text-slate-800">Username<input name="username" required autoComplete="username" minLength={3} maxLength={30} pattern="[A-Za-z0-9][A-Za-z0-9._-]{2,29}" className={ADMIN_FIELD} placeholder="tutor.ilyas" /></label>
                 <label className="block text-sm font-medium text-slate-800 sm:col-span-2">Email<input name="email" type="email" required autoComplete="email" className={ADMIN_FIELD} placeholder="nama@email.com" /></label>
                 <div className="sm:col-span-2">
                   <PasswordInput label="Kata sandi awal" labelClassName="block text-sm font-medium text-slate-800" inputClassName={ADMIN_FIELD} name="password" required minLength={8} autoComplete="new-password" />

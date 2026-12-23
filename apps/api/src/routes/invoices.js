@@ -300,7 +300,9 @@ invoicesRouter.post('/invoices/:id/confirm-payment', requireRole('siswa'), async
   if (!PAYMENT_METHODS.includes(paymentMethod)) {
     return res.status(400).json({ message: 'Metode pembayaran tidak valid.' })
   }
-  const storedMethod = paymentMethod
+  // Kompatibilitas DB lama: constraint invoices.payment_method bisa masih versi lama.
+  // Metode asli disimpan di invoice_payment_details.method (tanpa CHECK ketat) dan dibaca via COALESCE.
+  const legacyStoredMethod = paymentMethod === 'Cash' ? 'Cash' : 'Transfer'
   const proof = cleanPaymentProof(req.body?.paymentProof, paymentMethod !== 'Cash')
 
   const client = await pool.connect()
@@ -312,7 +314,7 @@ invoicesRouter.post('/invoices/:id/confirm-payment', requireRole('siswa'), async
       FROM students s
       WHERE i.id = $1 AND i.student_id = s.id AND lower(s.email) = $2
       RETURNING i.id, i.student_id AS "learnerId", i.period, i.amount, i.status, i.payment_method AS "paymentMethod"
-    `, [req.params.id, req.user.email.toLowerCase(), storedMethod])
+    `, [req.params.id, req.user.email.toLowerCase(), legacyStoredMethod])
     if (!rows[0]) {
       await client.query('ROLLBACK')
       return res.status(404).json({ message: 'Tagihan tidak ditemukan.' })
@@ -321,7 +323,7 @@ invoicesRouter.post('/invoices/:id/confirm-payment', requireRole('siswa'), async
       `SELECT billing_type AS "billingType", to_char(due_date, 'YYYY-MM-DD') AS "dueDate" FROM invoice_billing_details WHERE invoice_id = $1`,
       [req.params.id],
     )
-    const row = { ...rows[0], ...billing.rows[0], paymentProof: proof }
+    const row = { ...rows[0], ...billing.rows[0], paymentMethod, paymentProof: proof }
     if (paymentMethod === 'Cash') {
       await client.query('DELETE FROM invoice_payment_details WHERE invoice_id = $1', [req.params.id])
     } else {

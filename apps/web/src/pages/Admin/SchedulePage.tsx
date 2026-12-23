@@ -26,11 +26,17 @@ export default function SchedulePage() {
   const tutorParam = searchParams.get('tutor') ?? ''
   const selectedTutor = tutors.some((tutor) => tutor.name === tutorParam) ? tutorParam : ''
   const [filter, setFilter] = useState('Semua jenjang')
+  const [dayFilter, setDayFilter] = useState('Semua hari')
   const [editingId, setEditingId] = useState<string | null>(null)
   const [isFormOpen, setIsFormOpen] = useState(false)
-  const lessons = data.lessons.filter((lesson) =>
-    (filter === 'Semua jenjang' || lesson.level === filter) && (!selectedTutor || lesson.tutor === selectedTutor),
-  )
+  const dayOrder = new Map(weekdays.map((day, index) => [day, index]))
+  const lessons = data.lessons
+    .filter((lesson) =>
+      (filter === 'Semua jenjang' || lesson.level === filter)
+      && (dayFilter === 'Semua hari' || lesson.day === dayFilter)
+      && (!selectedTutor || lesson.tutor === selectedTutor),
+    )
+    .sort((a, b) => (dayOrder.get(a.day) ?? 99) - (dayOrder.get(b.day) ?? 99) || a.time.localeCompare(b.time) || a.level.localeCompare(b.level, 'id'))
   const editingLesson = data.lessons.find((lesson) => lesson.id === editingId) ?? null
   const editingTutorId = tutors.find((tutor) => tutor.name === editingLesson?.tutor)?.id ?? ''
   const [startDefault, endDefault] = splitTimeRange(editingLesson?.time)
@@ -82,6 +88,13 @@ export default function SchedulePage() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <label className="text-sm font-medium text-slate-700">
+                <span className="sr-only">Filter hari</span>
+                <select value={dayFilter} onChange={(event) => setDayFilter(event.currentTarget.value)} className="rounded-lg border border-amber-900/30 bg-[#fffdf8] px-3 py-2.5 text-sm text-slate-800">
+                  <option>Semua hari</option>
+                  {weekdays.map((day) => <option key={day}>{day}</option>)}
+                </select>
+              </label>
+              <label className="text-sm font-medium text-slate-700">
                 <span className="sr-only">Filter jenjang</span>
                 <select value={filter} onChange={(event) => setFilter(event.currentTarget.value)} className="rounded-lg border border-amber-900/30 bg-[#fffdf8] px-3 py-2.5 text-sm text-slate-800">
                   <option>Semua jenjang</option>
@@ -114,7 +127,7 @@ export default function SchedulePage() {
             {lessons.length === 0 && (
               <div className="py-10 text-center">
                 <p className="text-sm font-medium text-slate-700">Belum ada jadwal{selectedTutor ? ` untuk ${selectedTutor}` : ' pada filter ini'}.</p>
-                <p className="mt-1 text-sm text-slate-500">Klik “Tambah jadwal” untuk membuat jadwal baru.</p>
+                <p className="mt-1 text-sm text-slate-500">{dayFilter !== 'Semua hari' || filter !== 'Semua jenjang' ? 'Coba ubah filter hari atau jenjang.' : 'Klik “Tambah jadwal” untuk membuat jadwal baru.'}</p>
               </div>
             )}
           </div>
@@ -146,12 +159,11 @@ export default function SchedulePage() {
 
                 <div className="block text-sm font-medium text-slate-800 sm:col-span-2">
                   <p>Waktu belajar</p>
-                  <div className="mt-1.5 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2">
+                  <div className="mt-1.5 grid grid-cols-2 items-end gap-2">
                     <label className="block">
                       <span className="mb-1 block text-xs font-medium text-slate-500">Jam mulai</span>
                       <input name="startTime" type="time" required defaultValue={startDefault} className={ADMIN_FIELD + ' mt-0'} />
                     </label>
-                    <span className="pb-2.5 text-sm font-medium text-slate-500">sampai</span>
                     <label className="block">
                       <span className="mb-1 block text-xs font-medium text-slate-500">Jam selesai</span>
                       <input name="endTime" type="time" required defaultValue={endDefault} className={ADMIN_FIELD + ' mt-0'} />

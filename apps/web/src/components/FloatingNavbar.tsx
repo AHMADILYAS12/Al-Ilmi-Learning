@@ -125,13 +125,12 @@ export default function FloatingNavbar({ brandTo, brandLabel, links, mobileLinks
       <motion.header
         className={`sk-nav-floating hidden lg:flex ${isRoleSidebar ? 'is-role-sidebar' : ''} ${isCompact ? 'is-compact' : ''}`}
         aria-label={brandLabel}
-        animate={{
-          width: isCompact ? 64 : isRoleSidebar ? 248 : desktopWidth,
-          borderRadius: isCompact ? 32 : isRoleSidebar ? 18 : 999,
-          paddingLeft: isCompact ? (isRoleSidebar ? 8 : 9.4) : 12,
-          paddingRight: isCompact ? (isRoleSidebar ? 8 : 9.4) : 8.8,
+        animate={isRoleSidebar ? undefined : {
+          width: isCompact ? 64 : desktopWidth,
+          borderRadius: isCompact ? 32 : 999,
+          paddingLeft: isCompact ? 9.4 : 12,
+          paddingRight: isCompact ? 8.8 : 8,
           gap: isCompact ? 0 : 10,
-          ...(isRoleSidebar ? { height: isCompact ? 64 : 'auto', maxHeight: isCompact ? 64 : 'calc(100dvh - 2rem)' } : {}),
         }}
         transition={reduceMotion ? { duration: 0 } : isRoleSidebar ? { type: 'spring', stiffness: 300, damping: 30, mass: 0.7 } : { type: 'spring', stiffness: 235, damping: 30, mass: 0.85 }}
       >
