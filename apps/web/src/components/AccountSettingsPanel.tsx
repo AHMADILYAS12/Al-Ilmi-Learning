@@ -1,4 +1,4 @@
-﻿import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
+﻿import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react'
 import { authApi } from '../Services'
 import { getSession, logout, roleLabels, type Role } from '../lib/Auth'
 import PasswordInput from './PasswordInput'
@@ -43,6 +43,18 @@ export default function AccountSettingsPanel({ role }: { role: Role }) {
     setPasswordError('')
     setIsPasswordFormOpen(false)
   }
+
+  useEffect(() => {
+    if (!isPasswordFormOpen) return
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape' && !isChangingPassword) {
+        event.preventDefault()
+        closePasswordForm()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [isPasswordFormOpen, isChangingPassword])
 
   async function handlePasswordChange(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -173,7 +185,7 @@ export default function AccountSettingsPanel({ role }: { role: Role }) {
               </button>
             </div>
             <div className="mt-4 space-y-3">
-              <PasswordInput label="Kata sandi saat ini" labelClassName="block text-sm font-semibold text-[#1f2f44]" inputClassName={fieldClass} name="currentPassword" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required autoComplete="current-password" />
+              <PasswordInput label="Kata sandi saat ini" labelClassName="block text-sm font-semibold text-[#1f2f44]" inputClassName={fieldClass} name="currentPassword" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} required autoComplete="current-password" autoFocus />
               <div>
                 <PasswordInput label="Kata sandi baru" labelClassName="block text-sm font-semibold text-[#1f2f44]" inputClassName={fieldClass} name="nextPassword" value={nextPassword} onChange={(event) => setNextPassword(event.target.value)} required minLength={8} autoComplete="new-password" />
                 <p className="mt-1 text-xs text-[#44556a]">Minimal 8 karakter.</p>
