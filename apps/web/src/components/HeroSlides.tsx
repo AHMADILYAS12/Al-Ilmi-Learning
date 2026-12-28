@@ -38,7 +38,10 @@ export default function HeroSlides({ overlay = true }: HeroSlidesProps) {
               <img
                 src={src}
                 alt=""
+                width={800}
+                height={600}
                 loading={index === 0 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : undefined}
                 className="size-full object-cover"
               />
             </SwiperSlide>

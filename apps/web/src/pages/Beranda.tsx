@@ -1,452 +1,281 @@
 import '@fontsource/andika/400.css'
 import '@fontsource/andika/700.css'
 import '@fontsource/gochi-hand/400.css'
-import type { MouseEvent, ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, MotionConfig, useReducedMotion, type Variants } from 'framer-motion'
 import HeroSlides from '../components/HeroSlides'
 import JadwalSingkat from '../components/JadwalSingkat'
+import Kontak from './Kontak'
 
-/* ---------- Data (ubah sesuai kondisi bimbel) ---------- */
+/* ---------- Data: diselaraskan dengan halaman Informasi, Jadwal, dan Keunggulan ---------- */
+
+const wadah = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
+
+const fakta = [
+  { label: 'Jenjang', nilai: 'TK, SD, dan SMP' },
+  { label: 'Jumlah siswa per kelas', nilai: 'Maksimal 12 siswa' },
+  { label: 'Jam layanan', nilai: 'Senin–Sabtu, 08.00–18.00' },
+  { label: 'Biaya pendaftaran', nilai: 'Rp 150.000, dibayar sekali' },
+]
+
 const program = [
   {
     jenjang: 'TK',
-    judul: 'Fondasi yang kuat',
-    isi: 'Calistung, matematika dasar, dan kebiasaan belajar. Anak dibimbing pelan-pelan sampai paham.',
-    mapel: 'Baca, Tulis',
-    pertemuan: '2 kali seminggu',
-    kelas: 'Maksimal 8 siswa',
+    judul: 'Membaca dan berhitung',
+    isi: 'Membiasakan membaca, menulis, dan berhitung dengan pendampingan yang sabar.',
+    fokus: 'Calistung dan kebiasaan belajar',
+    mapel: 'Baca, Menulis',
   },
   {
     jenjang: 'SD',
-    judul: 'Fondasi yang kuat',
-    isi: 'Calistung, matematika dasar, dan kebiasaan belajar. Anak dibimbing pelan-pelan sampai paham.',
+    judul: 'Fondasi pelajaran sekolah',
+    isi: 'Materi disesuaikan dengan kurikulum sekolah dan kebutuhan tiap siswa setelah tes diagnostik.',
+    fokus: 'Matematika dan bahasa',
     mapel: 'Matematika, B. Indonesia',
-    pertemuan: '2 kali seminggu',
-    kelas: 'Maksimal 25 siswa',
   },
-
   {
     jenjang: 'SMP',
-    judul: 'Naik kelas dengan percaya diri',
-    isi: 'Pendampingan PR dan persiapan ujian untuk mapel yang mulai terasa berat.',
+    judul: 'Pendampingan sampai ujian',
+    isi: 'Membahas materi yang mulai berat, melatih soal, dan mempersiapkan ujian sekolah.',
+    fokus: 'Pemahaman konsep dan latihan',
     mapel: 'Matematika, IPA, B. Inggris',
-    pertemuan: '2 kali seminggu',
-    kelas: 'Maksimal 25 siswa',
   },
 ]
 
 const keunggulan = [
   {
     judul: 'Kelas kecil',
-    isi: 'Satu tutor memegang sedikit siswa, jadi setiap anak sempat ditanya dan dikoreksi langsung.',
+    isi: 'Maksimal 12 siswa per kelas supaya tutor sempat memperhatikan kesulitan tiap siswa.',
   },
   {
-    judul: 'Tutor berpengalaman',
-    isi: 'Tutor kami terbiasa menjelaskan materi yang sama dengan beberapa cara sampai anak mengerti.',
+    judul: 'Materi sesuai kebutuhan',
+    isi: 'Tutor mencari bagian yang belum dikuasai lewat tes diagnostik, lalu menyusun materi dari sana.',
   },
   {
     judul: 'Orang tua ikut memantau',
-    isi: 'Kehadiran dan perkembangan anak bisa dilihat kapan saja dari akun orang tua.',
+    isi: 'Kehadiran, nilai latihan, dan catatan tutor bisa dilihat kapan saja lewat akun.',
   },
   {
-    judul: 'Mulai dari yang sulit',
-    isi: 'Di pertemuan awal, tutor mencari tahu bagian mana yang belum dikuasai, lalu mulai dari sana.',
+    judul: 'Jadwal dan tagihan tertata',
+    isi: 'Jadwal, absensi, dan pembayaran dikelola dalam satu sistem, tanpa catatan tercecer.',
   },
 ]
 
-const langkah = [
-  { judul: 'Buat akun', isi: 'Orang tua mendaftar dengan data singkat anak.' },
-  { judul: 'Pilih kelas', isi: 'Pilih jenjang, mapel, dan jam yang cocok.' },
-  { judul: 'Ikut pertemuan pertama', isi: 'Tutor menilai kemampuan anak untuk menyusun rencana belajar.' },
-  { judul: 'Pantau perkembangan', isi: 'Lihat kehadiran dan catatan tutor dari akun Anda.' },
+const yangTercatat = [
+  'Jadwal kelas per hari dan jam belajar',
+  'Kehadiran serta izin tidak hadir',
+  'Nilai latihan dan catatan tutor',
+  'Tagihan dan riwayat pembayaran',
 ]
 
-const testimoni = [
+const tanyaJawab = [
   {
-    nama: 'Ibu Rina',
-    peran: 'Orang tua siswa SD',
-    isi: 'Anak saya dulu takut pelajaran matematika. Sekarang dia yang minta berangkat les.',
+    tanya: 'Apakah ada kelas percobaan?',
+    jawab: 'Ada. Siswa baru bisa mengikuti satu pertemuan percobaan setelah menyelesaikan tes diagnostik.',
   },
   {
-    nama: 'Bapak Hendra',
-    peran: 'Orang tua siswa SMP',
-    isi: 'Saya bisa lihat anak hadir atau tidak dari akun. Jadi tidak perlu bertanya terus.',
-  },
-  {
-    nama: 'Salsa',
-    peran: 'Siswa SMP',
-    isi: 'Tutornya sabar. Kalau saya belum paham, dijelaskan lagi dengan contoh lain.',
+    tanya: 'Bagaimana cara orang tua memantau perkembangan anak?',
+    jawab: 'Orang tua dapat masuk ke akun untuk melihat kehadiran, nilai latihan, dan catatan tutor.',
   },
 ]
 
-const wadah = 'mx-auto max-w-6xl px-5 sm:px-8'
-
-/* ---------- Animasi ----------
-   Framer Motion menulis `transform` inline yang menimpa `transform: rotate()`
-   di CSS, jadi kemiringan akhir tiap elemen (nilai "rest") ditulis di sini. */
-
-const viewport = { once: true, amount: 0.15 } as const
-
-const miringBuku = [-0.8, 0.7, -0.8]
-const miringTempel = [-1.6, 1.2, 0.8, -1]
-const miringCatatan = [-1.2, 0.8, -0.5]
-
-// Induk grid: anak-anaknya muncul satu per satu
-const susunan: Variants = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.14 } },
-}
-
-// Kertas dijatuhkan ke meja, lalu berhenti pada kemiringannya
-const jatuh: Variants = {
-  hidden: (rest: number) => ({ opacity: 0, y: -50, rotate: rest + 6 }),
-  show: (rest: number) => ({
-    opacity: 1,
-    y: 0,
-    rotate: rest,
-    transition: { type: 'spring', stiffness: 110, damping: 14 },
-  }),
-}
-
-// Sticky note ditempel: mulai agak besar lalu menempel
-const tempel: Variants = {
-  hidden: (rest: number) => ({ opacity: 0, scale: 1.3, rotate: rest - 5 }),
-  show: (rest: number) => ({
-    opacity: 1,
-    scale: 1,
-    rotate: rest,
-    transition: { type: 'spring', stiffness: 220, damping: 16 },
-  }),
-}
-
-// Kertas yang naik pelan dan tetap miring
-const muncul: Variants = {
-  hidden: (rest: number) => ({ opacity: 0, y: 40, rotate: rest }),
-  show: (rest: number) => ({
-    opacity: 1,
-    y: 0,
-    rotate: rest,
-    transition: { duration: 0.55, ease: 'easeOut' },
-  }),
-}
-
-// Kartu langkah (tanpa kemiringan)
-const naik: Variants = {
-  hidden: { opacity: 0, y: 40 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-}
-
-// Lencana nomor: berputar lalu "klik" di tempatnya
-const lencana: Variants = {
-  hidden: { scale: 0, rotate: -120 },
-  show: {
-    scale: 1,
-    rotate: 0,
-    transition: { type: 'spring', stiffness: 260, damping: 14, delay: 0.2 },
-  },
-}
-
-/* Judul section: kertas ditempel dari atas.
-   `sisi` menggeser kertas ke kiri atau kanan supaya ritme antar section
-   tidak monoton. Di layar kecil semuanya tetap lebar penuh. */
-const Judul = ({
-  className = '',
-  sisi = 'kiri',
-  children,
-}: {
-  className?: string
-  sisi?: 'kiri' | 'kanan'
-  children: ReactNode
-}) => (
-  <motion.header
-    className={`sk-judul ${sisi === 'kanan' ? 'md:ml-auto' : ''} ${className}`}
-    initial={{ opacity: 0, y: -24, rotate: sisi === 'kanan' ? 4 : -4 }}
-    whileInView={{ opacity: 1, y: 0, rotate: sisi === 'kanan' ? 1 : -1 }}
-    viewport={viewport}
-    transition={{ type: 'spring', stiffness: 120, damping: 13 }}
-  >
-    {children}
-  </motion.header>
+const JudulBagian = ({ children }: { children: ReactNode }) => (
+  <header className="sk-judul sk-judul-rapi">{children}</header>
 )
 
 const Beranda = () => {
-  const kurangiGerak = useReducedMotion()
-
-  // Gulir halus ke #program, kecuali pengguna meminta gerakan dikurangi
-  const keProgram = (e: MouseEvent<HTMLAnchorElement>) => {
-    const target = document.getElementById('program')
-    if (!target) return
-    e.preventDefault()
-    target.scrollIntoView({ behavior: kurangiGerak ? 'auto' : 'smooth', block: 'start' })
-  }
-
   return (
-    // reducedMotion="user": gerakan dimatikan otomatis untuk pengguna yang
-    // mengaktifkan "reduce motion" di perangkatnya.
-    <MotionConfig reducedMotion="user">
-      <div className="sk-page sk-beranda">
-        <main>
-          {/* ===== HERO ===== */}
-          <section className="sk-hero">
-            <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-              <div>
-                <div className="sk-bingkai">
-                  <div className="sk-papan">
-                    <div className="grid items-center gap-6 lg:grid-cols-[1.35fr_0.65fr]">
-                      <div>
-                        <h1 className="sk-judul-kapur">
-                          <span className="sk-tulis">Bimbel yang tahu di mana</span>{' '}
-                          <span className="sk-tulis sk-tulis-2">kesulitan belajar anakmu</span>
-                        </h1>
-                        <motion.p
-                          className="sk-teks-kapur"
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 1.2, duration: 0.6, ease: 'easeOut' }}
-                        >
-                          Kelas kecil dengan tutor berpengalaman, dan orang tua bisa memantau kehadiran serta
-                          perkembangan anak langsung dari akun.
-                        </motion.p>
-                        <motion.div
-                          className="mt-6 flex flex-col gap-3 sm:flex-row"
-                          initial={{ opacity: 0, y: 12 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 1.7, duration: 0.6, ease: 'easeOut' }}
-                        >
-                          <Link to="/register" className="sk-btn sk-btn-pensil w-full sm:w-auto">
-                            Daftar kelas
-                          </Link>
-                          <a
-                            href="#program"
-                            onClick={keProgram}
-                            className="sk-btn sk-btn-kapur w-full sm:w-auto"
-                          >
-                            Lihat program
-                          </a>
-                        </motion.div>
-                      </div>
-
-                      <motion.figure
-                        className="sk-foto-papan mx-auto w-full max-w-[18rem] lg:max-w-none"
-                        initial={{ opacity: 0, y: 18, rotate: -2 }}
-                        animate={{ opacity: 1, y: 0, rotate: -1.5 }}
-                        transition={{ type: 'spring', stiffness: 110, damping: 14, delay: 0.5 }}
-                      >
-                        <div className="sk-foto">
-                          <HeroSlides overlay={false} />
-                        </div>
-                        <figcaption className="sk-tulisan">Al-Ilmi Learning</figcaption>
-                      </motion.figure>
+    <div className="sk-page sk-beranda">
+      <div>
+        {/* ===== HERO: satu titik fokus, papan tulis berbingkai ===== */}
+        <section className="sk-hero" aria-labelledby="beranda-judul">
+          <div className={wadah}>
+            <div className="sk-bingkai">
+              <div className="sk-papan">
+                <div className="sk-hero-grid grid items-center gap-8">
+                  <div>
+                    <h1 id="beranda-judul" className="sk-judul-kapur">
+                      <span className="sk-tulis">Tempat belajar yang membuat</span>{' '}
+                      <span className="sk-tulis sk-tulis-2">setiap siswa paham</span>
+                    </h1>
+                    <p className="sk-teks-kapur">
+                      Bimbel tatap muka kelas kecil untuk TK, SD, dan SMP. Jadwal, absensi, nilai latihan,
+                      dan pembayaran tercatat di satu akun.
+                    </p>
+                    <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+                      <Link to="/register" className="sk-btn sk-btn-pensil w-full sm:w-auto">
+                        Daftar kelas
+                      </Link>
+                      <a href="#program" className="sk-btn sk-btn-kapur w-full sm:w-auto">
+                        Lihat program
+                      </a>
                     </div>
                   </div>
-                </div>
 
-                {/* Rak kapur di bawah papan: hanya hiasan */}
-                <div className="sk-rak-kapur" aria-hidden="true">
-                  <span className="sk-kapur-batang" style={{ left: '2.5rem', transform: 'rotate(-3deg)' }} />
-                  <span className="sk-kapur-batang" style={{ left: '5.8rem', width: '34px', transform: 'rotate(5deg)' }} />
-                  <span className="sk-penghapus" />
+                  <figure className="sk-foto-papan mx-auto w-full max-w-[16rem] lg:max-w-none">
+                    <div className="sk-foto">
+                      <HeroSlides overlay={false} />
+                    </div>
+                    <figcaption className="sk-tulisan">Al-Ilmi Learning</figcaption>
+                  </figure>
                 </div>
               </div>
             </div>
-          </section>
 
-          {/* ===== PROGRAM: buku tulis berspiral ===== */}
-          <section id="program" className="sk-bagian">
-            <div className={wadah}>
-              <Judul className="mb-8 lg:mb-10">
-                <h2>Program untuk setiap jenjang</h2>
-                <p>Pilih jenjang anak Anda. Materi disesuaikan dengan kurikulum di sekolahnya.</p>
-              </Judul>
-
-              <motion.div
-                className="mx-auto grid max-w-xl items-start gap-8 lg:max-w-none lg:grid-cols-3 lg:gap-6"
-                variants={susunan}
-                initial="hidden"
-                whileInView="show"
-                viewport={viewport}
-              >
-                {program.map((p, i) => (
-                  <motion.article
-                    key={p.jenjang}
-                    className="sk-kertas sk-buku lg:even:mt-12"
-                    variants={jatuh}
-                    custom={miringBuku[i % miringBuku.length]}
-                  >
-                    <div className="sk-spiral" aria-hidden="true" />
-                    <div className="sk-buku-isi">
-                      <h3 className="sk-tulisan">{p.judul}</h3>
-                      <span className="sk-cap">Kelas {p.jenjang}</span>
-                      <p>{p.isi}</p>
-                      <dl>
-                        <div>
-                          <dt>Mapel</dt>
-                          <dd className="text-right">{p.mapel}</dd>
-                        </div>
-                        <div>
-                          <dt>Pertemuan</dt>
-                          <dd className="text-right">{p.pertemuan}</dd>
-                        </div>
-                        <div>
-                          <dt>Kelas</dt>
-                          <dd className="text-right">{p.kelas}</dd>
-                        </div>
-                      </dl>
-                      <Link
-                        to="/register"
-                        className="sk-tulisan mt-[var(--baris)] block w-fit text-[1.2rem] text-[#1c5fa8] underline decoration-[#1c5fa8]/40 decoration-2 underline-offset-4 transition-colors hover:decoration-[#1c5fa8]"
-                      >
-                        Daftar kelas {p.jenjang}
-                      </Link>
-                    </div>
-                  </motion.article>
-                ))}
-              </motion.div>
+            {/* Rak kapur di bawah papan: detail identitas papan tulis */}
+            <div className="sk-rak-kapur" aria-hidden="true">
+              <span className="sk-kapur-batang" style={{ left: '2.5rem', transform: 'rotate(-3deg)' }} />
+              <span className="sk-kapur-batang" style={{ left: '5.8rem', width: '34px', transform: 'rotate(5deg)' }} />
+              <span className="sk-penghapus" />
             </div>
-          </section>
+          </div>
+        </section>
 
-          {/* ===== KEUNGGULAN: sticky note ===== */}
-          <section className="sk-bagian">
-            <div className={wadah}>
-              <Judul sisi="kanan" className="mb-8 lg:mb-9">
-                <h2>Kenapa belajar di Al-Ilmi Learning</h2>
-              </Judul>
+        {/* ===== RINGKASAN FAKTA: angka nyata dari halaman Informasi ===== */}
+        <section className="sk-bagian" aria-label="Ringkasan Al-Ilmi Learning">
+          <div className={wadah}>
+            <dl className="sk-ringkasan">
+              {fakta.map(({ label, nilai }) => (
+                <div key={label} className="sk-kertas sk-ringkasan-kartu">
+                  <dt>{label}</dt>
+                  <dd>{nilai}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="sk-kertas sk-catatan-penghubung">
+              Rincian biaya bulanan dan tata tertib ada di{' '}
+              <Link to="/informasi#biaya">halaman Informasi</Link>.
+            </p>
+          </div>
+        </section>
 
-              <motion.div
-                className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5"
-                variants={susunan}
-                initial="hidden"
-                whileInView="show"
-                viewport={viewport}
-              >
-                {keunggulan.map((k, i) => (
-                  <motion.div
-                    key={k.judul}
-                    className="sk-tempel sm:even:mt-8 lg:even:mt-12"
-                    variants={tempel}
-                    custom={miringTempel[i % miringTempel.length]}
-                    // Hover: sticky note "diangkat" dan sedikit diluruskan
-                    whileHover={{
-                      rotate: 0,
-                      scale: 1.04,
-                      y: -4,
-                      transition: { type: 'spring', stiffness: 300, damping: 18 },
-                    }}
-                  >
-                    <h3 className="sk-tulisan">{k.judul}</h3>
-                    <p>{k.isi}</p>
-                  </motion.div>
+        {/* ===== PROGRAM: buku tulis sejajar ===== */}
+        <section id="program" className="sk-bagian">
+          <div className={wadah}>
+            <JudulBagian>
+              <h2>Program per jenjang</h2>
+              <p>Setiap siswa mengikuti tes diagnostik agar materi disesuaikan dengan kebutuhannya.</p>
+            </JudulBagian>
+
+            <div className="sk-daftar-program">
+              {program.map((p) => (
+                <article key={p.jenjang} className="sk-kertas sk-buku">
+                  <div className="sk-buku-isi">
+                    <span className="sk-cap">Kelas {p.jenjang}</span>
+                    <h3 className="sk-tulisan">{p.judul}</h3>
+                    <p>{p.isi}</p>
+                    <dl>
+                      <div>
+                        <dt>Fokus</dt>
+                        <dd className="text-right">{p.fokus}</dd>
+                      </div>
+                      <div>
+                        <dt>Mapel</dt>
+                        <dd className="text-right">{p.mapel}</dd>
+                      </div>
+                    </dl>
+                    <Link to="/register" className="sk-tautan-program">
+                      Daftar kelas {p.jenjang}
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <p className="sk-kertas sk-catatan-penghubung">
+              Jadwal pertemuan tiap jenjang tersedia di <Link to="/jadwal">halaman Jadwal</Link>.
+            </p>
+          </div>
+        </section>
+
+        {/* ===== KEUNGGULAN: catatan sejajar ===== */}
+        <section className="sk-bagian">
+          <div className={wadah}>
+            <JudulBagian>
+              <h2>Kenapa belajar di Al-Ilmi Learning</h2>
+              <p>Kelas tetap kecil, dan orang tua bisa mengikuti perkembangan belajar anak.</p>
+            </JudulBagian>
+
+            <ul className="sk-daftar-keunggulan">
+              {keunggulan.map((k) => (
+                <li key={k.judul} className="sk-catatan-keunggulan">
+                  <h3 className="sk-tulisan">{k.judul}</h3>
+                  <p>{k.isi}</p>
+                </li>
+              ))}
+            </ul>
+
+            <p className="sk-kertas sk-catatan-penghubung">
+              <Link to="/keunggulan">Lihat halaman keunggulan</Link>
+            </p>
+          </div>
+        </section>
+
+        {/* ===== JADWAL: papan jepit ===== */}
+        <JadwalSingkat />
+
+        {/* ===== SATU AKUN DAN PERTANYAAN: dua kolom seimbang ===== */}
+        <section className="sk-bagian">
+          <div className={wadah}>
+            <JudulBagian>
+              <h2>Yang tercatat di satu akun</h2>
+              <p>Orang tua dan siswa memegang informasi yang sama tanpa menunggu laporan manual.</p>
+            </JudulBagian>
+
+            <div className="sk-bagian-pasangan">
+              <div className="sk-kertas sk-panel-akun">
+                <h3 className="sk-tulisan">Dari akun siswa dan orang tua</h3>
+                <ul>
+                  {yangTercatat.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+                <Link to="/register" className="sk-btn sk-btn-zamrud">
+                  Buat akun
+                </Link>
+              </div>
+
+              <div className="sk-kertas sk-panel-tanya">
+                <h3 className="sk-tulisan">Pertanyaan yang sering muncul</h3>
+                {tanyaJawab.map(({ tanya, jawab }) => (
+                  <details key={tanya}>
+                    <summary>{tanya}</summary>
+                    <p>{jawab}</p>
+                  </details>
                 ))}
-              </motion.div>
+                <p className="sk-kertas sk-catatan-penghubung">
+                  <Link to="/informasi#faq">Baca semua pertanyaan umum</Link>
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-              <div className="mt-10 text-center">
-                <Link to="/keunggulan" className="sk-btn sk-btn-kertas">
-                  Baca selengkapnya
+        {/* ===== AJAKAN DAFTAR ===== */}
+        <section className="sk-bagian">
+          <div className={wadah}>
+            <div className="sk-kain sk-ajakan">
+              <div>
+                <h2 className="sk-tulisan">Siap mulai belajar?</h2>
+                <p>
+                  Daftar akun siswa atau orang tua, atau hubungi kami untuk bertanya soal kelas dan biaya.
+                </p>
+              </div>
+              <div className="sk-ajakan-tombol">
+                <Link to="/register" className="sk-btn sk-btn-pensil w-full sm:w-auto">
+                  Daftar kelas
+                </Link>
+                <Link to="/kontak" className="sk-btn sk-btn-kertas w-full sm:w-auto">
+                  Hubungi kami
                 </Link>
               </div>
             </div>
-          </section>
-
-          {/* ===== JADWAL: papan jepit ===== */}
-          <section className="sk-bagian">
-            <JadwalSingkat />
-          </section>
-
-          {/* ===== CARA DAFTAR: kartu indeks bernomor ===== */}
-          <section className="sk-bagian">
-            <div className={wadah}>
-              <Judul className="mb-8">
-                <h2>Cara mendaftar</h2>
-                <p>Empat langkah, bisa selesai dalam beberapa menit.</p>
-              </Judul>
-
-              <motion.ol
-                className="relative grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6 lg:before:absolute lg:before:inset-x-8 lg:before:top-2 lg:before:border-t-2 lg:before:border-dashed lg:before:border-white/55 lg:before:content-['']"
-                variants={susunan}
-                initial="hidden"
-                whileInView="show"
-                viewport={viewport}
-              >
-                {langkah.map((l, i) => (
-                  <motion.li key={l.judul} className="sk-kertas sk-kartu" variants={naik}>
-                    <motion.span className="sk-lencana" aria-hidden="true" variants={lencana}>
-                      {i + 1}
-                    </motion.span>
-                    <h3>{l.judul}</h3>
-                    <p>{l.isi}</p>
-                  </motion.li>
-                ))}
-              </motion.ol>
-            </div>
-          </section>
-
-          {/* ===== TESTIMONI: catatan tulisan tangan ===== */}
-          <section className="sk-bagian">
-            <div className={wadah}>
-              <Judul sisi="kanan" className="mb-8">
-                <h2>Kata orang tua dan siswa</h2>
-              </Judul>
-
-              <motion.div
-                className="mx-auto grid max-w-xl gap-6 lg:max-w-none lg:grid-cols-3"
-                variants={susunan}
-                initial="hidden"
-                whileInView="show"
-                viewport={viewport}
-              >
-                {testimoni.map((t, i) => (
-                  <motion.figure
-                    key={t.nama}
-                    className="sk-kertas sk-catatan"
-                    variants={muncul}
-                    custom={miringCatatan[i % miringCatatan.length]}
-                  >
-                    {/* Kutipan ditulis dengan font tangan, bukan <p>, supaya
-                        tidak tertimpa gaya paragraf .sk-catatan. */}
-                    <blockquote className="sk-tulisan text-[1.3rem] leading-[1.5] text-[#1f2d3d]">
-                      “{t.isi}”
-                    </blockquote>
-                    <figcaption className="mt-5 border-t border-dashed border-[#bcd4ea] pt-3">
-                      <span className="block text-[0.95rem] font-bold">{t.nama}</span>
-                      <span className="text-sm text-[#44556a]">{t.peran}</span>
-                    </figcaption>
-                  </motion.figure>
-                ))}
-              </motion.div>
-            </div>
-          </section>
-
-          {/* ===== AJAKAN DAFTAR: kain jahit ===== */}
-          <section className="sk-bagian">
-            <div className={wadah}>
-              <motion.div
-                className="sk-kain text-center md:grid md:grid-cols-[1fr_auto] md:items-center md:gap-8 md:text-left"
-                initial={{ opacity: 0, scale: 0.94 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={viewport}
-                transition={{ type: 'spring', stiffness: 100, damping: 16 }}
-              >
-                <div>
-                  <h2 className="sk-tulisan text-3xl sm:text-4xl">Siap mulai belajar bersama kami?</h2>
-                  <p className="mx-auto mt-2 max-w-xl leading-relaxed text-white/90 md:mx-0">
-                    Daftar sekarang, atau hubungi kami kalau masih ingin bertanya soal kelas dan biaya.
-                  </p>
-                </div>
-                <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center md:mt-0 md:flex-col">
-                  <Link to="/register" className="sk-btn sk-btn-pensil w-full sm:w-auto md:w-full">
-                    Daftar kelas
-                  </Link>
-                  <Link to="/kontak" className="sk-btn sk-btn-kertas w-full sm:w-auto md:w-full">
-                    Hubungi kami
-                  </Link>
-                </div>
-              </motion.div>
-            </div>
-          </section>
-        </main>
+          </div>
+        </section>
       </div>
-    </MotionConfig>
+
+      <Kontak />
+    </div>
   )
 }
 

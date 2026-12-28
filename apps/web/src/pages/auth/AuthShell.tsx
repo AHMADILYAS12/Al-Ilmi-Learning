@@ -60,8 +60,6 @@ export function AuthShell({ chalkLines, chalkText, title, subtitle, children }: 
               animate={{ opacity: 1, y: 0 }}
               transition={{ type: 'spring', stiffness: 110, damping: 15, delay: 0.15 }}
             >
-              <div className="sk-spiral" aria-hidden="true" />
-
               {/* Jarak dan ukuran memakai clamp() berbasis tinggi layar (vh) supaya ikut mengecil di layar pendek. */}
               <div className="px-6 pt-4 pb-5 sm:px-8">
                 <div className="mb-[clamp(0.5rem,1.6vh,1.25rem)] flex flex-wrap items-center justify-between gap-x-3 gap-y-2">

@@ -1,3 +1,8 @@
+import '@fontsource/andika/400.css'
+import '@fontsource/andika/700.css'
+import '@fontsource/gochi-hand/400.css'
+import { Link } from 'react-router-dom'
+
 type Section = {
   id: string
   label: string
@@ -74,148 +79,122 @@ const faqs: readonly Faq[] = [
   },
 ]
 
-const headingClass = 'text-2xl font-bold tracking-tight text-slate-900'
-
 export default function Informasi() {
   return (
-    <div className="sk-page sk-info min-h-screen">
-      <main className="mx-auto max-w-6xl px-5 py-12 sm:px-8 lg:py-16">
-        <header className="sk-app-heading p-5 sm:p-7">
-          <h1 className="sk-tulisan text-3xl sm:text-4xl">Informasi bimbel</h1>
-        <p className="mt-3 max-w-2xl text-lg leading-8 text-slate-600">
-          Profil, biaya, dan aturan belajar di Al-Ilmi Learning, supaya Anda tahu apa yang akan dijalani sebelum mendaftar.
-        </p>
-        </header>
-
-        <div className="mt-10 grid gap-10 lg:grid-cols-[200px_1fr]">
+    <div className="sk-page sk-info">
+      <div className="mx-auto max-w-6xl px-4 pt-3 pb-8 sm:px-8">
+        <div className="sk-info-grid grid gap-5">
           <nav
             aria-label="Daftar isi halaman"
-            className="sk-info-index flex gap-2 overflow-x-auto lg:sticky lg:top-24 lg:flex-col lg:self-start lg:overflow-visible"
+            className="sk-info-index flex flex-wrap gap-1.5"
           >
             {sections.map(({ id, label }) => (
-              <a
-                key={id}
-                href={`#${id}`}
-                className="shrink-0 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-              >
+              <a key={id} href={`#${id}`} className="sk-info-index-link">
                 {label}
               </a>
             ))}
           </nav>
 
-          <div className="min-w-0 space-y-14">
-            <section id="profil" className="scroll-mt-24">
-              <h2 className={`sk-tulisan ${headingClass}`}>Profil</h2>
-              <p className="mt-4 max-w-3xl leading-7 text-slate-600">
+          <div className="min-w-0 space-y-5">
+            <section id="profil" className="scroll-mt-4">
+              <h2 className="sk-tulisan">Profil</h2>
+              <p className="sk-info-isi">
                 Al-Ilmi Learning adalah bimbingan belajar yang menggabungkan kelas tatap muka berukuran kecil dengan sistem
                 pengelolaan online. Jadwal, absensi, nilai latihan, dan pembayaran tercatat di satu tempat, sehingga siswa,
                 orang tua, dan tutor selalu memegang informasi yang sama.
               </p>
-              <dl className="mt-6 grid gap-5 sm:grid-cols-2">
+              <dl className="sk-info-fakta">
                 {facts.map(({ label, value }) => (
-                  <div key={label} className="rounded-xl border border-slate-200 p-4">
-                    <dt className="text-sm text-slate-500">{label}</dt>
-                    <dd className="mt-1 font-semibold text-slate-900">{value}</dd>
+                  <div key={label} className="sk-kertas sk-info-fakta-kartu">
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
                   </div>
                 ))}
               </dl>
             </section>
 
-            <section id="visi-misi" className="scroll-mt-24">
-              <h2 className={`sk-tulisan ${headingClass}`}>Visi dan misi</h2>
-              <p className="mt-4 rounded-2xl bg-emerald-50 p-6 text-lg font-medium leading-8 text-emerald-900">
+            <section id="visi-misi" className="scroll-mt-4">
+              <h2 className="sk-tulisan">Visi dan misi</h2>
+              <p className="sk-papan sk-info-visi">
                 Menjadi tempat belajar yang membuat setiap siswa paham, bukan sekadar hafal.
               </p>
-              <ul className="mt-6 space-y-3">
+              <ul className="sk-info-daftar">
                 {missions.map((mission) => (
-                  <li key={mission} className="flex gap-3 leading-7 text-slate-600">
-                    <span className="mt-2.5 size-1.5 shrink-0 rounded-full bg-emerald-600" aria-hidden="true" />
-                    {mission}
-                  </li>
+                  <li key={mission}>{mission}</li>
                 ))}
               </ul>
             </section>
 
-            <section id="biaya" className="scroll-mt-24">
-              <h2 className={`sk-tulisan ${headingClass}`}>Biaya</h2>
-              <p className="mt-4 text-slate-600">Biaya pendaftaran Rp 150.000, dibayar sekali saat siswa mulai bergabung.</p>
-              <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200">
-                <table className="w-full min-w-130 text-left text-sm">
-                  <caption className="sr-only">Biaya bulanan per program</caption>
-                  <thead className="border-b border-slate-100 bg-slate-50 text-slate-500">
-                    <tr>
-                      <th scope="col" className="px-5 py-3.5 font-semibold">Program</th>
-                      <th scope="col" className="px-5 py-3.5 font-semibold">Jenjang</th>
-                      <th scope="col" className="px-5 py-3.5 font-semibold">Pertemuan</th>
-                      <th scope="col" className="px-5 py-3.5 text-right font-semibold">Per bulan</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {fees.map(({ program, level, meetings, monthly }) => (
-                      <tr key={program}>
-                        <th scope="row" className="px-5 py-4 font-semibold text-slate-800">{program}</th>
-                        <td className="px-5 py-4 text-slate-600">{level}</td>
-                        <td className="px-5 py-4 text-slate-600">{meetings}</td>
-                        <td className="whitespace-nowrap px-5 py-4 text-right font-semibold text-slate-900">{monthly}</td>
+            <section id="biaya" className="scroll-mt-4">
+              <h2 className="sk-tulisan">Biaya</h2>
+              <p className="sk-info-isi">Biaya pendaftaran Rp 150.000, dibayar sekali saat siswa mulai bergabung.</p>
+              <div className="sk-papan-klip sk-info-klip">
+                <div className="sk-kertas sk-lembar">
+                  <table className="sk-tabel sk-info-tabel">
+                    <caption className="sr-only">Biaya bulanan per program</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Program</th>
+                        <th scope="col">Jenjang</th>
+                        <th scope="col">Pertemuan</th>
+                        <th scope="col" className="text-right">Per bulan</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {fees.map(({ program, level, meetings, monthly }) => (
+                        <tr key={program}>
+                          <th scope="row">{program}</th>
+                          <td>{level}</td>
+                          <td>{meetings}</td>
+                          <td className="whitespace-nowrap text-right font-bold">{monthly}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </section>
 
-            <section id="tata-tertib" className="scroll-mt-24">
-              <h2 className={`sk-tulisan ${headingClass}`}>Tata tertib</h2>
-              <ul className="mt-5 divide-y divide-slate-100 rounded-2xl border border-slate-200">
+            <section id="tata-tertib" className="scroll-mt-4">
+              <h2 className="sk-tulisan">Tata tertib</h2>
+              <ol className="sk-info-daftar sk-info-aturan">
                 {rules.map((rule) => (
-                  <li key={rule} className="px-5 py-4 leading-7 text-slate-600">
-                    {rule}
-                  </li>
+                  <li key={rule}>{rule}</li>
                 ))}
-              </ul>
+              </ol>
             </section>
 
-            <section id="faq" className="scroll-mt-24">
-              <h2 className={`sk-tulisan ${headingClass}`}>Pertanyaan umum</h2>
-              <div className="mt-5 divide-y divide-slate-100 rounded-2xl border border-slate-200">
+            <section id="faq" className="scroll-mt-4">
+              <h2 className="sk-tulisan">Pertanyaan umum</h2>
+              <div className="sk-kertas sk-info-faq">
                 {faqs.map(({ question, answer }) => (
-                  <details key={question} className="group px-5 py-4">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-slate-800">
-                      {question}
-                      <svg
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        aria-hidden="true"
-                        className="size-4 shrink-0 text-slate-400 transition group-open:rotate-180"
-                      >
+                  <details key={question} className="sk-info-faq-item">
+                    <summary>
+                      <span>{question}</span>
+                      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" className="sk-info-panah">
                         <path d="m5 7.5 5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </summary>
-                    <p className="mt-3 leading-7 text-slate-600">{answer}</p>
+                    <p>{answer}</p>
                   </details>
                 ))}
               </div>
             </section>
 
-            <section className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-emerald-700 p-8 text-white sm:flex-row sm:items-center">
+            <section className="sk-kain sk-info-ajakan">
               <div>
-                <p className="text-xl font-bold">Masih ada pertanyaan?</p>
-                <p className="mt-1 text-emerald-100">Hubungi kami lewat WhatsApp 0812-0000-0000 pada jam layanan.</p>
+                <h3 className="sk-tulisan">Masih ada pertanyaan?</h3>
+                <p>Hubungi kami lewat WhatsApp 0812-0000-0000 pada jam layanan.</p>
               </div>
-              <a
-                href="/register"
-                className="shrink-0 rounded-xl bg-white px-6 py-3.5 text-sm font-semibold text-emerald-800 hover:bg-emerald-50"
-              >
+              <Link to="/register" className="sk-btn sk-btn-pensil w-full sm:w-auto">
                 Daftar sekarang
-              </a>
+              </Link>
             </section>
           </div>
         </div>
-      </main>
+      </div>
 
-      <footer className="border-t border-slate-200 bg-slate-50 px-5 py-6 text-center text-xs text-slate-500">
-        © 2026 Al-Ilmi Learning
-      </footer>
+      <footer className="sk-hak-cipta text-center">© 2026 Al-Ilmi Learning</footer>
     </div>
   )
 }

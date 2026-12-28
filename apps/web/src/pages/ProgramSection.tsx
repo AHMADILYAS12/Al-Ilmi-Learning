@@ -56,7 +56,6 @@ export default function ProgramSection({ tengah = false }: ProgramSectionProps) 
         <div className="mt-14 grid gap-10 sm:grid-cols-2">
           {programs.map(({ name, level, subjects, meetings, duration }) => (
             <article key={name} className="sk-kertas sk-buku">
-              <div className="sk-spiral" aria-hidden="true" />
               <div className="sk-buku-isi">
                 <div className="flex flex-wrap items-center justify-between gap-x-3">
                   <h3 className="sk-tulisan">{name}</h3>

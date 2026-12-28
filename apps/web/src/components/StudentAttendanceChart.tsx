@@ -32,18 +32,18 @@ export default function StudentAttendanceChart({ attendance }: { attendance: Att
 
   return (
     <section className="p-5 sm:p-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div><h2>Grafik kehadiran siswa</h2><p className="mt-1 text-sm text-slate-600">Rekap enam bulan terakhir dari absensi yang tercatat.</p></div>
-        <span className="rounded-full border border-amber-900/25 bg-[#fffdf5] px-3 py-1 text-sm">{total} catatan</span>
+      <div className="sk-app-panel-head items-center">
+        <div><h2>Grafik kehadiran siswa</h2><p>Rekap enam bulan terakhir dari absensi yang tercatat.</p></div>
+        <span className="rounded-full border border-[#8c6d43]/35 bg-white/50 px-3 py-1 text-sm font-semibold text-[#1f2f44] tabular-nums">{total} catatan</span>
       </div>
-      <div role="img" aria-label={`Grafik kehadiran siswa: ${description}`} className="mt-5 space-y-3">
+      <div role="img" aria-label={`Grafik kehadiran siswa: ${description}`} className="mt-4 space-y-3">
         {months.map((month, index) => {
           const monthTotal = month.hadir + month.izin + month.tidakHadir
           const width = `${(monthTotal / maximum) * 100}%`
           return (
             <div key={month.key} className="grid grid-cols-[2.5rem_minmax(0,1fr)_5.5rem] items-center gap-2 sm:grid-cols-[3.5rem_minmax(0,1fr)_6rem] sm:gap-3">
-              <span className="text-xs font-semibold text-slate-600">{month.label}</span>
-              <div aria-hidden="true" className="h-6 overflow-hidden rounded-sm border border-amber-900/20 bg-amber-50 shadow-inner">
+              <span className="text-xs font-semibold text-[#44556a]">{month.label}</span>
+              <div aria-hidden="true" className="h-6 overflow-hidden rounded-sm border border-[#8c6d43]/25 bg-white/40 shadow-inner">
                 <motion.div className="flex h-full overflow-hidden" initial={reduceMotion ? false : { width: 0 }} animate={{ width }} transition={reduceMotion ? { duration: 0 } : { duration: 0.45, delay: index * 0.04, ease: 'easeOut' }}>
                   {monthTotal > 0 && <>
                     <div className="h-full bg-emerald-700" style={{ width: `${(month.hadir / monthTotal) * 100}%` }} />
@@ -52,17 +52,17 @@ export default function StudentAttendanceChart({ attendance }: { attendance: Att
                   </>}
                 </motion.div>
               </div>
-              <span className="text-right text-xs tabular-nums text-slate-600">{monthTotal} siswa</span>
+              <span className="text-right text-xs tabular-nums text-[#44556a]">{monthTotal} siswa</span>
             </div>
           )
         })}
       </div>
-      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-slate-600">
+      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs font-semibold text-[#44556a]">
         <span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-emerald-700" />Hadir</span>
         <span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-amber-500" />Izin</span>
         <span className="inline-flex items-center gap-2"><i className="size-3 rounded-sm bg-rose-700" />Tidak hadir</span>
       </div>
-      {!total && <p className="mt-3 text-sm text-slate-600">Belum ada data absensi untuk enam bulan terakhir.</p>}
+      {!total && <p className="mt-3 text-sm text-[#44556a]">Belum ada data absensi untuk enam bulan terakhir.</p>}
     </section>
   )
 }

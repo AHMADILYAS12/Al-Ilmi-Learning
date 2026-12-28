@@ -7,11 +7,12 @@ import NotificationIsland from '../../components/NotificationIsland'
 export const ADMIN_FIELD = 'mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-800 focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-100'
 
 export function AdminStat({ label, value, detail }: { label: string; value: string | number; detail: string }) {
+  const panjang = typeof value === 'string' && value.length > 10
   return (
-    <article className="sk-app-stat p-5">
-      <p className="text-sm text-slate-600">{label}</p>
-      <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{value}</p>
-      <p className="mt-2 text-xs leading-5 text-slate-600">{detail}</p>
+    <article className="sk-app-stat flex h-full flex-col p-5">
+      <p className="text-sm text-[#44556a]">{label}</p>
+      <p className={`mt-2 font-bold tracking-tight text-[#1f2f44] tabular-nums ${panjang ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}`}>{value}</p>
+      <p className="mt-auto pt-2 text-xs leading-5 text-[#44556a]">{detail}</p>
     </article>
   )
 }
