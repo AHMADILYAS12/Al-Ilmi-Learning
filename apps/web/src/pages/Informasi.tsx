@@ -36,7 +36,7 @@ const sections: readonly Section[] = [
 const facts: readonly Fact[] = [
   { label: 'Berdiri sejak', value: '2018' },
   { label: 'Jenjang', value: 'TK, SD, dan SMP' },
-  { label: 'Jumlah siswa per kelas', value: 'Maksimal 12 siswa' },
+  { label: 'Jumlah siswa per kelas', value: 'Maksimal 30 siswa' },
   { label: 'Jam layanan', value: 'Senin–Sabtu, 08.00–18.00' },
 ]
 

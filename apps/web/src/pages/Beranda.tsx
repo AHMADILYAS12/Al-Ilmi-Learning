@@ -13,7 +13,7 @@ const wadah = 'mx-auto w-full max-w-6xl px-5 sm:px-8'
 
 const fakta = [
   { label: 'Jenjang', nilai: 'TK, SD, dan SMP' },
-  { label: 'Jumlah siswa per kelas', nilai: 'Maksimal 12 siswa' },
+  { label: 'Jumlah siswa per kelas', nilai: 'Maksimal 30 siswa' },
   { label: 'Jam layanan', nilai: 'Senin–Sabtu, 08.00–18.00' },
   { label: 'Biaya pendaftaran', nilai: 'Rp 150.000, dibayar sekali' },
 ]
@@ -45,7 +45,7 @@ const program = [
 const keunggulan = [
   {
     judul: 'Kelas kecil',
-    isi: 'Maksimal 12 siswa per kelas supaya tutor sempat memperhatikan kesulitan tiap siswa.',
+    isi: 'Maksimal 30 siswa per kelas supaya tutor sempat memperhatikan kesulitan tiap siswa.',
   },
   {
     judul: 'Materi sesuai kebutuhan',

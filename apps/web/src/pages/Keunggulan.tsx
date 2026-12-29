@@ -7,7 +7,7 @@ type Feature = {
 const features: readonly Feature[] = [
   {
     title: 'Kelas kecil',
-    description: 'Maksimal 12 siswa per kelas supaya tutor sempat memperhatikan kesulitan tiap siswa.',
+    description: 'Maksimal 30 siswa per kelas supaya tutor sempat memperhatikan kesulitan tiap siswa.',
   },
   {
     title: 'Tutor terseleksi',
